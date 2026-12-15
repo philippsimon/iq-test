@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const texts = {
   en: {
@@ -57,7 +57,7 @@ for (const lang of ['en', 'de'] as const) {
         const pick = i < 10 ? ci : (ci + 1) % 6
         await page.getByTestId(`option-${pick}`).click()
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(t.score(10))
+      await expectScore(page, t.score(10))
       await expect(page.getByTestId('time-left')).toHaveCount(0)
     })
   })

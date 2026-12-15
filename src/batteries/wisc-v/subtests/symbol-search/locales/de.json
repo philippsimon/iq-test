@@ -9,7 +9,7 @@
   "no": "Nein",
   "yesKey": "J",
   "noKey": "N",
-  "rightAnswer": "Die richtige Antwort ist: {answer}.",
+  "rightAnswer": "Gut versucht! Die richtige Antwort ist: {answer}.",
   "done": "Beantwortet: {n}",
   "symbols": {
     "ring-dot": "Ring mit Punkt",

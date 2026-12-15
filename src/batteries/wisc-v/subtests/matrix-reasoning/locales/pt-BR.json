@@ -1,0 +1,7 @@
+{
+  "name": "Quebra-cabeças de Padrões",
+  "short": "Encontre a peça que falta num padrão de figuras.",
+  "instructions": "Cada quebra-cabeça é uma grade de figuras que seguem um padrão. Um quadrado está vazio e marcado com um ponto de interrogação.\nVeja como as formas mudam da esquerda para a direita e de cima para baixo: o formato, o preenchimento, quantas são, o tamanho e para que lado apontam.\nDepois escolha, entre as figuras abaixo, a que se encaixa no quadrado vazio. Vá com calma – não há limite de tempo.",
+  "matrixLabel": "Padrão de {size} por {size} quadrados, falta o quadrado do canto inferior direito",
+  "optionLabel": "Opção {n}"
+}

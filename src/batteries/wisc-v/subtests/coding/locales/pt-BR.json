@@ -1,0 +1,27 @@
+{
+  "name": "Códigos",
+  "short": "Associe números a símbolos o mais rápido que puder.",
+  "instructions": "Em cima você vê uma chave: cada número de 1 a 9 tem o seu próprio símbolo.\nAbaixo dela há uma fileira de números. Um número está marcado com uma seta. Procure o símbolo dele na chave e clique ou toque no mesmo símbolo na fileira de botões lá embaixo. O próximo número é marcado na hora.\nVocê também pode usar o teclado: passe de um botão de símbolo para outro com Tab ou com as setas e escolha com Enter ou Espaço.\nNo teste você tem 2 minutos. Trabalhe o mais rápido que puder sem cometer erros.",
+  "key": "Chave",
+  "keyEntry": "{digit} é {symbol}",
+  "row": "Números para codificar",
+  "currentDigit": "Número atual: {digit}",
+  "answered": "Sua resposta para {digit}: {symbol}",
+  "palette": "Escolha o símbolo do número marcado",
+  "rightAnswer": "Símbolo certo",
+  "done": "Respondidos: {n}",
+  "symbols": {
+    "ring-dot": "anel com um ponto",
+    "double-ring": "dois anéis",
+    "crescent": "lua crescente",
+    "half-disc": "círculo com a metade de baixo preenchida",
+    "split-diamond": "losango com uma linha",
+    "triangle-dot": "triângulo com um ponto",
+    "bow-tie": "dois triângulos que se tocam pelas pontas",
+    "corner-square": "quadrado com um canto preenchido",
+    "wave": "onda",
+    "steps": "degraus",
+    "rising-bars": "três barras crescentes",
+    "chevrons": "duas pontas de seta empilhadas"
+  }
+}

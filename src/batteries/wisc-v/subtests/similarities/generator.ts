@@ -2,6 +2,8 @@ import { createRng, type Rng } from '../../../../core/rng'
 import type { ChoiceItem } from '../../../../core/types'
 import { bank as de } from './items.de'
 import { bank as en } from './items.en'
+import { bank as ptBR } from './items.pt-BR'
+import { bank as ptPT } from './items.pt-PT'
 
 /** Two words whose common category or property the child names. */
 export interface SimilaritiesStem {
@@ -29,7 +31,7 @@ export interface SimilaritiesBank {
 
 export type SimilaritiesItem = ChoiceItem<SimilaritiesStem, string>
 
-export const banks = { en, de } as const
+export const banks = { en, de, 'pt-BR': ptBR, 'pt-PT': ptPT } as const
 export type BankLocale = keyof typeof banks
 
 /** Item bank for a UI locale; unknown locales fall back to English. */

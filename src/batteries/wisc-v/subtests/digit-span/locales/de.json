@@ -28,7 +28,7 @@
   "submit": "Fertig",
   "presentation": "Ziffernanzeige",
   "practiceCorrect": "Richtig! Gut gemerkt.",
-  "practiceWrong": "Nicht ganz. Richtig wäre {answer} gewesen.",
+  "practiceWrong": "Gut versucht! Richtig wäre {answer} gewesen.",
   "next": "Weiter",
   "trialProgress": "Reihe {n}"
 }

@@ -1,0 +1,7 @@
+{
+  "name": "Matrizes de Figuras",
+  "short": "Completa grelhas 3 × 3 de figuras abstratas.",
+  "instructions": "Cada tarefa mostra uma grelha 3 × 3 de figuras abstratas em que falta a célula do canto inferior direito.\nAs figuras mudam segundo regras que se aplicam ao longo das linhas e das colunas. Uma regra pode dizer respeito à forma, ao preenchimento, ao número de figuras, ao tamanho ou à orientação; uma característica pode manter-se igual, mudar passo a passo ou assumir cada um de três valores uma vez por linha e por coluna.\nDescobre as regras e escolhe a figura que completa a grelha. Não há limite de tempo e cada resposta conta uma vez.",
+  "matrixLabel": "Grelha de {size} por {size} figuras, falta a célula do canto inferior direito",
+  "optionLabel": "Opção {n}"
+}

@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Cognitive test batteries modeled on professional intelligence tests – English and German." />
     <title>IQ Test</title>
+    <script>
+      // Apply the stored text size before the app loads, so the page does not jump.
+      // Keep in sync with src/core/display.ts.
+      try {
+        var s = { large: '125%', xlarge: '150%' }[localStorage.getItem('iq-test:text-size:v1')]
+        if (s) document.documentElement.style.fontSize = s
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <div id="app"></div>

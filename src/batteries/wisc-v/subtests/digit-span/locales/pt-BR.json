@@ -1,0 +1,34 @@
+{
+  "name": "Memória de Números",
+  "short": "Memorize números e repita-os na mesma ordem, de trás para a frente ou em ordem crescente",
+  "instructions": "Os números vão aparecer na tela um de cada vez. Preste atenção – cada número fica visível por cerca de um segundo.\nQuando o último número sumir, digite sua resposta no teclado numérico da tela ou no seu teclado e depois aperte Pronto.\nSão três partes. Em cada parte as sequências de números ficam mais longas. Uma parte termina quando as duas sequências de um mesmo tamanho não foram respondidas corretamente.",
+  "parts": {
+    "forward": {
+      "title": "Mesma ordem",
+      "instructions": "Digite os números exatamente na ordem em que você os viu.\nExemplo: você vê 4 e depois 9 – você digita 4 9."
+    },
+    "backward": {
+      "title": "De trás para a frente",
+      "instructions": "Agora digite os números na ordem inversa, começando pelo último que você viu.\nExemplo: você vê 4 e depois 9 – você digita 9 4."
+    },
+    "sequencing": {
+      "title": "Do menor para o maior",
+      "instructions": "Agora digite os números em ordem, do menor para o maior. Se um número aparecer duas vezes, digite-o duas vezes.\nExemplo: você vê 8, 3, 8 – você digita 3 8 8."
+    }
+  },
+  "partProgress": "Parte {n} de {total}",
+  "tryExample": "Fazer um exemplo",
+  "watch": "Observe os números …",
+  "yourTurn": "Sua vez: digite os números e aperte Pronto.",
+  "keyboardHint": "Você também pode usar as teclas de números, Backspace e Enter do seu teclado.",
+  "answerLabel": "Sua resposta",
+  "noDigits": "nenhum número ainda",
+  "keypad": "Teclado numérico",
+  "backspace": "Apagar o último número",
+  "submit": "Pronto",
+  "presentation": "Exibição dos números",
+  "practiceCorrect": "Correto! Boa memória.",
+  "practiceWrong": "Não foi dessa vez. A resposta certa era {answer}.",
+  "next": "Próximo",
+  "trialProgress": "Sequência {n}"
+}

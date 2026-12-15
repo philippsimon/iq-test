@@ -33,6 +33,14 @@ async function seed(page: Page, results: unknown[], child?: unknown) {
   )
 }
 
+/** Opens a results page; partial results are behind the results gate, so reveal them like an adult would. */
+async function openResults(page: Page, path: string) {
+  await page.goto(path)
+  const locked = page.getByTestId('results-locked')
+  await expect(page.getByTestId('ability-report').or(locked)).toBeVisible()
+  if (await locked.isVisible()) await locked.getByRole('button').first().click()
+}
+
 const T = {
   en: { full: /about \d+–\d+/, strength: 'Relative strength', weakness: 'Relative weakness', needAge: 'Enter the child', pdfWord: 'Working Memory' },
   de: { full: /etwa \d+–\d+/, strength: 'Relative Stärke', weakness: 'Relative Schwäche', needAge: 'Gib das Alter', pdfWord: 'Arbeitsged' },
@@ -43,7 +51,7 @@ for (const lang of ['en', 'de'] as const) {
     test('asks for age, then shows bands and profile', async ({ browser }) => {
       const page = await pageWithLocale(browser, lang)
       await seed(page, ALL)
-      await page.goto('./#/battery/wisc-v/results')
+      await openResults(page, './#/battery/wisc-v/results')
       await expect(page.getByTestId('need-age')).toContainText(T[lang].needAge)
       await page.getByTestId('child-years').fill('10')
       await page.getByTestId('child-months').fill('0')
@@ -62,7 +70,7 @@ for (const lang of ['en', 'de'] as const) {
     test('exports a PNG image and a PDF report', async ({ browser }) => {
       const page = await pageWithLocale(browser, lang)
       await seed(page, ALL, { nickname: 'Mia', years: 10, months: 3 })
-      await page.goto('./#/battery/wisc-v/results')
+      await openResults(page, './#/battery/wisc-v/results')
       await expect(page.getByTestId('band-full')).toBeVisible()
 
       const [png] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-image').click()])
@@ -83,7 +91,7 @@ for (const lang of ['en', 'de'] as const) {
 test('nonverbal band works without the verbal subtest; full band then explains what is missing', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, ALL.filter((x) => x.subtestId !== 'similarities'), { nickname: '', years: 10, months: 0 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   await expect(page.getByTestId('band-nonverbal')).toContainText(/about \d+–\d+/)
   await expect(page.getByTestId('band-full')).toContainText('including verbal comprehension')
 })
@@ -92,7 +100,7 @@ for (const years of ['4', '40']) {
   test(`no estimate for age ${years} (outside the norm ages)`, async ({ browser }) => {
     const page = await pageWithLocale(browser, 'en')
     await seed(page, ALL)
-    await page.goto('./#/battery/wisc-v/results')
+    await openResults(page, './#/battery/wisc-v/results')
     await page.getByTestId('child-years').fill(years)
     await expect(page.getByTestId('age-out-of-range')).toContainText('6–16')
     await expect(page.getByTestId('band-full')).toHaveCount(0)
@@ -104,7 +112,7 @@ for (const years of ['4', '40']) {
 test('months are clamped and empty months count as 0 in the PDF', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, ALL, { nickname: 'Mia', years: 10, months: 15 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
   const text = readFileSync((await pdf.path())!).toString('latin1')
   expect(text).toContain('10 years, 11 months')
@@ -116,7 +124,7 @@ test('months are clamped and empty months count as 0 in the PDF', async ({ brows
 test('PDF reports completed areas even when there is too little data for a profile', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, [ALL[0], ALL[2]], { nickname: '', years: 10, months: 0 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
   const text = readFileSync((await pdf.path())!).toString('latin1')
   // similarities 14/24 and matrix 15/26 are both 58 %; the other three areas are not taken
@@ -127,7 +135,7 @@ test('PDF reports completed areas even when there is too little data for a profi
 test('a nickname in a non-Latin script still produces a PDF', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, ALL, { nickname: 'Алиса 小明', years: 10, months: 0 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
   const bytes = readFileSync((await pdf.path())!)
   expect(bytes.subarray(0, 4).toString()).toBe('%PDF')
@@ -138,7 +146,7 @@ test('a nickname in a non-Latin script still produces a PDF', async ({ browser }
 test('too little data shows no estimate and no profile', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, [ALL[0], ALL[2]], { nickname: '', years: 10, months: 0 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   await expect(page.getByTestId('band-full')).toContainText('at least four areas')
   await expect(page.getByTestId('band-nonverbal')).toContainText('at least three')
   await expect(page.getByTestId('profile-need-more')).toBeVisible()
@@ -147,7 +155,7 @@ test('too little data shows no estimate and no profile', async ({ browser }) => 
 test('deleting results also deletes child details', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, ALL, { nickname: 'Mia', years: 10, months: 3 })
-  await page.goto('./#/battery/wisc-v/results')
+  await openResults(page, './#/battery/wisc-v/results')
   page.on('dialog', (d) => d.accept())
   await page.getByRole('button', { name: 'Delete my results' }).click()
   await expect(page.getByTestId('results-empty')).toBeVisible()
@@ -159,9 +167,19 @@ test('icar battery shows the profile but no age estimate', async ({ browser }) =
   const page = await pageWithLocale(browser, 'en')
   const ir = (subtestId: string, rawScore: number) => ({ ...r(subtestId, rawScore, 12), batteryId: 'icar' })
   await seed(page, [ir('matrix-reasoning', 6), ir('letter-number-series', 10), ir('verbal-reasoning', 7)])
-  await page.goto('./#/battery/icar/results')
+  await openResults(page, './#/battery/icar/results')
   await expect(page.getByTestId('ability-report')).toBeVisible()
   await expect(page.getByTestId('band-full')).toHaveCount(0)
   await expect(page.getByTestId('profile-LN')).toHaveAttribute('data-level', 'strength')
   await expect(page.getByTestId('ability-report')).toContainText('About the person')
+})
+
+test('the report stays hidden behind the results gate until revealed', async ({ browser }) => {
+  const page = await pageWithLocale(browser, 'en')
+  await seed(page, ALL.slice(0, 3), { nickname: 'Mia', years: 10, months: 0 })
+  await page.goto('./#/battery/wisc-v/results')
+  await expect(page.getByTestId('results-locked')).toBeVisible()
+  await expect(page.getByTestId('ability-report')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Show results now (for adults)' }).click()
+  await expect(page.getByTestId('ability-report')).toBeVisible()
 })

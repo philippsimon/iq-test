@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 /**
  * Coding (wisc-v). `?time=<s>` shortens the scored phase so the time-out is
  * reached quickly. The answer key is read from `data-correct-symbol` only.
  */
 const texts = {
-  en: { name: 'Coding', practice: 'Try an example', correct: 'Correct!', incorrect: 'Not quite', score: 'Your score: 5 of 120', palette: 'Choose the symbol for the marked digit' },
-  de: { name: 'Zeichen zuordnen', practice: 'Beispiel ausprobieren', correct: 'Richtig!', incorrect: 'Nicht ganz', score: 'Dein Ergebnis: 5 von 120', palette: 'Wähle das Zeichen für die markierte Ziffer' },
+  en: { name: 'Coding', practice: 'Try an example', correct: 'Correct!', incorrect: 'Good try', score: 'Your score: 5 of 120', palette: 'Choose the symbol for the marked digit' },
+  de: { name: 'Zeichen zuordnen', practice: 'Beispiel ausprobieren', correct: 'Richtig!', incorrect: 'Gut versucht', score: 'Dein Ergebnis: 5 von 120', palette: 'Wähle das Zeichen für die markierte Ziffer' },
 } as const
 
 const correctSymbol = async (page: Page) =>
@@ -59,7 +59,7 @@ for (const lang of ['en', 'de'] as const) {
     await expect(page.getByTestId('answered-count')).toContainText('6')
     await expect(page.getByTestId('coding-row').getByRole('img')).toHaveCount(6)
 
-    await expect(page.getByTestId('subtest-score')).toHaveText(t.score, { timeout: 15_000 })
+    await expectScore(page, t.score, { timeout: 15_000 })
     const stored = await page.evaluate(() => localStorage.getItem('iq-test:results:v1'))
     expect(JSON.parse(stored!)).toEqual([expect.objectContaining({ subtestId: 'coding', rawScore: 5, maxScore: 120 })])
   })
@@ -73,7 +73,8 @@ test('coding: leaving the page stops the timer and saves nothing', async ({ page
     await page.getByTestId('next').click()
   }
   await page.getByTestId('start-scored').click()
-  await page.getByRole('link', { name: 'Back to overview' }).click()
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('link', { name: 'Leave test' }).click()
   await expect(page).toHaveURL(/#\/battery\/wisc-v$/)
   await page.waitForTimeout(3000)
   expect(await page.evaluate(() => localStorage.getItem('iq-test:results:v1'))).toBeNull()

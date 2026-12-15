@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
+import FocusBar from './components/FocusBar.vue'
+import { useDisplaySettings } from './composables/useDisplaySettings'
+
+const { focusMode } = useDisplaySettings()
 </script>
 
 <template>
@@ -11,10 +15,11 @@ import AppHeader from './components/AppHeader.vue'
     >{{ $t('app.skipToContent') }}</a
   >
   <div class="flex min-h-screen flex-col">
-    <AppHeader />
-    <main id="main" ref="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 outline-none">
+    <FocusBar v-if="focusMode" />
+    <AppHeader v-else />
+    <main id="main" ref="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 outline-none" :class="focusMode ? 'py-3' : 'py-8'">
       <RouterView />
     </main>
-    <AppFooter />
+    <AppFooter v-if="!focusMode" />
   </div>
 </template>

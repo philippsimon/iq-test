@@ -12,6 +12,7 @@ const symbol = computed(() => getSymbol(props.id))
     viewBox="0 0 40 40"
     :width="size"
     :height="size"
+    :style="{ width: `${size / 16}rem`, height: `${size / 16}rem` }"
     :role="label ? 'img' : undefined"
     :aria-label="label"
     :aria-hidden="label ? undefined : 'true'"

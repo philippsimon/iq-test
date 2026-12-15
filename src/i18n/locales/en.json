@@ -11,7 +11,9 @@
   },
   "languages": {
     "en": "English",
-    "de": "Deutsch"
+    "de": "Deutsch",
+    "pt-BR": "Português (Brasil)",
+    "pt-PT": "Português (Portugal)"
   },
   "home": {
     "heading": "Choose a test battery",
@@ -52,7 +54,7 @@
     "minutes": "about {n} min",
     "start": "Start",
     "retake": "Retake",
-    "completed": "Completed: {score} of {max}",
+    "completed": "Completed",
     "notStarted": "Not started",
     "noSubtests": "Subtests for this area are coming soon.",
     "viewResults": "View results"
@@ -67,14 +69,14 @@
     "startPractice": "Try an example",
     "startScored": "Start the test",
     "correct": "Correct!",
-    "incorrect": "Not quite. The correct answer is highlighted.",
+    "incorrect": "Good try! The right answer is highlighted.",
     "next": "Next",
     "item": "Item {n} of {total}",
     "timeLeft": "Time left: {s} s",
-    "finished": "Well done! This subtest is finished.",
-    "yourScore": "Your score: {score} of {max}",
+    "finished": "Well done! This part is finished.",
     "toOverview": "Back to overview",
-    "toResults": "See all results"
+    "toResults": "See all results",
+    "finishedHint": "You can take a short break now."
   },
   "results": {
     "heading": "Your results",
@@ -88,7 +90,10 @@
     "empty": "You have not completed any subtest yet.",
     "delete": "Delete my results",
     "confirmDelete": "Really delete all results of this battery?",
-    "deleted": "Your results have been deleted."
+    "deleted": "Your results have been deleted.",
+    "progress": "{done} of {total} subtests finished",
+    "lockedHint": "Results are shown once all subtests are finished, so that children do not see scores in between.",
+    "showNow": "Show results now (for adults)"
   },
   "batteries": {
     "wisc-v": {
@@ -105,6 +110,19 @@
     }
   },
   "notFound": "Page not found.",
+  "display": {
+    "textSize": "Text size",
+    "sizes": {
+      "normal": "Normal text size",
+      "large": "Large text size",
+      "xlarge": "Extra large text size"
+    }
+  },
+  "focus": {
+    "menu": "Menu",
+    "leave": "Leave test",
+    "leaveHint": "Answers of this unfinished subtest are not saved."
+  },
   "report": {
     "heading": "Ability report",
     "intro": "This report compares the results with what is roughly expected at the child's age and shows the child's relative strengths and weaknesses.",

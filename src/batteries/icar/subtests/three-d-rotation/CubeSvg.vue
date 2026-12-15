@@ -18,6 +18,7 @@ const grey = (shade: number) => {
     viewBox="-1.95 -2.15 3.9 4.3"
     :width="size ?? 120"
     :height="(size ?? 120) * (4.3 / 3.9)"
+    :style="{ width: `${(size ?? 120) / 16}rem`, height: `${((size ?? 120) * (4.3 / 3.9)) / 16}rem` }"
     data-testid="cube"
     :data-view="JSON.stringify(view)"
   >

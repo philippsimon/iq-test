@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const BATTERY = 'wisc-v'
 const AREA = 'FRI'
@@ -17,6 +17,7 @@ const texts = {
     score: (s: number, m: number) => `Your score: ${s} of ${m}`,
     toResults: 'See all results',
     delete: 'Delete my results',
+    showNow: 'Show results now (for adults)',
   },
   de: {
     startPractice: 'Beispiel ausprobieren',
@@ -27,6 +28,7 @@ const texts = {
     score: (s: number, m: number) => `Dein Ergebnis: ${s} von ${m}`,
     toResults: 'Alle Ergebnisse ansehen',
     delete: 'Meine Ergebnisse löschen',
+    showNow: 'Ergebnisse jetzt anzeigen (für Erwachsene)',
   },
 } as const
 
@@ -64,9 +66,13 @@ for (const lang of ['en', 'de'] as const) {
         const k = await correctIndex(page)
         await runner.getByRole('button', { name: t.option(k + 1), exact: true }).click()
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(t.score(ITEMS, ITEMS))
+      await expectScore(page, t.score(ITEMS, ITEMS))
 
       await page.getByRole('link', { name: t.toResults }).click()
+      // Only one subtest is finished: scores stay hidden until an adult reveals them.
+      await expect(page.getByTestId('results-locked')).toBeVisible()
+      await expect(page.getByTestId(`index-${AREA}`)).toHaveCount(0)
+      await page.getByRole('button', { name: t.showNow }).click()
       await expect(page.getByTestId(`index-${AREA}`)).toContainText('100 %')
       page.on('dialog', (dialog) => dialog.accept())
       await page.getByRole('button', { name: t.delete }).click()
@@ -86,5 +92,5 @@ test('stops after three wrong answers in a row', async ({ browser }) => {
     const k = await correctIndex(page)
     await page.getByRole('button', { name: texts.en.option(((k + 1) % OPTIONS) + 1), exact: true }).click()
   }
-  await expect(page.getByTestId('subtest-score')).toHaveText(texts.en.score(0, ITEMS))
+  await expectScore(page, texts.en.score(0, ITEMS))
 })

@@ -67,3 +67,18 @@ for (const lang of ['en', 'de'] as const) {
     })
   }
 }
+
+// Tablet in distraction-free test mode with large text, menu closed and open.
+for (const lang of ['en', 'de'] as const) {
+  test(`${lang}-tablet-focus-mode`, async ({ browser }) => {
+    const page = await pageWithLocale(browser, lang)
+    await page.setViewportSize({ width: 820, height: 1180 })
+    await page.addInitScript(() => localStorage.setItem('iq-test:text-size:v1', 'large'))
+    await page.goto('./#/battery/wisc-v/matrix-reasoning?seed=1')
+    await page.getByTestId('subtest-frame').getByRole('button').first().click()
+    await page.waitForTimeout(300)
+    await page.screenshot({ path: `docs/screenshots/${lang}-tablet-focus-mode.png` })
+    await page.getByTestId('focus-menu-button').click()
+    await page.screenshot({ path: `docs/screenshots/${lang}-tablet-focus-menu.png` })
+  })
+}

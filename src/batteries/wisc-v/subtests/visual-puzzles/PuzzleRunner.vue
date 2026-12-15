@@ -73,7 +73,7 @@ const isSolution = (i: number) => item.value.solution.includes(i)
           'border-slate-200': !selected.includes(i) && !(confirmed && isSolution(i)),
           'border-brand-600 bg-brand-50 ring-2 ring-brand-600': selected.includes(i) && !confirmed,
           'border-green-600 bg-green-50': confirmed && isSolution(i),
-          'border-red-500 bg-red-50': confirmed && selected.includes(i) && !isSolution(i),
+          'border-amber-600 bg-amber-50': confirmed && selected.includes(i) && !isSolution(i),
           'opacity-60': !confirmed && !selected.includes(i) && selected.length >= 3,
         }"
         @click="toggle(i)"
@@ -99,7 +99,7 @@ const isSolution = (i: number) => item.value.solution.includes(i)
       </UiButton>
     </div>
     <div v-if="confirmed" class="flex items-center gap-4" role="status" data-testid="feedback">
-      <p :class="lastCorrect ? 'text-green-700' : 'text-red-700'">
+      <p :class="lastCorrect ? 'text-green-700' : 'text-slate-800'">
         {{ lastCorrect ? $t('subtest.correct') : $t('subtest.incorrect') }}
       </p>
       <UiButton data-testid="next" @click="advance">{{ $t('subtest.next') }}</UiButton>

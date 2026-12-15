@@ -1,11 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const URL = './#/battery/wisc-v/similarities?seed=1'
 
 const texts = {
-  en: { name: 'Similarities', practicePair: /carrot\s*–\s*potato/, firstPair: /bus\s*–\s*train/, score: 'Your score: 24 of 24', zero: 'Your score: 0 of 24' },
-  de: { name: 'Gemeinsamkeiten', practicePair: /Möhre\s*–\s*Kartoffel/, firstPair: /Straßenbahn\s*–\s*Auto/, score: 'Dein Ergebnis: 24 von 24', zero: 'Dein Ergebnis: 0 von 24' },
+  en: { name: 'Similarities', practicePair: /carrot\s*–\s*potato/, firstPair: /bus\s*–\s*train/, score: 'Your score: 24 of 24', zero: 'Your score: 0 of 24', ids: 'sim-en' },
+  de: { name: 'Gemeinsamkeiten', practicePair: /Möhre\s*–\s*Kartoffel/, firstPair: /Straßenbahn\s*–\s*Auto/, score: 'Dein Ergebnis: 24 von 24', zero: 'Dein Ergebnis: 0 von 24', ids: 'sim-de' },
+  'pt-BR': { name: 'Semelhanças', practicePair: /cenoura\s*–\s*batata/, firstPair: /ônibus\s*–\s*trem/, score: 'Sua pontuação: 24 de 24', zero: 'Sua pontuação: 0 de 24', ids: 'sim-ptbr' },
+  'pt-PT': { name: 'Semelhanças', practicePair: /cenoura\s*–\s*batata/, firstPair: /autocarro\s*–\s*comboio/, score: 'A tua pontuação: 24 de 24', zero: 'A tua pontuação: 0 de 24', ids: 'sim-ptpt' },
 } as const
 
 async function correctIndex(page: Page): Promise<number> {
@@ -27,7 +29,7 @@ async function doPractice(page: Page): Promise<void> {
   await page.getByTestId('start-scored').click()
 }
 
-for (const lang of ['en', 'de'] as const) {
+for (const lang of ['en', 'de', 'pt-BR', 'pt-PT'] as const) {
   test.describe(`similarities (${lang})`, () => {
     test('practice with feedback, then all scored items', async ({ browser }) => {
       const page = await pageWithLocale(browser, lang)
@@ -49,10 +51,10 @@ for (const lang of ['en', 'de'] as const) {
 
       await expect(page.getByTestId('word-pair')).toHaveText(texts[lang].firstPair)
       for (let n = 0; n < 24; n++) {
-        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `sim-${lang}-${String(n + 1).padStart(2, '0')}`)
+        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `${texts[lang].ids}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, true)
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].score)
+      await expectScore(page, texts[lang].score)
     })
 
     test('stops after three wrong answers in a row', async ({ browser }) => {
@@ -60,7 +62,7 @@ for (const lang of ['en', 'de'] as const) {
       await page.goto(URL)
       await doPractice(page)
       for (let n = 0; n < 3; n++) await answer(page, false)
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].zero)
+      await expectScore(page, texts[lang].zero)
     })
   })
 }
@@ -70,6 +72,7 @@ test('keeps the item language when the UI language changes mid-test', async ({ b
   await page.goto(URL)
   await doPractice(page)
   await expect(page.getByTestId('word-pair')).toHaveText(texts.en.firstPair)
+  await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByTestId('language-switcher').selectOption('de')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.de.name)
   await expect(page.getByTestId('word-pair')).toHaveText(texts.en.firstPair)
