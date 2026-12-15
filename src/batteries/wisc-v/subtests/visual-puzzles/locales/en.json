@@ -1,0 +1,13 @@
+{
+  "name": "Visual Puzzles",
+  "short": "Which three pieces make the shape?",
+  "instructions": "At the top you see a shape. Below are six pieces. Find the three pieces that fit together to make exactly this shape.\n\nYou may imagine turning a piece, but not flipping it over. The pieces must not overlap and must not leave gaps. Each square of a piece is as big as a square of the shape.\n\nChoose three pieces, then press “Confirm”. Choose a piece again to deselect it.",
+  "question": "Which three pieces together make this shape?",
+  "targetLabel": "Shape to build, made of {n} squares",
+  "pieceLabel": "Piece {n}, {cells} squares",
+  "selected": "selected",
+  "selectedCount": "{n} of 3 pieces selected",
+  "confirm": "Confirm",
+  "solutionPiece": "part of the solution",
+  "piecesGroup": "Pieces"
+}

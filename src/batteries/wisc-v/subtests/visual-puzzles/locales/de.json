@@ -1,0 +1,13 @@
+{
+  "name": "Figurenpuzzle",
+  "short": "Welche drei Teile ergeben die Figur?",
+  "instructions": "Oben siehst du eine Figur. Darunter liegen sechs Teile. Finde die drei Teile, die zusammen genau diese Figur ergeben.\n\nDu darfst dir vorstellen, ein Teil zu drehen, aber nicht, es umzudrehen wie ein Blatt Papier. Die Teile dürfen sich nicht überlappen und keine Lücken lassen. Jedes Kästchen eines Teils ist so groß wie ein Kästchen der Figur.\n\nWähle drei Teile aus und drücke dann auf „Bestätigen“. Wählst du ein Teil noch einmal, ist es nicht mehr ausgewählt.",
+  "question": "Welche drei Teile ergeben zusammen diese Figur?",
+  "targetLabel": "Figur zum Nachbauen aus {n} Kästchen",
+  "pieceLabel": "Teil {n}, {cells} Kästchen",
+  "selected": "ausgewählt",
+  "selectedCount": "{n} von 3 Teilen ausgewählt",
+  "confirm": "Bestätigen",
+  "solutionPiece": "gehört zur Lösung",
+  "piecesGroup": "Teile"
+}
