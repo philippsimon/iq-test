@@ -52,7 +52,7 @@
     "minutes": "about {n} min",
     "start": "Start",
     "retake": "Retake",
-    "completed": "Completed: {score} of {max}",
+    "completed": "Completed",
     "notStarted": "Not started",
     "noSubtests": "Subtests for this area are coming soon.",
     "viewResults": "View results"
@@ -67,14 +67,14 @@
     "startPractice": "Try an example",
     "startScored": "Start the test",
     "correct": "Correct!",
-    "incorrect": "Not quite. The correct answer is highlighted.",
+    "incorrect": "Good try! The right answer is highlighted.",
     "next": "Next",
     "item": "Item {n} of {total}",
     "timeLeft": "Time left: {s} s",
-    "finished": "Well done! This subtest is finished.",
-    "yourScore": "Your score: {score} of {max}",
+    "finished": "Well done! This part is finished.",
     "toOverview": "Back to overview",
-    "toResults": "See all results"
+    "toResults": "See all results",
+    "finishedHint": "Take a short break if you like, then go on with the next part."
   },
   "results": {
     "heading": "Your results",
@@ -88,7 +88,10 @@
     "empty": "You have not completed any subtest yet.",
     "delete": "Delete my results",
     "confirmDelete": "Really delete all results of this battery?",
-    "deleted": "Your results have been deleted."
+    "deleted": "Your results have been deleted.",
+    "progress": "{done} of {total} subtests finished",
+    "lockedHint": "Results are shown once all subtests are finished, so that children do not see scores in between.",
+    "showNow": "Show results now (for adults)"
   },
   "batteries": {
     "wisc-v": {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const texts = {
   en: {
@@ -7,7 +7,7 @@ const texts = {
     startPractice: 'Try an example',
     startScored: 'Start the test',
     correct: 'Correct!',
-    incorrect: 'Not quite',
+    incorrect: 'Good try',
     target: 'Cube to compare',
     option: 'Cube 1',
     score: (n: number) => `Your score: ${n} of 12`,
@@ -17,7 +17,7 @@ const texts = {
     startPractice: 'Beispiel ausprobieren',
     startScored: 'Test starten',
     correct: 'Richtig!',
-    incorrect: 'Nicht ganz',
+    incorrect: 'Gut versucht',
     target: 'Vergleichswürfel',
     option: 'Würfel 1',
     score: (n: number) => `Dein Ergebnis: ${n} von 12`,
@@ -51,7 +51,7 @@ for (const lang of ['en', 'de'] as const) {
         // answer the last item wrongly to check scoring
         await page.getByTestId(`option-${i === 11 ? (c + 1) % 6 : c}`).click()
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(tx.score(11))
+      await expectScore(page, tx.score(11))
     })
 
     test('wrong practice answer shows the correct one', async ({ browser }) => {

@@ -195,13 +195,13 @@ onBeforeUnmount(() => {
       <div
         v-else
         class="space-y-3 rounded-lg border-2 p-4"
-        :class="correct ? 'border-green-600 bg-green-50' : 'border-red-500 bg-red-50'"
+        :class="correct ? 'border-green-600 bg-green-50' : 'border-amber-400 bg-amber-50'"
         role="status"
         data-testid="digit-span-feedback"
         :data-correct="String(correct)"
       >
-        <p class="font-medium" :class="correct ? 'text-green-800' : 'text-red-800'">
-          <span aria-hidden="true">{{ correct ? '✓' : '✗' }}</span>
+        <p class="font-medium" :class="correct ? 'text-green-800' : 'text-slate-800'">
+          <span aria-hidden="true">{{ correct ? '✓' : '→' }}</span>
           {{
             correct
               ? $t(`${base}.practiceCorrect`)

@@ -18,6 +18,11 @@ const summary = computed(() =>
   battery.value ? summarizeByIndex(subtests.value, results.value, battery.value.indexAreas) : [],
 )
 const hasAny = computed(() => summary.value.some((s) => s.completed > 0))
+const doneCount = computed(() => subtests.value.filter((s) => resultOf(props.batteryId, s.id)).length)
+// Scores stay hidden until every subtest is finished, so children are not
+// discouraged in between; an adult can still reveal them early.
+const revealed = ref(false)
+const locked = computed(() => hasAny.value && doneCount.value < subtests.value.length && !revealed.value)
 
 function onDelete() {
   if (window.confirm(t('results.confirmDelete'))) {
@@ -36,6 +41,11 @@ function onDelete() {
     <DisclaimerNote />
     <p v-if="deleted" role="status" class="text-sm text-green-700">{{ $t('results.deleted') }}</p>
     <p v-if="!hasAny" data-testid="results-empty" class="text-slate-600">{{ $t('results.empty') }}</p>
+    <div v-else-if="locked" data-testid="results-locked" class="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+      <p class="text-lg font-medium">{{ $t('results.progress', { done: doneCount, total: subtests.length }) }}</p>
+      <p class="text-slate-700">{{ $t('results.lockedHint') }}</p>
+      <UiButton variant="secondary" @click="revealed = true">{{ $t('results.showNow') }}</UiButton>
+    </div>
     <template v-else>
       <h2 class="text-xl font-semibold">{{ $t('results.byIndex') }}</h2>
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

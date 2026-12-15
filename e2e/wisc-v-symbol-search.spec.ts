@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 /**
  * Symbol search (wisc-v). `?time=<s>` shortens the scored phase. Keyboard:
@@ -43,7 +43,7 @@ for (const lang of ['en', 'de'] as const) {
     await page.getByTestId(`answer-${(await answerOf(page)) === 'yes' ? 'no' : 'yes'}`).click()
     await expect(page.getByTestId('answered-count')).toContainText('5')
 
-    await expect(page.getByTestId('subtest-score')).toHaveText(t.score, { timeout: 15_000 })
+    await expectScore(page, t.score, { timeout: 15_000 })
     const stored = await page.evaluate(() => localStorage.getItem('iq-test:results:v1'))
     expect(JSON.parse(stored!)).toEqual([expect.objectContaining({ subtestId: 'symbol-search', rawScore: 3, maxScore: 60 })])
   })

@@ -109,7 +109,7 @@ const buttons = computed(() =>
         :class="{
           'border-slate-300': !showFeedback || (b.answer !== item.answer && b.answer !== selected),
           'border-green-600 bg-green-50': showFeedback && b.answer === item.answer,
-          'border-red-500 bg-red-50': showFeedback && b.answer === selected && b.answer !== item.answer,
+          'border-amber-400 bg-amber-50': showFeedback && b.answer === selected && b.answer !== item.answer,
         }"
         @click="answer(b.answer)"
       >
@@ -119,7 +119,7 @@ const buttons = computed(() =>
     </div>
 
     <div v-if="showFeedback" class="flex flex-wrap items-center gap-4" role="status" data-testid="feedback">
-      <p :class="selected === item.answer ? 'text-green-700' : 'text-red-700'">
+      <p :class="selected === item.answer ? 'text-green-700' : 'text-slate-800'">
         {{ selected === item.answer ? t('subtest.correct') : t(`${base}.rightAnswer`, { answer: t(`${base}.${item.answer}`) }) }}
       </p>
       <UiButton data-testid="next" @click="advance">{{ t('subtest.next') }}</UiButton>

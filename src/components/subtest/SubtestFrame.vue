@@ -18,7 +18,6 @@ const emit = defineEmits<{ complete: [result: SubtestResult] }>()
 type Phase = 'intro' | 'practice' | 'ready' | 'test' | 'done'
 const phase = ref<Phase>('intro')
 const startedAt = ref(0)
-const score = ref({ raw: 0, max: 0 })
 const base = `subtests.${props.batteryId}.${props.subtestId}`
 
 // Distraction-free mode while the visitor works on items (see app-shell spec).
@@ -37,7 +36,6 @@ function startTest() {
   phase.value = 'test'
 }
 function finish(rawScore: number, maxScore: number) {
-  score.value = { raw: rawScore, max: maxScore }
   phase.value = 'done'
   emit('complete', {
     batteryId: props.batteryId,
@@ -79,10 +77,8 @@ function finish(rawScore: number, maxScore: number) {
     </div>
 
     <div v-else class="mt-4 space-y-4" data-testid="subtest-done">
-      <p class="text-lg">{{ $t('subtest.finished') }}</p>
-      <p class="text-2xl font-bold text-brand-700" data-testid="subtest-score">
-        {{ $t('subtest.yourScore', { score: score.raw, max: score.max }) }}
-      </p>
+      <p class="text-2xl font-semibold text-brand-700" role="status">{{ $t('subtest.finished') }}</p>
+      <p class="text-lg text-slate-700">{{ $t('subtest.finishedHint') }}</p>
       <div class="flex gap-3">
         <RouterLink :to="`/battery/${batteryId}`" class="rounded-md border border-slate-300 px-4 py-2 text-sm">
           {{ $t('subtest.toOverview') }}

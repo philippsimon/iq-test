@@ -153,7 +153,7 @@ function moveFocus(event: KeyboardEvent) {
           :class="{
             'border-slate-300': !showFeedback || (symbol !== item.answer && symbol !== selected),
             'border-green-600 bg-green-50': showFeedback && symbol === item.answer,
-            'border-red-500 bg-red-50': showFeedback && symbol === selected && symbol !== item.answer,
+            'border-amber-400 bg-amber-50': showFeedback && symbol === selected && symbol !== item.answer,
           }"
           @click="choose(symbol)"
         >
@@ -169,7 +169,7 @@ function moveFocus(event: KeyboardEvent) {
     </div>
 
     <div v-if="showFeedback" class="flex items-center gap-4" role="status" data-testid="feedback">
-      <p :class="selected === item.answer ? 'text-green-700' : 'text-red-700'">
+      <p :class="selected === item.answer ? 'text-green-700' : 'text-slate-800'">
         {{ selected === item.answer ? t('subtest.correct') : t('subtest.incorrect') }}
       </p>
       <UiButton data-testid="next" @click="advance">{{ t('subtest.next') }}</UiButton>

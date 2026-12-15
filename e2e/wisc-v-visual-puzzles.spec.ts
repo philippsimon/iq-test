@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const texts = {
   en: {
@@ -8,7 +8,7 @@ const texts = {
     startScored: 'Start the test',
     confirm: 'Confirm',
     correct: 'Correct!',
-    incorrect: 'Not quite',
+    incorrect: 'Good try',
     piece: /^Piece 1,/,
     target: /^Shape to build/,
     score: (n: number) => `Your score: ${n} of 20`,
@@ -19,7 +19,7 @@ const texts = {
     startScored: 'Test starten',
     confirm: 'Bestätigen',
     correct: 'Richtig!',
-    incorrect: 'Nicht ganz',
+    incorrect: 'Gut versucht',
     piece: /^Teil 1,/,
     target: /^Figur zum Nachbauen/,
     score: (n: number) => `Dein Ergebnis: ${n} von 20`,
@@ -83,7 +83,7 @@ for (const lang of ['en', 'de'] as const) {
           await answer(page, s, tx.confirm)
         }
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(tx.score(19))
+      await expectScore(page, tx.score(19))
     })
 
     test('discontinues after three wrong answers in a row', async ({ browser }) => {
@@ -100,7 +100,7 @@ for (const lang of ['en', 'de'] as const) {
         const w = [0, 1, 2, 3, 4, 5].find((x) => !s.includes(x))!
         await answer(page, [s[0]!, s[1]!, w], tx.confirm)
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(tx.score(0))
+      await expectScore(page, tx.score(0))
     })
   })
 }

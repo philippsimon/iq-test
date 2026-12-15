@@ -28,7 +28,7 @@
   "submit": "Done",
   "presentation": "Digit display",
   "practiceCorrect": "Correct! Well remembered.",
-  "practiceWrong": "Not quite. The right answer was {answer}.",
+  "practiceWrong": "Good try! The right answer was {answer}.",
   "next": "Next",
   "trialProgress": "Row {n}"
 }

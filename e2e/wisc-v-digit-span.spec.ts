@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 /**
  * Digit memory (wisc-v/digit-span). `?fast=1` shortens the digit presentation
@@ -16,7 +16,7 @@ const texts = {
     backward: 'Backwards',
     sequencing: 'Smallest to largest',
     score: 'Your score: 7 of 46',
-    completed: 'Completed: 7 of 46',
+    completed: 'Completed',
   },
   de: {
     name: 'Zahlen merken',
@@ -28,7 +28,7 @@ const texts = {
     backward: 'Rückwärts',
     sequencing: 'Von klein nach groß',
     score: 'Dein Ergebnis: 7 von 46',
-    completed: 'Abgeschlossen: 7 von 46',
+    completed: 'Erledigt',
   },
 } as const
 
@@ -109,7 +109,7 @@ for (const lang of ['en', 'de'] as const) {
     await answer(page, 'sequencing-3-2', false)
 
     await expect(page.getByTestId('subtest-done')).toBeVisible()
-    await expect(page.getByTestId('subtest-score')).toHaveText(t.score)
+    await expectScore(page, t.score)
 
     await page.goto('./#/battery/wisc-v')
     await expect(page.getByTestId('subtest-card-digit-span')).toContainText(t.completed)

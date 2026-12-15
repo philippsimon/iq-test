@@ -52,7 +52,7 @@
     "minutes": "ca. {n} Min.",
     "start": "Starten",
     "retake": "Wiederholen",
-    "completed": "Abgeschlossen: {score} von {max}",
+    "completed": "Erledigt",
     "notStarted": "Noch nicht begonnen",
     "noSubtests": "Untertests für diesen Bereich folgen bald.",
     "viewResults": "Ergebnisse ansehen"
@@ -67,14 +67,14 @@
     "startPractice": "Beispiel ausprobieren",
     "startScored": "Test starten",
     "correct": "Richtig!",
-    "incorrect": "Nicht ganz. Die richtige Antwort ist hervorgehoben.",
+    "incorrect": "Gut versucht! Die richtige Antwort ist markiert.",
     "next": "Weiter",
     "item": "Aufgabe {n} von {total}",
     "timeLeft": "Verbleibende Zeit: {s} s",
-    "finished": "Gut gemacht! Dieser Untertest ist beendet.",
-    "yourScore": "Dein Ergebnis: {score} von {max}",
+    "finished": "Super gemacht! Dieser Teil ist geschafft.",
     "toOverview": "Zurück zur Übersicht",
-    "toResults": "Alle Ergebnisse ansehen"
+    "toResults": "Alle Ergebnisse ansehen",
+    "finishedHint": "Mach gern eine kurze Pause und dann weiter mit dem nächsten Teil."
   },
   "results": {
     "heading": "Deine Ergebnisse",
@@ -88,7 +88,10 @@
     "empty": "Du hast noch keinen Untertest abgeschlossen.",
     "delete": "Meine Ergebnisse löschen",
     "confirmDelete": "Wirklich alle Ergebnisse dieser Batterie löschen?",
-    "deleted": "Deine Ergebnisse wurden gelöscht."
+    "deleted": "Deine Ergebnisse wurden gelöscht.",
+    "progress": "{done} von {total} Untertests abgeschlossen",
+    "lockedHint": "Die Ergebnisse werden angezeigt, wenn alle Untertests abgeschlossen sind, damit Kinder zwischendurch keine Punktzahlen sehen.",
+    "showNow": "Ergebnisse jetzt anzeigen (für Erwachsene)"
   },
   "batteries": {
     "wisc-v": {

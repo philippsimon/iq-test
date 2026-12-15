@@ -84,7 +84,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         :class="{
           'border-slate-200': !showFeedback || (i !== item.correctIndex && i !== selected),
           'border-green-600 bg-green-50': showFeedback && i === item.correctIndex,
-          'border-red-500 bg-red-50': showFeedback && i === selected && i !== item.correctIndex,
+          'border-amber-400 bg-amber-50': showFeedback && i === selected && i !== item.correctIndex,
         }"
         @click="choose(i)"
       >
@@ -92,7 +92,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
       </button>
     </div>
     <div v-if="showFeedback" class="flex items-center gap-4" role="status" data-testid="feedback">
-      <p :class="selected === item.correctIndex ? 'text-green-700' : 'text-red-700'">
+      <p :class="selected === item.correctIndex ? 'text-green-700' : 'text-slate-800'">
         {{ selected === item.correctIndex ? $t('subtest.correct') : $t('subtest.incorrect') }}
       </p>
       <UiButton data-testid="next" @click="advance">{{ $t('subtest.next') }}</UiButton>
