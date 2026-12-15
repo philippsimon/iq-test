@@ -1,0 +1,7 @@
+{
+  "name": "Figurenmatrizen",
+  "short": "Ergänze 3 × 3 Raster aus abstrakten Figuren.",
+  "instructions": "Jede Aufgabe zeigt ein Raster aus 3 × 3 abstrakten Figuren, in dem das Feld unten rechts fehlt.\nDie Figuren verändern sich nach Regeln, die entlang der Zeilen und Spalten gelten. Eine Regel kann die Form, die Füllung, die Anzahl, die Größe oder die Ausrichtung betreffen: Ein Merkmal bleibt gleich, ändert sich schrittweise oder nimmt in jeder Zeile und Spalte jeden von drei Werten genau einmal an.\nFinde die Regeln heraus und wähle die Figur, die das Raster vervollständigt. Es gibt kein Zeitlimit; jede richtige Antwort zählt einen Punkt.",
+  "matrixLabel": "Raster aus {size} mal {size} Figuren, das Feld unten rechts fehlt",
+  "optionLabel": "Antwort {n}"
+}
