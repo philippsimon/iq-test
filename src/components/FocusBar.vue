@@ -29,6 +29,10 @@ function close(returnFocus = true) {
 function onKey(event: KeyboardEvent) {
   if (event.key === 'Escape') close()
 }
+function onFocusOut(event: FocusEvent) {
+  const next = event.relatedTarget as Node | null
+  if (open.value && next && root.value && !root.value.contains(next)) close(false)
+}
 function onPointer(event: PointerEvent) {
   if (open.value && root.value && !root.value.contains(event.target as Node)) close(false)
 }
@@ -39,7 +43,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointer))
 
 <template>
   <header class="bg-white" data-testid="focus-bar">
-    <div ref="root" class="relative mx-auto flex max-w-5xl justify-end px-4 pt-3" @keydown="onKey">
+    <div ref="root" class="relative mx-auto flex max-w-5xl justify-end px-4 pt-3" @keydown="onKey" @focusout="onFocusOut">
       <button
         ref="button"
         type="button"

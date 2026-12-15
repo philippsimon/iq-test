@@ -12,8 +12,8 @@ const result = (subtestId: string, rawScore: number) => ({
 })
 
 const texts = {
-  en: { progress: '2 of 4 subtests finished', showNow: 'Show results now (for adults)', completed: 'Completed', score: /\d+ of 12/ },
-  de: { progress: '2 von 4 Untertests abgeschlossen', showNow: 'Ergebnisse jetzt anzeigen (für Erwachsene)', completed: 'Erledigt', score: /\d+ von 12/ },
+  en: { delete: 'Delete my results', progress: '2 of 4 subtests finished', showNow: 'Show results now (for adults)', completed: 'Completed', score: /\d+ of 12/ },
+  de: { delete: 'Meine Ergebnisse löschen', progress: '2 von 4 Untertests abgeschlossen', showNow: 'Ergebnisse jetzt anzeigen (für Erwachsene)', completed: 'Erledigt', score: /\d+ von 12/ },
 } as const
 
 for (const lang of ['en', 'de'] as const) {
@@ -30,6 +30,7 @@ for (const lang of ['en', 'de'] as const) {
       await page.goto('./#/battery/icar/results')
       await expect(page.getByTestId('results-locked')).toContainText(t.progress)
       await expect(page.getByTestId('index-MR')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: t.delete })).toBeVisible()
       await page.getByRole('button', { name: t.showNow }).click()
       await expect(page.getByTestId('results-locked')).toHaveCount(0)
       await expect(page.locator('[data-testid^="index-"]').first()).toBeVisible()

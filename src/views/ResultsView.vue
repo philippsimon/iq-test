@@ -44,7 +44,10 @@ function onDelete() {
     <div v-else-if="locked" data-testid="results-locked" class="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
       <p class="text-lg font-medium">{{ $t('results.progress', { done: doneCount, total: subtests.length }) }}</p>
       <p class="text-slate-700">{{ $t('results.lockedHint') }}</p>
-      <UiButton variant="secondary" @click="revealed = true">{{ $t('results.showNow') }}</UiButton>
+      <div class="flex flex-wrap gap-3">
+        <UiButton variant="secondary" @click="revealed = true">{{ $t('results.showNow') }}</UiButton>
+        <UiButton variant="danger" @click="onDelete">{{ $t('results.delete') }}</UiButton>
+      </div>
     </div>
     <template v-else>
       <h2 class="text-xl font-semibold">{{ $t('results.byIndex') }}</h2>

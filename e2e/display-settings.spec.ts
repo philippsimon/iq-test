@@ -54,9 +54,16 @@ for (const lang of ['en', 'de'] as const) {
       await expect(page.getByRole('link', { name: t.leave })).toBeHidden()
       await expect(menu).toBeFocused()
 
+      // Tabbing out of the open menu closes it.
+      await menu.click()
+      await expect(page.getByTestId('text-size-normal')).toBeFocused()
+      for (let i = 0; i < 5; i++) await page.keyboard.press('Tab')
+      await expect(page.getByRole('link', { name: t.leave })).toBeHidden()
+
       // Finish practice and all scored items: normal chrome comes back.
       const runner = page.getByTestId('choice-runner')
       await page.getByTestId(`option-${await runner.getAttribute('data-correct-index')}`).click()
+      await expect(page.getByTestId('correct-mark')).toHaveCount(1)
       await page.getByTestId('next').click()
       await page.getByRole('button', { name: t.start }).click()
       await expect(nav).toHaveCount(0)

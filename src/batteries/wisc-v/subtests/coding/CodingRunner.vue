@@ -153,7 +153,7 @@ function moveFocus(event: KeyboardEvent) {
           :class="{
             'border-slate-300': !showFeedback || (symbol !== item.answer && symbol !== selected),
             'border-green-600 bg-green-50': showFeedback && symbol === item.answer,
-            'border-amber-400 bg-amber-50': showFeedback && symbol === selected && symbol !== item.answer,
+            'border-amber-600 bg-amber-50': showFeedback && symbol === selected && symbol !== item.answer,
           }"
           @click="choose(symbol)"
         >

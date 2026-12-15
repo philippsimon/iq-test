@@ -109,10 +109,11 @@ const buttons = computed(() =>
         :class="{
           'border-slate-300': !showFeedback || (b.answer !== item.answer && b.answer !== selected),
           'border-green-600 bg-green-50': showFeedback && b.answer === item.answer,
-          'border-amber-400 bg-amber-50': showFeedback && b.answer === selected && b.answer !== item.answer,
+          'border-amber-600 bg-amber-50': showFeedback && b.answer === selected && b.answer !== item.answer,
         }"
         @click="answer(b.answer)"
       >
+        <span v-if="showFeedback && b.answer === item.answer" aria-hidden="true">✓</span>
         {{ b.label }}
         <kbd class="rounded border border-slate-300 bg-slate-100 px-1.5 text-sm font-normal text-slate-600" aria-hidden="true">{{ b.key }}</kbd>
       </button>

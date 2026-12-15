@@ -80,15 +80,21 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         type="button"
         :data-testid="`option-${i}`"
         :disabled="selected !== null"
-        class="flex min-h-14 items-center justify-center rounded-lg border-2 bg-white p-2 transition hover:border-brand-600"
+        class="relative flex min-h-14 items-center justify-center rounded-lg border-2 bg-white p-2 transition hover:border-brand-600"
         :class="{
           'border-slate-200': !showFeedback || (i !== item.correctIndex && i !== selected),
           'border-green-600 bg-green-50': showFeedback && i === item.correctIndex,
-          'border-amber-400 bg-amber-50': showFeedback && i === selected && i !== item.correctIndex,
+          'border-amber-600 bg-amber-50': showFeedback && i === selected && i !== item.correctIndex,
         }"
         @click="choose(i)"
       >
         <slot name="option" :option="option" :index="i" />
+        <span
+          v-if="showFeedback && i === item.correctIndex"
+          class="absolute -top-2 -right-2 rounded-full bg-green-700 px-1.5 text-xs font-bold text-white"
+          aria-hidden="true"
+          data-testid="correct-mark"
+        >✓</span>
       </button>
     </div>
     <div v-if="showFeedback" class="flex items-center gap-4" role="status" data-testid="feedback">

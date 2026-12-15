@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
       <div
         v-else
         class="space-y-3 rounded-lg border-2 p-4"
-        :class="correct ? 'border-green-600 bg-green-50' : 'border-amber-400 bg-amber-50'"
+        :class="correct ? 'border-green-600 bg-green-50' : 'border-amber-600 bg-amber-50'"
         role="status"
         data-testid="digit-span-feedback"
         :data-correct="String(correct)"

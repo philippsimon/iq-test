@@ -73,7 +73,7 @@ const isSolution = (i: number) => item.value.solution.includes(i)
           'border-slate-200': !selected.includes(i) && !(confirmed && isSolution(i)),
           'border-brand-600 bg-brand-50 ring-2 ring-brand-600': selected.includes(i) && !confirmed,
           'border-green-600 bg-green-50': confirmed && isSolution(i),
-          'border-amber-400 bg-amber-50': confirmed && selected.includes(i) && !isSolution(i),
+          'border-amber-600 bg-amber-50': confirmed && selected.includes(i) && !isSolution(i),
           'opacity-60': !confirmed && !selected.includes(i) && selected.length >= 3,
         }"
         @click="toggle(i)"
