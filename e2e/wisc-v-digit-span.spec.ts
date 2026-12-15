@@ -128,7 +128,13 @@ test('digit span: digits appear one at a time with normal timing', async ({ brow
   // Keypad is locked while digits are shown.
   await expect(page.getByTestId('key-1')).toBeDisabled()
   await expect(display).toHaveText(expected[0]!)
+  const digit = page.getByTestId('shown-digit')
+  const firstSize = await digit.evaluate((e) => e.getBoundingClientRect().height)
   await expect(display).toHaveText(expected[1]!)
+  // Regression: the second digit used to reuse the pause dot's element and render tiny.
+  await expect(digit).toHaveText(expected[1]!)
+  expect(await digit.evaluate((e) => e.getBoundingClientRect().height)).toBe(firstSize)
+  expect(firstSize).toBeGreaterThan(60)
   await expect(trial).toHaveAttribute('data-stage', 'responding', { timeout: 5000 })
   await expect(page.getByTestId('key-1')).toBeEnabled()
   await expect(display).not.toContainText(expected[1]!)

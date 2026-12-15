@@ -123,12 +123,15 @@ onBeforeUnmount(() => {
     >
       <span
         v-if="stage === 'presenting' && shown !== null"
-        :key="shownIndex"
+        :key="`digit-${shownIndex}`"
+        data-testid="shown-digit"
         class="text-8xl font-bold tabular-nums text-slate-900"
         >{{ shown }}</span
       >
-      <span v-else-if="stage === 'presenting'" class="size-3 rounded-full bg-slate-300" aria-hidden="true"></span>
-      <span v-else class="text-sm text-slate-400" aria-hidden="true">· · ·</span>
+      <!-- Explicit, distinct keys: Vue's automatic branch keys (0, 1, 2) would collide with
+           a numeric digit key and reuse the dot element for the second digit (tiny digit bug). -->
+      <span v-else-if="stage === 'presenting'" key="pause" class="size-3 rounded-full bg-slate-300" aria-hidden="true"></span>
+      <span v-else key="done" class="text-sm text-slate-400" aria-hidden="true">· · ·</span>
     </div>
 
     <div class="mx-auto max-w-xs space-y-3">
