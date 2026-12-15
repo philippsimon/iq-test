@@ -1,0 +1,7 @@
+{
+  "name": "Pattern Puzzles",
+  "short": "Find the missing piece of a picture pattern.",
+  "instructions": "Each puzzle is a grid of pictures that follow a pattern. One square is empty and marked with a question mark.\nLook at how the shapes change from left to right and from top to bottom: their form, their filling, how many there are, how big they are and which way they point.\nThen choose the picture below that fits in the empty square. Take your time – there is no time limit.",
+  "matrixLabel": "Pattern of {size} by {size} squares, the bottom right square is missing",
+  "optionLabel": "Option {n}"
+}
