@@ -21,6 +21,22 @@ npm run check        # typecheck, unit tests, build, Playwright
 npm run screenshots  # docs/screenshots/{en,de}-*.png
 ```
 
+## Screenshots
+
+| English | Deutsch |
+| --- | --- |
+| ![Home EN](docs/screenshots/en-home.png) | ![Home DE](docs/screenshots/de-home.png) |
+| ![Matrix EN](docs/screenshots/en-wisc-v-matrix-reasoning-practice.png) | ![3D DE](docs/screenshots/de-icar-three-d-rotation-practice.png) |
+
+All screenshots: [docs/screenshots/](docs/screenshots).
+
+## License
+
+[MIT](LICENSE). All test items are original to this project, so the whole
+repository, items included, is MIT licensed. No WISC-V or ICAR material is
+included (ADR-0004, ADR-0009); if official ICAR items are ever added they must
+stay out of this repository under their own terms.
+
 ## Disclaimer
 
 For education and self-exploration only. Not a clinical or diagnostic

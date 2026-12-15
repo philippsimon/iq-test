@@ -10,6 +10,11 @@ automatically when `npm run check` passes (ADR-0007).
 | --- | --- | --- |
 | `bootstrap-app-shell` | Vue/Vite/Tailwind app, EN/DE i18n from browser, battery selection with audience, test engine contract, Playwright, CI + GitHub Pages | done |
 
+Status: Phase 1, Phase 1b and `visual-puzzles` are done (merged 2026-12-15 from
+changes add-matrix-reasoning, add-digit-span, add-processing-speed,
+add-verbal-subtests, add-letter-number-series, add-spatial-subtests). The
+backlog now lives in GitHub issues.
+
 ## Phase 1 – Children's battery modeled on the WISC-V structure (parallel worktrees)
 
 The WISC-V groups subtests into five primary index areas. We build one
