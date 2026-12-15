@@ -1,0 +1,8 @@
+{
+  "name": "Séries de Letras e Números",
+  "short": "Descubra a regra por trás de uma série de letras ou números e escolha o termo seguinte.",
+  "instructions": "Cada tarefa mostra uma sequência de números ou letras que seguem uma regra oculta. O último termo está faltando e aparece marcado com um ponto de interrogação.\nDescubra a regra e escolha o termo que vem a seguir. As letras usam o alfabeto de A a Z.\nNão há limite de tempo, então use o tempo que precisar.",
+  "prompt": "Qual é o próximo termo?",
+  "series": "Série: {terms}",
+  "missing": "termo em falta"
+}

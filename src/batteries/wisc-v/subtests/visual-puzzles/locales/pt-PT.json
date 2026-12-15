@@ -1,0 +1,13 @@
+{
+  "name": "Puzzles Visuais",
+  "short": "Que três peças formam a figura?",
+  "instructions": "Em cima vês uma figura. Em baixo há seis peças. Encontra as três peças que, juntas, formam exatamente essa figura.\n\nPodes imaginar uma peça rodada, mas não virada ao contrário. As peças não se podem sobrepor nem deixar espaços vazios. Cada quadradinho de uma peça tem o mesmo tamanho que um quadradinho da figura.\n\nEscolhe três peças e depois carrega em “Confirmar”. Escolhe outra vez uma peça para a desmarcar.",
+  "question": "Que três peças juntas formam esta figura?",
+  "targetLabel": "Figura a construir, feita de {n} quadradinhos",
+  "pieceLabel": "Peça {n}, {cells} quadradinhos",
+  "selected": "selecionada",
+  "selectedCount": "{n} de 3 peças selecionadas",
+  "confirm": "Confirmar",
+  "solutionPiece": "faz parte da solução",
+  "piecesGroup": "Peças"
+}

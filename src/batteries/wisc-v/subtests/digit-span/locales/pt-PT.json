@@ -1,0 +1,34 @@
+{
+  "name": "Memória de Algarismos",
+  "short": "Memoriza algarismos e repete-os pela mesma ordem, de trás para a frente ou por ordem crescente",
+  "instructions": "Os algarismos vão aparecer no ecrã um de cada vez. Presta atenção – cada algarismo fica visível durante cerca de um segundo.\nQuando o último algarismo desaparecer, escreve a tua resposta no teclado numérico do ecrã ou no teu teclado e depois carrega em Pronto.\nHá três partes. Em cada parte as sequências de algarismos ficam mais compridas. Uma parte termina quando as duas sequências do mesmo comprimento não foram respondidas corretamente.",
+  "parts": {
+    "forward": {
+      "title": "Mesma ordem",
+      "instructions": "Escreve os algarismos exatamente pela ordem em que os viste.\nExemplo: vês 4 e depois 9 – escreves 4 9."
+    },
+    "backward": {
+      "title": "De trás para a frente",
+      "instructions": "Agora escreve os algarismos pela ordem inversa, a começar pelo último que viste.\nExemplo: vês 4 e depois 9 – escreves 9 4."
+    },
+    "sequencing": {
+      "title": "Do mais pequeno para o maior",
+      "instructions": "Agora escreve os algarismos ordenados do mais pequeno para o maior. Se um algarismo aparecer duas vezes, escreve-o duas vezes.\nExemplo: vês 8, 3, 8 – escreves 3 8 8."
+    }
+  },
+  "partProgress": "Parte {n} de {total}",
+  "tryExample": "Experimentar um exemplo",
+  "watch": "Observa os algarismos …",
+  "yourTurn": "É a tua vez: escreve os algarismos e carrega em Pronto.",
+  "keyboardHint": "Também podes usar as teclas dos algarismos, Backspace e Enter do teu teclado.",
+  "answerLabel": "A tua resposta",
+  "noDigits": "ainda sem algarismos",
+  "keypad": "Teclado numérico",
+  "backspace": "Apagar o último algarismo",
+  "submit": "Pronto",
+  "presentation": "Apresentação dos algarismos",
+  "practiceCorrect": "Certo! Boa memória.",
+  "practiceWrong": "Não é bem assim. A resposta certa era {answer}.",
+  "next": "Seguinte",
+  "trialProgress": "Sequência {n}"
+}

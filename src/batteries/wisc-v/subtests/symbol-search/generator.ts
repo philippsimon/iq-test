@@ -78,10 +78,13 @@ export function scoreSymbolSearch(items: readonly SearchItem[], responses: reado
   return Math.max(0, score)
 }
 
-/** Keyboard scheme: Y or J (German "Ja"; Y/Z swap on QWERTZ) mean yes, N means no, in every language. */
+/**
+ * Keyboard scheme: Y, J (German "Ja"; Y/Z swap on QWERTZ) or S (Portuguese
+ * "Sim") mean yes, N means no, in every language.
+ */
 export function keyToAnswer(key: string): Answer | null {
   const k = key.toLowerCase()
-  if (k === 'y' || k === 'j') return 'yes'
+  if (k === 'y' || k === 'j' || k === 's') return 'yes'
   if (k === 'n') return 'no'
   return null
 }

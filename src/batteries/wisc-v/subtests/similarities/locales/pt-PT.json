@@ -1,0 +1,6 @@
+{
+  "name": "Semelhanças",
+  "short": "Em que se parecem duas palavras?",
+  "instructions": "Vais ver duas palavras. Pensa em que se parecem – o que têm em comum.\nEscolhe a resposta que diz melhor em que as duas se parecem. Algumas respostas são verdadeiras, mas não são as melhores: procura a coisa mais importante que as duas palavras têm em comum.\nO teste para sozinho depois de algumas respostas erradas seguidas.",
+  "prompt": "Em que se parecem estas duas coisas?"
+}

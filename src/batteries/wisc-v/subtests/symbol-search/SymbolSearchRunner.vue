@@ -2,7 +2,7 @@
 /**
  * Runs symbol-search items. Practice: feedback after each answer, untimed.
  * Scored: advances immediately and ends at the time limit or after the last
- * item. Keyboard: Y or J = yes, N = no (both languages). Emits `done(raw, max)`.
+ * item. Keyboard: Y, J or S = yes, N = no (all languages). Emits `done(raw, max)`.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -103,7 +103,7 @@ const buttons = computed(() =>
         :key="b.answer"
         type="button"
         :data-testid="`answer-${b.answer}`"
-        :aria-keyshortcuts="b.answer === 'yes' ? 'Y J' : 'N'"
+        :aria-keyshortcuts="b.answer === 'yes' ? 'Y J S' : 'N'"
         :aria-disabled="showFeedback ? 'true' : undefined"
         class="flex min-w-32 items-center justify-center gap-2 rounded-lg border-2 bg-white px-5 py-3 text-lg font-semibold transition hover:border-brand-600"
         :class="{
