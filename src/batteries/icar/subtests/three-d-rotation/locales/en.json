@@ -1,0 +1,8 @@
+{
+  "name": "3D Rotation",
+  "short": "Which cube is the same cube, only turned?",
+  "instructions": "At the top you see a cube. Each of its six faces carries a different symbol, and the direction in which a symbol points matters. Only three faces are visible; the other three are hidden at the back.\n\nBelow are six cubes. Exactly one of them is the same cube after it has been turned. All the others cannot be this cube: a symbol may point the wrong way, two symbols may be swapped, or the arrangement may be a mirror image.\n\nThe cube may show faces that were hidden before. Take your time – there is no time limit.",
+  "question": "Which cube below is this cube, turned?",
+  "targetLabel": "Cube to compare, with a symbol on each of three visible faces",
+  "optionLabel": "Cube {n}"
+}
