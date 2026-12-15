@@ -40,7 +40,8 @@ release-please (ADR-0011). Use Conventional Commit PR titles.
 ## CI/CD
 
 `.github/workflows/ci.yml` runs type check, unit tests, build and Playwright on
-every push and pull request. On `main` it deploys `dist/` to GitHub Pages.
+every push and pull request. `deploy.yml` deploys `dist/` to GitHub Pages only
+after CI passed on a push to `main`; pull requests never deploy.
 `pr-title.yml` checks Conventional Commit PR titles, `release.yml` maintains
 the release PR, `project-sync.yml` mirrors labels to the project board and
 `claude-review.yml` runs an optional automatic review.
