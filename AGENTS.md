@@ -1,0 +1,60 @@
+# Agent guide
+
+Instructions for AI coding agents (Claude Code, Codex, Cursor, ...) and humans
+working on this repository. Keep this file short and current.
+
+## What this is
+
+A static, multilingual (English + German) web app that hosts cognitive test
+batteries. The first battery follows the structure of the WISC-V with
+original items (see `docs/adr/0004-*`). Deployed to GitHub Pages.
+
+## Read first
+
+1. `docs/adr/README.md` – decisions and their status. `Proposed` ADRs are
+   waiting for the owner: do not silently change them.
+2. `openspec/specs/` – current behaviour (source of truth for *what*).
+3. `openspec/changes/` – planned/in-progress work.
+4. `docs/workflow.md` – branch + worktree workflow.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Dev server |
+| `npm run typecheck` | `vue-tsc` type check |
+| `npm run test:unit` | Vitest unit tests |
+| `npm run test:e2e` | Playwright UI tests (builds + previews) |
+| `npm run screenshots` | Regenerate `docs/screenshots/*.png` in EN and DE |
+| `npm run check` | Everything above that gates a merge |
+| `openspec list` / `openspec validate --all` | Inspect / validate specs |
+
+## Workflow rules
+
+- Spec first: every feature starts as an OpenSpec change
+  (`openspec new change <id>`: proposal, specs, design, tasks).
+- One change = one branch `feature/<id>` = one worktree
+  (`scripts/worktree.sh new <id>`).
+- Merge into `main` only when `npm run check` passes on the merge result
+  (`scripts/worktree.sh merge <id>`), then `openspec archive <id> -y`.
+- Need a decision that changes the product or stack? Write a `Proposed` ADR
+  and ask the owner; keep working on the recommended option if it is easy to
+  undo.
+- Small commits, imperative messages, no unrelated reformatting.
+
+## Code rules
+
+- `src/core/` is framework-free TypeScript (no Vue imports). Put all item
+  generation and scoring there or in a subtest's `generator.ts`.
+- Generators are pure and seeded (`createRng(seed)`), never `Math.random()`.
+- Every user-visible string goes through i18n. English and German key sets
+  must match (enforced by a unit test). Docs and code comments are English.
+- New subtest = new folder under `src/batteries/<battery>/subtests/<id>/`
+  (see ADR-0008). Do not edit shared registries.
+- Never copy items, images, norms or wording from published, copyrighted
+  tests. Never display an IQ, percentile or diagnosis.
+- Accessibility: buttons are real `<button>`s, every interactive element has
+  an accessible name, colour is never the only cue.
+- UI tests use roles and accessible names (`getByRole`) or `data-testid`, not
+  CSS classes.

@@ -1,0 +1,24 @@
+# Architecture Decision Records
+
+We record significant decisions as ADRs using the format from
+[Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
+
+| ADR | Title | Status |
+| --- | --- | --- |
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
+| [0002](0002-ui-framework.md) | UI framework | Proposed (awaiting owner decision) |
+| [0003](0003-style-framework.md) | Style framework | Proposed (awaiting owner decision) |
+| [0004](0004-wisc-v-content-and-copyright.md) | WISC-V content and copyright | Proposed (awaiting owner decision) |
+| [0005](0005-hosting-and-routing.md) | Hosting on GitHub Pages with hash routing | Accepted |
+| [0006](0006-internationalization.md) | Internationalization and language detection | Accepted |
+| [0007](0007-branching-and-worktrees.md) | Feature branches, worktrees and automatic merges | Accepted |
+| [0008](0008-pluggable-test-architecture.md) | Pluggable, framework-free test engine | Accepted |
+
+## Process
+
+1. Copy `template.md` to `NNNN-short-title.md` with the next free number.
+2. Set status `Proposed` and list the options with consequences.
+3. Decisions that change the product goal or tech stack are **asked of the
+   project owner** before they become `Accepted`. Work may continue on the
+   recommended option while waiting, as long as it is easy to undo.
+4. Never edit an accepted ADR's decision; supersede it with a new ADR.
