@@ -9,7 +9,7 @@ export function isLocale(value: unknown): value is Locale {
 
 /**
  * Maps one BCP 47 language tag to a supported locale, or null (ADR-0006).
- * Portuguese has two variants (ADR-0012): `pt-BR` and a bare `pt` give
+ * Portuguese has two variants (ADR-0013): `pt-BR` and a bare `pt` give
  * Brazilian Portuguese; every other region (`pt-PT`, `pt-AO`, `pt-MZ`, …)
  * follows the European norm and gives European Portuguese.
  */

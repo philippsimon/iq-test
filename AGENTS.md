@@ -59,7 +59,7 @@ types modeled on ICAR). Deployed to GitHub Pages.
   generation and scoring there or in a subtest's `generator.ts`.
 - Generators are pure and seeded (`createRng(seed)`), never `Math.random()`.
 - Every user-visible string goes through i18n. Every locale (`en`, `de`,
-  `pt-BR`, `pt-PT`, ADR-0012) needs the same keys as English, and every
+  `pt-BR`, `pt-PT`, ADR-0013) needs the same keys as English, and every
   subtest needs a file per locale (both enforced by unit tests). Docs and code comments are English.
 - New subtest = new folder under `src/batteries/<battery>/subtests/<id>/`
   (see ADR-0008). Do not edit shared registries.

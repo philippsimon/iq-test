@@ -1,4 +1,4 @@
-# 0012. Portuguese in two variants (pt-BR and pt-PT)
+# 0013. Portuguese in two variants (pt-BR and pt-PT)
 
 - Status: Accepted
 - Date: 2026-12-15
