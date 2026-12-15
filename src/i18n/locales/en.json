@@ -114,7 +114,9 @@
       "years": "Age (years)",
       "months": "and months",
       "localOnly": "Stored only on this device.",
-      "needAge": "Enter the child's age to see the age-based estimate."
+      "needAge": "Enter the child's age to see the age-based estimate.",
+      "headingAdult": "About the person",
+      "outsideAges": "The age-based estimate is only available for ages {from}–{to}. The profile below compares percent correct instead."
     },
     "profile": {
       "heading": "Strengths and weaknesses",
@@ -128,7 +130,8 @@
       "scaleLow": "below age level",
       "scaleMid": "typical for age",
       "scaleHigh": "above age level",
-      "chartLabel": "Profile chart of the index areas"
+      "chartLabel": "Profile chart of the index areas",
+      "legendAge": "Shaded zone: typical range for the age (provisional). ▲ and ▼ mark areas clearly above or below the child's own average."
     },
     "estimate": {
       "heading": "Rough ability estimate",
@@ -136,8 +139,7 @@
       "nonverbal": "Nonverbal (language-neutral)",
       "nonverbalHint": "Uses only areas that need no language skills. Use this if the child was tested in a language that is not their strongest.",
       "range": "about {low}–{high}",
-      "rangeAria": "Estimated range {low} to {high} on the IQ scale",
-      "needMoreFull": "Needs results in at least four areas (and the child's age).",
+      "needMoreFull": "Needs results in at least four areas including verbal comprehension (and the child's age).",
       "needMoreNonverbal": "Needs results in at least three of the nonverbal areas (and the child's age).",
       "caveat": "Rough, unvalidated estimate. Our tests are not normed; the expected values per age are provisional assumptions. The true value can lie outside this range. This is not an IQ test result and not a diagnosis.",
       "classes": {
@@ -148,7 +150,9 @@
         "highAverage": "high average",
         "above": "above average",
         "wellAbove": "well above average"
-      }
+      },
+      "above": "above {low}",
+      "below": "below {high}"
     },
     "areas": {
       "VCI": {
@@ -203,7 +207,10 @@
       "rawScores": "Raw scores per subtest",
       "method": "How this was calculated",
       "methodText": "For each subtest the raw score was compared with a provisional expected value for the child's age (norm set {norms}). The differences were averaged per area and combined into an overall value on the IQ scale (mean 100, standard deviation 15). Because the expected values are assumptions and not data from a standardisation sample, the result is shown only as a range of about ±12 points.",
-      "generatedBy": "Created with IQ Test – open-source cognitive test batteries. All data stayed on this device."
+      "generatedBy": "Created with IQ Test – open-source cognitive test batteries. All data stayed on this device.",
+      "person": "Person",
+      "percentResult": "{p} % correct",
+      "methodProfile": "No age-based estimate was made. Areas were compared by percent correct with the average of all areas."
     }
   }
 }

@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { getBattery, subtestsOf } from '../../batteries/registry'
 import { useChild } from '../../composables/useChild'
 import { useResults } from '../../composables/useResults'
-import { buildReport, supportsEstimate } from '../../report/model'
+import { bandText, buildReport, supportsEstimate } from '../../report/model'
 import UiButton from '../UiButton.vue'
 import ProfileChart from './ProfileChart.vue'
 
@@ -56,7 +56,7 @@ async function savePdf() {
     </div>
 
     <fieldset class="flex flex-wrap items-end gap-4">
-      <legend class="mb-2 font-semibold">{{ $t('report.child.heading') }}</legend>
+      <legend class="mb-2 font-semibold">{{ model.adult ? $t('report.child.headingAdult') : $t('report.child.heading') }}</legend>
       <label class="flex flex-col text-sm">
         {{ $t('report.child.nickname') }}
         <input
@@ -94,6 +94,9 @@ async function savePdf() {
     <div v-if="withEstimate" class="space-y-3">
       <h3 class="text-lg font-semibold">{{ $t('report.estimate.heading') }}</h3>
       <p v-if="!model.hasAge" class="text-sm text-slate-600" data-testid="need-age">{{ $t('report.child.needAge') }}</p>
+      <p v-else-if="model.ageOutOfRange" class="text-sm text-slate-600" data-testid="age-out-of-range">
+        {{ $t('report.child.outsideAges', { from: model.normAges![0], to: model.normAges![1] }) }}
+      </p>
       <div v-else class="grid gap-4 md:grid-cols-2">
         <div
           v-for="[kind, band] in [['full', model.full], ['nonverbal', model.nonverbal]] as const"
@@ -103,9 +106,7 @@ async function savePdf() {
         >
           <p class="text-sm font-medium text-slate-700">{{ $t(`report.estimate.${kind}`) }}</p>
           <template v-if="band">
-            <p class="text-3xl font-bold text-brand-700" :aria-label="$t('report.estimate.rangeAria', { low: band.low, high: band.high })">
-              {{ $t('report.estimate.range', { low: band.low, high: band.high }) }}
-            </p>
+            <p class="text-3xl font-bold text-brand-700">{{ bandText(band, translate) }}</p>
             <p class="text-sm text-slate-700">{{ $t(`report.estimate.classes.${band.classification}`) }}</p>
           </template>
           <p v-else class="text-sm text-slate-600">
@@ -124,6 +125,7 @@ async function savePdf() {
       <template v-if="model.chart">
         <p class="text-sm text-slate-600">{{ $t('report.profile.explain') }}</p>
         <ProfileChart :chart="model.chart" :scale="model.scale" />
+        <p v-if="model.scale === 'age'" class="text-xs text-slate-500">{{ $t('report.profile.legendAge') }}</p>
         <ul class="grid gap-3 md:grid-cols-2" data-testid="profile-list">
           <li
             v-for="row in model.chart.rows"

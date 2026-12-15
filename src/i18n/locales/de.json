@@ -114,7 +114,9 @@
       "years": "Alter (Jahre)",
       "months": "und Monate",
       "localOnly": "Wird nur auf diesem Gerät gespeichert.",
-      "needAge": "Gib das Alter des Kindes ein, um die altersbezogene Schätzung zu sehen."
+      "needAge": "Gib das Alter des Kindes ein, um die altersbezogene Schätzung zu sehen.",
+      "headingAdult": "Angaben zur Person",
+      "outsideAges": "Die altersbezogene Schätzung gibt es nur für {from} bis {to} Jahre. Das Profil unten vergleicht stattdessen den Anteil richtiger Antworten."
     },
     "profile": {
       "heading": "Stärken und Schwächen",
@@ -128,7 +130,8 @@
       "scaleLow": "unter Altersniveau",
       "scaleMid": "altersgemäß",
       "scaleHigh": "über Altersniveau",
-      "chartLabel": "Profildiagramm der Indexbereiche"
+      "chartLabel": "Profildiagramm der Indexbereiche",
+      "legendAge": "Schattierter Bereich: typischer Bereich für das Alter (vorläufig). ▲ und ▼ markieren Bereiche deutlich über oder unter dem eigenen Durchschnitt des Kindes."
     },
     "estimate": {
       "heading": "Grobe Fähigkeitsschätzung",
@@ -136,8 +139,7 @@
       "nonverbal": "Nonverbal (sprachfrei)",
       "nonverbalHint": "Nutzt nur Bereiche, für die keine Sprachkenntnisse nötig sind. Sinnvoll, wenn das Kind nicht in seiner stärksten Sprache getestet wurde.",
       "range": "etwa {low}–{high}",
-      "rangeAria": "Geschätzter Bereich {low} bis {high} auf der IQ-Skala",
-      "needMoreFull": "Benötigt Ergebnisse in mindestens vier Bereichen (und das Alter des Kindes).",
+      "needMoreFull": "Benötigt Ergebnisse in mindestens vier Bereichen einschließlich Sprachverständnis (und das Alter des Kindes).",
       "needMoreNonverbal": "Benötigt Ergebnisse in mindestens drei nonverbalen Bereichen (und das Alter des Kindes).",
       "caveat": "Grobe, nicht validierte Schätzung. Unsere Tests sind nicht normiert; die Erwartungswerte pro Alter sind vorläufige Annahmen. Der wahre Wert kann außerhalb dieses Bereichs liegen. Dies ist kein IQ-Testergebnis und keine Diagnose.",
       "classes": {
@@ -148,7 +150,9 @@
         "highAverage": "oberer Durchschnitt",
         "above": "überdurchschnittlich",
         "wellAbove": "weit überdurchschnittlich"
-      }
+      },
+      "above": "über {low}",
+      "below": "unter {high}"
     },
     "areas": {
       "VCI": {
@@ -203,7 +207,10 @@
       "rawScores": "Rohwerte pro Untertest",
       "method": "So wurde gerechnet",
       "methodText": "Für jeden Untertest wurde der Rohwert mit einem vorläufigen Erwartungswert für das Alter des Kindes verglichen (Normsatz {norms}). Die Abweichungen wurden je Bereich gemittelt und zu einem Gesamtwert auf der IQ-Skala (Mittelwert 100, Standardabweichung 15) zusammengefasst. Da die Erwartungswerte Annahmen und keine Daten einer Normstichprobe sind, wird das Ergebnis nur als Bereich von etwa ±12 Punkten angegeben.",
-      "generatedBy": "Erstellt mit IQ-Test – Open-Source-Testbatterien. Alle Daten sind auf diesem Gerät geblieben."
+      "generatedBy": "Erstellt mit IQ-Test – Open-Source-Testbatterien. Alle Daten sind auf diesem Gerät geblieben.",
+      "person": "Person",
+      "percentResult": "{p} % richtig",
+      "methodProfile": "Es wurde keine altersbezogene Schätzung erstellt. Die Bereiche wurden über den Anteil richtiger Antworten mit dem Durchschnitt aller Bereiche verglichen."
     }
   }
 }

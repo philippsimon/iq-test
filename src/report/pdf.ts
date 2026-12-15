@@ -1,7 +1,7 @@
 /** Client-side PDF report (jsPDF). Nothing is uploaded. */
 import { jsPDF } from 'jspdf'
 import { ageText, drawProfile, type Translate } from './canvas'
-import { percentCorrect, type ReportModel } from './model'
+import { bandText, completedAreas, percentCorrect, type ReportModel } from './model'
 
 const M = 18 // margin mm
 const PAGE_W = 210
@@ -40,17 +40,48 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
     y += 2
   }
 
+  /** Built-in PDF fonts only cover Latin-1; other scripts are drawn as an image. */
+  const isLatin1 = (text: string) => [...text].every((c) => c.charCodeAt(0) <= 0xff)
+  const textImage = (text: string, size: number, x: number, yy: number) => {
+    const scale = 4
+    const pxPerMm = 3.78 * scale
+    const canvas = document.createElement('canvas')
+    const ctx0 = canvas.getContext('2d')!
+    const font = `${size * 0.3528 * pxPerMm}px system-ui, sans-serif`
+    ctx0.font = font
+    const w = Math.ceil(ctx0.measureText(text).width) + 4
+    const h = Math.ceil(size * 0.3528 * pxPerMm * 1.4)
+    canvas.width = w
+    canvas.height = h
+    const ctx = canvas.getContext('2d')!
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, w, h)
+    ctx.font = font
+    ctx.fillStyle = '#334155'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(text, 2, h / 2)
+    doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, yy - (h / pxPerMm) * 0.7, w / pxPerMm, h / pxPerMm)
+  }
+
   // Title
   doc.setFillColor(67, 56, 202)
   doc.rect(0, 0, PAGE_W, 4, 'F')
   y += 4
   heading(t('report.pdf.title'), 20)
   para(`${t(`batteries.${model.batteryId}.name`)} – ${t(`batteries.${model.batteryId}.subtitle`)}`)
+  const who = model.adult ? t('report.pdf.person') : t('report.pdf.child')
+  const nick = model.child.nickname.trim()
   const meta = [
-    model.child.nickname ? `${t('report.pdf.child')}: ${model.child.nickname}` : '',
+    nick && isLatin1(nick) ? `${who}: ${nick}` : '',
     model.hasAge ? `${t('report.pdf.age')}: ${ageText(model, t)}` : '',
     `${t('report.pdf.date')}: ${date}`,
   ].filter(Boolean)
+  if (nick && !isLatin1(nick)) {
+    para(`${who}:`)
+    y -= 6.5
+    textImage(nick, 10, M + doc.getTextWidth(`${who}: `) * 1.0, y)
+    y += 6.5
+  }
   para(meta.join('   ·   '))
   para(t('disclaimer.text'), 9, [146, 64, 14])
 
@@ -62,7 +93,7 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
   ] as const) {
     if (band) {
       para(
-        `${label}: ${t('report.estimate.range', { low: band.low, high: band.high })} (${t(`report.estimate.classes.${band.classification}`)})`,
+        `${label}: ${bandText(band, t)} (${t(`report.estimate.classes.${band.classification}`)})`,
         12,
         [67, 56, 202],
         true,
@@ -71,6 +102,9 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
     }
   }
   if (model.full || model.nonverbal) para(t('report.estimate.caveat'), 9, [146, 64, 14])
+  else if (model.ageOutOfRange && model.normAges)
+    para(t('report.child.outsideAges', { from: model.normAges[0], to: model.normAges[1] }), 10)
+  else if (model.estimate === null && model.normAges === null) para(t('report.pdf.methodProfile'), 10)
   else para(model.hasAge ? t('report.estimate.needMoreFull') : t('report.child.needAge'), 10)
 
   // Profile chart as image
@@ -94,6 +128,7 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
   // Areas
   heading(t('report.pdf.areasHeading'))
   const levels = new Map(model.chart?.rows.map((r) => [r.indexArea, r.level]) ?? [])
+  const done = completedAreas(model)
   const areaIds = [...new Set(model.subtests.map((s) => s.def.indexArea))]
   for (const area of areaIds) {
     ensure(30)
@@ -103,6 +138,8 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
     if (level) {
       const detail = level === 'typical' ? '' : ` – ${t(`report.areas.${area}.${level}`)}`
       para(`${t('report.pdf.result')}: ${t(`report.profile.levels.${level}`)}${detail}`, 10)
+    } else if (done.has(area)) {
+      para(`${t('report.pdf.result')}: ${t('report.pdf.percentResult', { p: done.get(area) })}`, 10)
     } else {
       para(`${t('report.pdf.result')}: ${t('results.notTaken')}`, 10)
     }
@@ -129,7 +166,7 @@ export function buildPdf(model: ReportModel, t: Translate, date: string): jsPDF 
 
   // Method
   heading(t('report.pdf.method'))
-  para(t('report.pdf.methodText', { norms: model.estimate?.normsId ?? '–' }), 9)
+  para(model.estimate ? t('report.pdf.methodText', { norms: model.estimate.normsId }) : t('report.pdf.methodProfile'), 9)
   para(t('footer.notice'), 8)
   para(t('report.pdf.generatedBy'), 8)
   return doc

@@ -16,7 +16,7 @@ When at least three index areas have completed subtests, the results page SHALL 
 - **THEN** working memory is labelled as a relative strength with an explanation
 
 ### Requirement: Child age and nickname are local only
-The visitor SHALL be able to enter the child's age in years and months and an optional nickname; both SHALL be stored only on the device and be deletable with the results.
+The visitor SHALL be able to enter the child's age in years and months (0–11, empty counts as 0) and an optional nickname; both SHALL be stored only on the device and be deletable with the results. Batteries for adults SHALL use neutral "person" wording.
 
 #### Scenario: Age entry
 - **WHEN** the visitor enters 10 years 3 months
@@ -24,6 +24,14 @@ The visitor SHALL be able to enter the child's age in years and months and an op
 
 ### Requirement: Rough ability band
 For batteries with provisional norms, the results page SHALL show an estimated range on the IQ scale (mean 100, SD 15) only when age is known and subtests in at least four index areas are completed; it SHALL never show a single number and SHALL label the range as a rough, unvalidated estimate.
+
+#### Scenario: Age outside the norm ages
+- **WHEN** the entered age is below 6 or 17 and above
+- **THEN** no range is shown, a note names the supported ages, and the profile uses percent correct
+
+#### Scenario: Extreme results
+- **WHEN** the whole range would lie above 130 or below 70
+- **THEN** the range is shown open-ended as "above 130" or "below 70" instead of a narrowed range
 
 #### Scenario: Too little data
 - **WHEN** only two index areas are completed

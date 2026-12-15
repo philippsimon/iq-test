@@ -17,6 +17,7 @@ const norms: NormSet = {
   id: 'wisc-v-provisional-v1',
   batteryId: 'wisc-v',
   nonverbalAreas: ['VSI', 'FRI', 'WMI', 'PSI'],
+  requiredAreasFull: ['VCI'],
   areaIntercorrelation: 0.45,
   ageRange: [6, 16],
   subtests: [

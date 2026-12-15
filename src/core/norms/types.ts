@@ -19,6 +19,8 @@ export interface NormSet {
   batteryId: string
   /** Areas that need no language skills, for the nonverbal composite. */
   nonverbalAreas: readonly string[]
+  /** Areas that must be present for the overall (full) band. */
+  requiredAreasFull: readonly string[]
   /** Assumed mean correlation between area scores (for composite scaling). */
   areaIntercorrelation: number
   /** Ages the norms cover; outside, the nearest age is used. */

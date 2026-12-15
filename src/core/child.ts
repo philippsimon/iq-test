@@ -35,3 +35,14 @@ export function clearChild(batteryId: string, store: KeyValueStore = localStorag
   delete all[batteryId]
   store.setItem(CHILD_KEY, JSON.stringify(all))
 }
+
+/** Normalises user input: whole years > 0 or null, months 0–11 (empty → 0). */
+export function sanitizeChild(info: ChildInfo): ChildInfo {
+  const years = Number(info.years)
+  const months = Math.trunc(Number(info.months))
+  return {
+    nickname: String(info.nickname ?? '').slice(0, 40),
+    years: info.years === null || info.years === ('' as never) || !Number.isFinite(years) || years <= 0 ? null : Math.trunc(years),
+    months: Number.isFinite(months) ? Math.min(11, Math.max(0, months)) : 0,
+  }
+}

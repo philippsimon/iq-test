@@ -71,11 +71,17 @@ export function areaScores(
 }
 
 export interface Band {
+  /** 'range' = low–high; 'above' = above `low`; 'below' = below `high` (open-ended at the extremes). */
+  kind: 'range' | 'above' | 'below'
   low: number
   high: number
   center: number
   areasUsed: IndexArea[]
 }
+
+/** Open-ended labels start where a full-width band would lie entirely beyond these values. */
+export const OPEN_ABOVE = 130
+export const OPEN_BELOW = 70
 
 export const BAND_HALF_WIDTH = 12
 export const MIN_AREAS_FULL = 4
@@ -95,9 +101,14 @@ export function compositeBand(
   const sdOfMean = Math.sqrt((1 + (k - 1) * intercorrelation) / k)
   const center = 100 + 15 * (meanZ / sdOfMean)
   const round5 = (v: number) => Math.round(v / 5) * 5
-  const low = clamp(round5(center - halfWidth), 55, 140)
-  const high = clamp(round5(center + halfWidth), 60, 145)
-  return { low, high, center: Math.round(center), areasUsed: areas.map((a) => a.indexArea) }
+  const low = round5(center - halfWidth)
+  const high = round5(center + halfWidth)
+  const areasUsed = areas.map((a) => a.indexArea)
+  const c = Math.round(center)
+  // Keep the full width; beyond the extremes switch to open-ended labels instead of clamping.
+  if (low >= OPEN_ABOVE) return { kind: 'above', low: OPEN_ABOVE, high, center: c, areasUsed }
+  if (high <= OPEN_BELOW) return { kind: 'below', low, high: OPEN_BELOW, center: c, areasUsed }
+  return { kind: 'range', low, high, center: c, areasUsed }
 }
 
 export type Classification =
@@ -120,6 +131,11 @@ export function classify(center: number): Classification {
   return 'wellAbove'
 }
 
+export function isAgeSupported(norms: NormSet, age: AgeInput): boolean {
+  const years = ageInYears(age)
+  return years >= norms.ageRange[0] && years < norms.ageRange[1] + 1
+}
+
 export interface AbilityEstimate {
   age: number
   areas: AreaScore[]
@@ -128,6 +144,7 @@ export interface AbilityEstimate {
   normsId: string
 }
 
+/** Callers must check `isAgeSupported` first; outside the norm ages no estimate may be shown. */
 export function estimateAbility(
   norms: NormSet,
   subtests: readonly SubtestDefinition[],
@@ -140,7 +157,9 @@ export function estimateAbility(
   return {
     age: years,
     areas,
-    full: compositeBand(areas, norms.areaIntercorrelation, MIN_AREAS_FULL),
+    full: norms.requiredAreasFull.every((r) => areas.some((a) => a.indexArea === r))
+      ? compositeBand(areas, norms.areaIntercorrelation, MIN_AREAS_FULL)
+      : null,
     nonverbal: compositeBand(nonverbalAreas, norms.areaIntercorrelation, MIN_AREAS_NONVERBAL),
     normsId: norms.id,
   }

@@ -1,5 +1,5 @@
 /** Canvas drawing for the PNG share card and the chart image in the PDF. */
-import type { ReportModel } from './model'
+import { bandText, type ReportModel } from './model'
 
 export type Translate = (key: string, params?: Record<string, unknown>) => string
 
@@ -126,7 +126,7 @@ export function renderShareCard(model: ReportModel, t: Translate, date: string):
     ctx.fillText(label, bx + 20, y)
     ctx.fillStyle = BRAND
     ctx.font = `bold 40px ${FONT}`
-    ctx.fillText(t('report.estimate.range', { low: band.low, high: band.high }), bx + 20, y + 46)
+    ctx.fillText(bandText(band, t), bx + 20, y + 46)
     ctx.fillStyle = '#334155'
     ctx.font = `20px ${FONT}`
     ctx.fillText(t(`report.estimate.classes.${band.classification}`), bx + 20, y + 72)

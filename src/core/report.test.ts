@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { areaScores, classify, compositeBand, estimateAbility, expectedAt, subtestZ } from './estimate'
+import { areaScores, classify, compositeBand, estimateAbility, expectedAt, isAgeSupported, subtestZ } from './estimate'
+import { sanitizeChild } from './child'
 import { normsFor } from './norms'
 import { buildProfile, THRESHOLD_PERCENT } from './profile'
 import type { SubtestDefinition, SubtestResult } from './types'
@@ -58,6 +59,31 @@ describe('estimate', () => {
     const young = estimateAbility(norms, subs, average10, { years: 8, months: 0 })
     expect(young.full!.center).toBeGreaterThan(110)
   })
+  it('supports only ages inside the norm range', () => {
+    expect(isAgeSupported(norms, { years: 6, months: 0 })).toBe(true)
+    expect(isAgeSupported(norms, { years: 16, months: 11 })).toBe(true)
+    expect(isAgeSupported(norms, { years: 5, months: 11 })).toBe(false)
+    expect(isAgeSupported(norms, { years: 17, months: 0 })).toBe(false)
+    expect(isAgeSupported(norms, { years: 40, months: 0 })).toBe(false)
+  })
+  it('keeps the band width and uses open-ended labels at the extremes', () => {
+    const at = (z: number) => ['A', 'B', 'C', 'D', 'E'].map((indexArea) => ({ indexArea, z, scaled: 0, subtests: 1 }))
+    const high = compositeBand(at(3), 0.45, 4)!
+    expect(high.kind).toBe('above')
+    expect(high.low).toBe(130)
+    const low = compositeBand(at(-3), 0.45, 4)!
+    expect(low.kind).toBe('below')
+    expect(low.high).toBe(70)
+    const mid = compositeBand(at(1.5), 0.45, 4)!
+    expect(mid.kind).toBe('range')
+    expect(mid.high - mid.low).toBeGreaterThanOrEqual(20)
+  })
+  it('the full band needs the verbal area', () => {
+    const nv = average10.filter((r) => r.subtestId !== 'similarities')
+    const e = estimateAbility(norms, subs, nv, { years: 10, months: 0 })
+    expect(e.full).toBeNull()
+    expect(e.nonverbal).not.toBeNull()
+  })
   it('needs four areas for the full band and three for nonverbal', () => {
     const three = average10.filter((r) => ['similarities', 'matrix-reasoning', 'digit-span'].includes(r.subtestId))
     const e = estimateAbility(norms, subs, three, { years: 10, months: 0 })
@@ -94,5 +120,14 @@ describe('profile', () => {
   })
   it('needs three areas', () => {
     expect(buildProfile([{ indexArea: 'VCI', value: 1 }], 1)).toBeNull()
+  })
+})
+
+describe('child input', () => {
+  it('clamps months and turns empty input into defaults', () => {
+    expect(sanitizeChild({ nickname: 'x', years: 10, months: 15 })).toEqual({ nickname: 'x', years: 10, months: 11 })
+    expect(sanitizeChild({ nickname: '', years: 10, months: '' as never })).toMatchObject({ months: 0 })
+    expect(sanitizeChild({ nickname: '', years: '' as never, months: 0 })).toMatchObject({ years: null })
+    expect(sanitizeChild({ nickname: '', years: -3, months: -2 })).toMatchObject({ years: null, months: 0 })
   })
 })

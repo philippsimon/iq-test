@@ -80,13 +80,59 @@ for (const lang of ['en', 'de'] as const) {
   })
 }
 
-test('nonverbal band works without the verbal subtest; full band needs four areas', async ({ browser }) => {
+test('nonverbal band works without the verbal subtest; full band then explains what is missing', async ({ browser }) => {
   const page = await pageWithLocale(browser, 'en')
   await seed(page, ALL.filter((x) => x.subtestId !== 'similarities'), { nickname: '', years: 10, months: 0 })
   await page.goto('./#/battery/wisc-v/results')
   await expect(page.getByTestId('band-nonverbal')).toContainText(/about \d+–\d+/)
-  // four nonverbal areas are enough for the full band as well
-  await expect(page.getByTestId('band-full')).toContainText(/about \d+–\d+/)
+  await expect(page.getByTestId('band-full')).toContainText('including verbal comprehension')
+})
+
+for (const years of ['4', '40']) {
+  test(`no estimate for age ${years} (outside the norm ages)`, async ({ browser }) => {
+    const page = await pageWithLocale(browser, 'en')
+    await seed(page, ALL)
+    await page.goto('./#/battery/wisc-v/results')
+    await page.getByTestId('child-years').fill(years)
+    await expect(page.getByTestId('age-out-of-range')).toContainText('6–16')
+    await expect(page.getByTestId('band-full')).toHaveCount(0)
+    // profile falls back to percent correct
+    await expect(page.getByTestId('profile-chart')).toBeVisible()
+  })
+}
+
+test('months are clamped and empty months count as 0 in the PDF', async ({ browser }) => {
+  const page = await pageWithLocale(browser, 'en')
+  await seed(page, ALL, { nickname: 'Mia', years: 10, months: 15 })
+  await page.goto('./#/battery/wisc-v/results')
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
+  const text = readFileSync((await pdf.path())!).toString('latin1')
+  expect(text).toContain('10 years, 11 months')
+  await page.getByTestId('child-months').fill('')
+  const [pdf2] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
+  expect(readFileSync((await pdf2.path())!).toString('latin1')).toContain('10 years, 0 months')
+})
+
+test('PDF reports completed areas even when there is too little data for a profile', async ({ browser }) => {
+  const page = await pageWithLocale(browser, 'en')
+  await seed(page, [ALL[0], ALL[2]], { nickname: '', years: 10, months: 0 })
+  await page.goto('./#/battery/wisc-v/results')
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
+  const text = readFileSync((await pdf.path())!).toString('latin1')
+  // similarities 14/24 and matrix 15/26 are both 58 %; the other three areas are not taken
+  expect(text.split('Result: 58 % correct').length - 1).toBe(2)
+  expect(text.split('Result: not taken').length - 1).toBe(3)
+})
+
+test('a nickname in a non-Latin script still produces a PDF', async ({ browser }) => {
+  const page = await pageWithLocale(browser, 'en')
+  await seed(page, ALL, { nickname: 'Алиса 小明', years: 10, months: 0 })
+  await page.goto('./#/battery/wisc-v/results')
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-pdf').click()])
+  const bytes = readFileSync((await pdf.path())!)
+  expect(bytes.subarray(0, 4).toString()).toBe('%PDF')
+  // the name is embedded as an image, not as garbled text
+  expect(bytes.toString('latin1')).not.toContain('Child: ')
 })
 
 test('too little data shows no estimate and no profile', async ({ browser }) => {
@@ -117,4 +163,5 @@ test('icar battery shows the profile but no age estimate', async ({ browser }) =
   await expect(page.getByTestId('ability-report')).toBeVisible()
   await expect(page.getByTestId('band-full')).toHaveCount(0)
   await expect(page.getByTestId('profile-LN')).toHaveAttribute('data-level', 'strength')
+  await expect(page.getByTestId('ability-report')).toContainText('About the person')
 })
