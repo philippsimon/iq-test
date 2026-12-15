@@ -2,8 +2,9 @@
 
 ## Purpose
 
-Shows the interface in the visitor's language, starting with English and
-German, chosen from the browser and switchable by the visitor.
+Shows the interface in the visitor's language (English, German, Brazilian
+and European Portuguese), chosen from the browser and switchable by the
+visitor.
 
 ## Requirements
 

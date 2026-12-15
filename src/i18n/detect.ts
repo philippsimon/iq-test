@@ -11,10 +11,12 @@ export function isLocale(value: unknown): value is Locale {
  * Maps one BCP 47 language tag to a supported locale, or null (ADR-0006).
  * Portuguese has two variants (ADR-0013): `pt-BR` and a bare `pt` give
  * Brazilian Portuguese; every other region (`pt-PT`, `pt-AO`, `pt-MZ`, …)
- * follows the European norm and gives European Portuguese.
+ * follows the European norm and gives European Portuguese. Script and other
+ * subtags are skipped when looking for the region (`pt-Latn-BR` is Brazilian).
  */
 export function matchLocale(tag: string): Locale | null {
-  const [primary = '', region = ''] = tag.toLowerCase().split('-')
+  const [primary = '', ...rest] = tag.toLowerCase().split(/[-_]/)
+  const region = rest.find((s) => /^([a-z]{2}|\d{3})$/.test(s)) ?? ''
   if (primary === 'pt') return region === '' || region === 'br' ? 'pt-BR' : 'pt-PT'
   return isLocale(primary) ? primary : null
 }

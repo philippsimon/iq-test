@@ -22,6 +22,9 @@ describe('detectLocale', () => {
     expect(detectLocale(['pt-PT'], null)).toBe('pt-PT')
     expect(detectLocale(['pt-AO', 'en'], null)).toBe('pt-PT')
     expect(detectLocale(['fr-FR', 'pt-br'], null)).toBe('pt-BR')
+    expect(detectLocale(['pt-Latn-BR'], null)).toBe('pt-BR')
+    expect(detectLocale(['pt-Latn'], null)).toBe('pt-BR')
+    expect(detectLocale(['pt-Latn-PT'], null)).toBe('pt-PT')
     expect(detectLocale(['en'], 'pt-PT')).toBe('pt-PT')
   })
   it('falls back to English', () => {

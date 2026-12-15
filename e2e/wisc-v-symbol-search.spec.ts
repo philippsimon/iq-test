@@ -60,6 +60,15 @@ test('symbol search: the other language key also works', async ({ browser }) => 
   await expect(page.getByTestId('feedback')).toContainText(texts.de.correct)
 })
 
+test('symbol search: S (Portuguese "Sim") also means yes in English', async ({ browser }) => {
+  const page = await pageWithLocale(browser, 'en')
+  await page.goto('./#/battery/wisc-v/symbol-search?seed=3')
+  await page.getByRole('button', { name: texts.en.practice }).click()
+  const answer = await answerOf(page)
+  await page.keyboard.press(answer === 'yes' ? 's' : 'n')
+  await expect(page.getByTestId('feedback')).toContainText(texts.en.correct)
+})
+
 test('symbol search: wisc-v overview lists both processing-speed subtests', async ({ page }) => {
   await page.goto('./#/battery/wisc-v')
   await expect(page.getByTestId('area-PSI')).toContainText('Coding')
