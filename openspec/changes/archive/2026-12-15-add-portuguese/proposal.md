@@ -4,7 +4,7 @@
 
 The owner asked for a Portuguese translation and chose to support both
 Brazilian (pt-BR) and European (pt-PT) Portuguese as separate languages
-(ADR-0010). The current detection only looks at the primary language subtag,
+(ADR-0012). The current detection only looks at the primary language subtag,
 so it cannot tell the two variants apart.
 
 ## What Changes

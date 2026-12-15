@@ -17,5 +17,5 @@
 
 - [x] 3.1 Playwright: home in pt-BR and pt-PT, `pt` / `pt-AO` / `pt-MZ` detection, switching between the variants (verify: `e2e/app-shell.spec.ts`)
 - [x] 3.2 Playwright: similarities, verbal reasoning and symbol search runs in pt-BR and pt-PT next to English and German (verify: `npm run test:e2e`)
-- [x] 3.3 ADR-0010, README, AGENTS.md and subtest guide updated (verify: ADR index lists 0010)
+- [x] 3.3 ADR-0012, README, AGENTS.md and subtest guide updated (verify: ADR index lists 0012)
 - [x] 3.4 `npm run check` passes (verify: command exits 0)

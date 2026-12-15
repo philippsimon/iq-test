@@ -1,6 +1,6 @@
 # 0007. Feature branches, worktrees and automatic merges
 
-- Status: Accepted
+- Status: Accepted; merge step superseded by [0010](0010-scrum-workflow-github-projects.md)
 - Date: 2026-12-15
 - Deciders: Philipp (owner, requested this workflow), Claude
 

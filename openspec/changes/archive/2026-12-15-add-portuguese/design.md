@@ -4,7 +4,7 @@
 
 Relies on ADR-0006 (vue-i18n, detection from the browser, verbal items
 authored per language), ADR-0008 (subtest folders and their locale files are
-discovered automatically) and ADR-0010 (two Portuguese variants, mapping of
+discovered automatically) and ADR-0012 (two Portuguese variants, mapping of
 regions).
 
 ## Goals / Non-Goals
