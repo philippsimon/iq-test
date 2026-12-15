@@ -1,0 +1,28 @@
+{
+  "name": "Zeichen suchen",
+  "short": "Entscheide schnell, ob ein Zielzeichen in einer Gruppe vorkommt.",
+  "instructions": "Links siehst du zwei Zielzeichen. Rechts steht eine Gruppe aus fünf Zeichen.\nKommt eines der beiden Zielzeichen in der Gruppe vor? Klick auf „Ja“ oder „Nein“ oder drück J für Ja und N für Nein.\nIm Test hast du 2 Minuten Zeit. Arbeite so schnell du kannst, aber pass auf: Jede falsche Antwort kostet einen Punkt.",
+  "targets": "Zielzeichen",
+  "group": "Suchgruppe",
+  "question": "Ist ein Zielzeichen in der Gruppe?",
+  "yes": "Ja",
+  "no": "Nein",
+  "yesKey": "J",
+  "noKey": "N",
+  "rightAnswer": "Die richtige Antwort ist: {answer}.",
+  "done": "Beantwortet: {n}",
+  "symbols": {
+    "ring-dot": "Ring mit Punkt",
+    "double-ring": "zwei Ringe",
+    "crescent": "Mondsichel",
+    "half-disc": "Kreis, untere Hälfte gefüllt",
+    "split-diamond": "Raute mit Strich",
+    "triangle-dot": "Dreieck mit Punkt",
+    "bow-tie": "zwei Dreiecke, die sich mit den Spitzen berühren",
+    "corner-square": "Quadrat mit gefüllter Ecke",
+    "wave": "Welle",
+    "steps": "Treppe",
+    "rising-bars": "drei steigende Balken",
+    "chevrons": "zwei übereinanderliegende Pfeilspitzen"
+  }
+}
