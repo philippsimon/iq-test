@@ -70,5 +70,8 @@ const items = generateItems(props.seed)
   `data-correct-index` for tests only.
 - `?seed=<n>` in the URL (`#/battery/<b>/<s>?seed=1`) gives reproducible items
   for e2e tests and screenshots. Add your subtest to `e2e/screenshots.spec.ts`.
+- Timed subtests: use `timeLimitFromUrl()` / `useCountdown()` from
+  `src/batteries/_shared/timing.ts`. `?time=<seconds>` (1–600) overrides the
+  scored time limit, e.g. `#/battery/wisc-v/coding?seed=1&time=5` in e2e tests.
 - Colour is never the only cue; SVGs have `role="img"` and an `aria-label`
   or are decorative.

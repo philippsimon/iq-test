@@ -1,0 +1,27 @@
+{
+  "name": "Zeichen zuordnen",
+  "short": "Ordne Ziffern so schnell wie möglich ihren Zeichen zu.",
+  "instructions": "Oben siehst du einen Schlüssel: Jede Ziffer von 1 bis 9 hat ihr eigenes Zeichen.\nDarunter steht eine Reihe von Ziffern. Eine davon ist mit einem Pfeil markiert. Such ihr Zeichen im Schlüssel und klick oder tipp unten auf das gleiche Zeichen. Danach ist sofort die nächste Ziffer markiert.\nDu kannst auch die Tastatur benutzen: Mit der Tabulatortaste oder den Pfeiltasten wechselst du zwischen den Zeichen, mit Enter oder der Leertaste wählst du eins aus.\nIm Test hast du 2 Minuten Zeit. Arbeite so schnell du kannst, aber ohne Fehler.",
+  "key": "Schlüssel",
+  "keyEntry": "{digit} ist {symbol}",
+  "row": "Ziffern zum Zuordnen",
+  "currentDigit": "Aktuelle Ziffer: {digit}",
+  "answered": "Deine Antwort für {digit}: {symbol}",
+  "palette": "Wähle das Zeichen für die markierte Ziffer",
+  "rightAnswer": "Richtiges Zeichen",
+  "done": "Beantwortet: {n}",
+  "symbols": {
+    "ring-dot": "Ring mit Punkt",
+    "double-ring": "zwei Ringe",
+    "crescent": "Mondsichel",
+    "half-disc": "Kreis, untere Hälfte gefüllt",
+    "split-diamond": "Raute mit Strich",
+    "triangle-dot": "Dreieck mit Punkt",
+    "bow-tie": "zwei Dreiecke, die sich mit den Spitzen berühren",
+    "corner-square": "Quadrat mit gefüllter Ecke",
+    "wave": "Welle",
+    "steps": "Treppe",
+    "rising-bars": "drei steigende Balken",
+    "chevrons": "zwei übereinanderliegende Pfeilspitzen"
+  }
+}

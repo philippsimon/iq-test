@@ -1,0 +1,28 @@
+{
+  "name": "Symbol Search",
+  "short": "Decide quickly whether a target symbol is in a group.",
+  "instructions": "On the left you see two target symbols. On the right is a group of five symbols.\nIs one of the two target symbols in the group? Click \"Yes\" or \"No\", or press Y for yes and N for no.\nIn the test you have 2 minutes. Work as quickly as you can, but be careful: every wrong answer takes one point away.",
+  "targets": "Target symbols",
+  "group": "Search group",
+  "question": "Is a target symbol in the group?",
+  "yes": "Yes",
+  "no": "No",
+  "yesKey": "Y",
+  "noKey": "N",
+  "rightAnswer": "The right answer is: {answer}.",
+  "done": "Answered: {n}",
+  "symbols": {
+    "ring-dot": "ring with a dot",
+    "double-ring": "two rings",
+    "crescent": "crescent",
+    "half-disc": "circle, lower half filled",
+    "split-diamond": "diamond with a line",
+    "triangle-dot": "triangle with a dot",
+    "bow-tie": "two triangles touching at their tips",
+    "corner-square": "square with a filled corner",
+    "wave": "wave",
+    "steps": "steps",
+    "rising-bars": "three rising bars",
+    "chevrons": "two stacked arrowheads"
+  }
+}
