@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const URL = './#/battery/icar/verbal-reasoning?seed=1'
 
@@ -42,7 +42,7 @@ for (const lang of ['en', 'de'] as const) {
         await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `vr-${lang}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, true)
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].score)
+      await expectScore(page, texts[lang].score)
     })
 
     test('has no discontinue rule', async ({ browser }) => {
@@ -53,7 +53,7 @@ for (const lang of ['en', 'de'] as const) {
         await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `vr-${lang}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, false)
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].zero)
+      await expectScore(page, texts[lang].zero)
     })
   })
 }
@@ -62,6 +62,7 @@ test('keeps the item language when the UI language changes mid-test', async ({ b
   const page = await pageWithLocale(browser, 'de')
   await page.goto(URL)
   await startScored(page)
+  await page.getByRole('button', { name: 'Menü' }).click()
   await page.getByTestId('language-switcher').selectOption('en')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.en.name)
   await expect(page.getByTestId('item-text')).toHaveText(texts.de.first)

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { pageWithLocale } from './helpers'
+import { pageWithLocale, expectScore } from './helpers'
 
 const URL = './#/battery/wisc-v/similarities?seed=1'
 
@@ -52,7 +52,7 @@ for (const lang of ['en', 'de'] as const) {
         await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `sim-${lang}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, true)
       }
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].score)
+      await expectScore(page, texts[lang].score)
     })
 
     test('stops after three wrong answers in a row', async ({ browser }) => {
@@ -60,7 +60,7 @@ for (const lang of ['en', 'de'] as const) {
       await page.goto(URL)
       await doPractice(page)
       for (let n = 0; n < 3; n++) await answer(page, false)
-      await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].zero)
+      await expectScore(page, texts[lang].zero)
     })
   })
 }
@@ -70,6 +70,7 @@ test('keeps the item language when the UI language changes mid-test', async ({ b
   await page.goto(URL)
   await doPractice(page)
   await expect(page.getByTestId('word-pair')).toHaveText(texts.en.firstPair)
+  await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByTestId('language-switcher').selectOption('de')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.de.name)
   await expect(page.getByTestId('word-pair')).toHaveText(texts.en.firstPair)

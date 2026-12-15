@@ -34,12 +34,7 @@ const { resultOf } = useResults()
             <p class="mt-1 text-xs text-slate-500">
               {{ $t('battery.minutes', { n: s.estimatedMinutes }) }} ·
               <template v-if="resultOf(battery.id, s.id)">
-                {{
-                  $t('battery.completed', {
-                    score: resultOf(battery.id, s.id)!.rawScore,
-                    max: resultOf(battery.id, s.id)!.maxScore,
-                  })
-                }}
+                <span aria-hidden="true">✓ </span>{{ $t('battery.completed') }}
               </template>
               <template v-else>{{ $t('battery.notStarted') }}</template>
             </p>

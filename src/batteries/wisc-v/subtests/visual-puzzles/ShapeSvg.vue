@@ -20,6 +20,7 @@ const pad = 0.08
     :viewBox="`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`"
     :width="(w + 2 * pad) * cell"
     :height="(h + 2 * pad) * cell"
+    :style="{ width: `${((w + 2 * pad) * cell) / 16}rem`, height: `${((h + 2 * pad) * cell) / 16}rem` }"
   >
     <rect
       v-for="([x, y], i) in shape"
