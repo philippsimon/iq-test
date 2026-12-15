@@ -16,8 +16,10 @@ types modeled on ICAR). Deployed to GitHub Pages.
    waiting for the owner: do not silently change them.
 2. `openspec/specs/` – current behaviour (source of truth for *what*).
 3. `openspec/changes/` – planned/in-progress work.
-4. `docs/workflow.md` – branch + worktree workflow.
-5. `docs/subtest-guide.md` – how to add a subtest.
+4. `docs/scrum.md` – roles, board, priorities, dependencies, Definition of
+   Done (ADR-0010). Pick work with `scripts/ticket.sh next`.
+5. `docs/workflow.md` – branch + worktree workflow.
+6. `docs/subtest-guide.md` – how to add a subtest.
 
 ## Commands
 
@@ -31,6 +33,8 @@ types modeled on ICAR). Deployed to GitHub Pages.
 | `npm run screenshots` | Regenerate `docs/screenshots/*.png` in EN and DE |
 | `npm run check` | Everything above that gates a merge |
 | `openspec list` / `openspec validate --all` | Inspect / validate specs |
+| `scripts/ticket.sh next\|board\|move\|block` | Backlog and board status (labels) |
+| `scripts/worktree.sh new\|pr <id> [issue]` | Worktree per ticket, open its PR |
 
 ## Workflow rules
 
@@ -38,8 +42,12 @@ types modeled on ICAR). Deployed to GitHub Pages.
   (`openspec new change <id>`: proposal, specs, design, tasks).
 - One change = one branch `feature/<id>` = one worktree
   (`scripts/worktree.sh new <id>`). In a worktree run e2e with a unique `PW_PORT` (e.g. `PW_PORT=4181 npm run check`) so parallel servers do not collide.
-- Merge into `main` only when `npm run check` passes on the merge result
-  (`scripts/worktree.sh merge <id>`), then `openspec archive <id> -y`.
+- Every change has a ticket (GitHub issue) and lands through a PR that
+  closes it (`scripts/worktree.sh pr <id> <issue>`). Never push to `main`.
+- A PR merges automatically (squash) when CI is green and a reviewer agent
+  that did not write it approved. Max. 4 tickets in progress at once.
+- PR titles and commits use Conventional Commits (`feat:`, `fix:`, ...);
+  versions and the changelog are derived from them (ADR-0011).
 - Need a decision that changes the product or stack? Write a `Proposed` ADR
   and ask the owner; keep working on the recommended option if it is easy to
   undo.
