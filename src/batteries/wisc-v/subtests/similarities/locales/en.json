@@ -1,0 +1,6 @@
+{
+  "name": "Similarities",
+  "short": "How are two words alike?",
+  "instructions": "You will see two words. Think about how they are alike – what they have in common.\nChoose the answer that says best how the two are alike. Some answers are true but not the best: look for the most important thing both words share.\nThe test stops by itself after a few wrong answers in a row.",
+  "prompt": "In what way are these two alike?"
+}

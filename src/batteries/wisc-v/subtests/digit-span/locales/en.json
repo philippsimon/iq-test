@@ -1,0 +1,34 @@
+{
+  "name": "Digit Memory",
+  "short": "Remember digits and repeat them forwards, backwards or in order",
+  "instructions": "Digits will appear on the screen one at a time. Watch carefully – each digit is visible for about a second.\nWhen the last digit has disappeared, type your answer with the number pad on the screen or with your keyboard, then press Done.\nThere are three parts. In each part the rows of digits get longer. A part ends when both rows of one length were not answered correctly.",
+  "parts": {
+    "forward": {
+      "title": "Same order",
+      "instructions": "Type the digits in exactly the order you saw them.\nExample: you see 4 then 9 – you type 4 9."
+    },
+    "backward": {
+      "title": "Backwards",
+      "instructions": "Now type the digits in reverse order, starting with the last one you saw.\nExample: you see 4 then 9 – you type 9 4."
+    },
+    "sequencing": {
+      "title": "Smallest to largest",
+      "instructions": "Now type the digits sorted from smallest to largest. If a digit appears twice, type it twice.\nExample: you see 8, 3, 8 – you type 3 8 8."
+    }
+  },
+  "partProgress": "Part {n} of {total}",
+  "tryExample": "Try an example",
+  "watch": "Watch the digits …",
+  "yourTurn": "Your turn: type the digits and press Done.",
+  "keyboardHint": "You can also use the number keys, Backspace and Enter on your keyboard.",
+  "answerLabel": "Your answer",
+  "noDigits": "no digits yet",
+  "keypad": "Number pad",
+  "backspace": "Delete last digit",
+  "submit": "Done",
+  "presentation": "Digit display",
+  "practiceCorrect": "Correct! Well remembered.",
+  "practiceWrong": "Not quite. The right answer was {answer}.",
+  "next": "Next",
+  "trialProgress": "Row {n}"
+}

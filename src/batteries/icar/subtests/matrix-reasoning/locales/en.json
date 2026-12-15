@@ -1,0 +1,7 @@
+{
+  "name": "Figure Matrices",
+  "short": "Complete 3 × 3 grids of abstract figures.",
+  "instructions": "Each task shows a 3 × 3 grid of abstract figures in which the bottom right cell is missing.\nThe figures change according to rules that run along the rows and columns. A rule can concern the shape, the fill, the number of figures, their size or their orientation; a feature may stay the same, change step by step, or take each of three values once per row and column.\nWork out the rules and choose the figure that completes the grid. There is no time limit, and each answer counts once.",
+  "matrixLabel": "Grid of {size} by {size} figures, the bottom right cell is missing",
+  "optionLabel": "Option {n}"
+}

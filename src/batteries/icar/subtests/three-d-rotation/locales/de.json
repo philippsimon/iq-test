@@ -1,0 +1,8 @@
+{
+  "name": "3D-Drehung",
+  "short": "Welcher Würfel ist derselbe, nur gedreht?",
+  "instructions": "Oben siehst du einen Würfel. Auf jeder seiner sechs Seiten ist ein anderes Symbol, und es kommt darauf an, in welche Richtung ein Symbol zeigt. Sichtbar sind nur drei Seiten; die anderen drei liegen verdeckt auf der Rückseite.\n\nDarunter stehen sechs Würfel. Genau einer davon ist derselbe Würfel, nachdem er gedreht wurde. Alle anderen können nicht dieser Würfel sein: Ein Symbol zeigt vielleicht in die falsche Richtung, zwei Symbole sind vertauscht oder die Anordnung ist spiegelverkehrt.\n\nDer gedrehte Würfel kann auch Seiten zeigen, die vorher verdeckt waren. Lass dir Zeit – es gibt kein Zeitlimit.",
+  "question": "Welcher Würfel unten ist dieser Würfel, nur gedreht?",
+  "targetLabel": "Vergleichswürfel mit je einem Symbol auf drei sichtbaren Seiten",
+  "optionLabel": "Würfel {n}"
+}

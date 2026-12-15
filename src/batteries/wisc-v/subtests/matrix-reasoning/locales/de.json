@@ -1,0 +1,7 @@
+{
+  "name": "Musterrätsel",
+  "short": "Finde das fehlende Bild in einem Muster.",
+  "instructions": "Jedes Rätsel ist ein Gitter aus Bildern, die einem Muster folgen. Ein Feld ist leer und mit einem Fragezeichen markiert.\nSchau genau, wie sich die Formen von links nach rechts und von oben nach unten verändern: ihre Form, ihre Füllung, ihre Anzahl, ihre Größe und wohin sie zeigen.\nWähle dann unten das Bild aus, das in das leere Feld passt. Lass dir Zeit – es gibt kein Zeitlimit.",
+  "matrixLabel": "Muster aus {size} mal {size} Feldern, das Feld unten rechts fehlt",
+  "optionLabel": "Antwort {n}"
+}

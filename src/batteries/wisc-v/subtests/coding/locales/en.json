@@ -1,0 +1,27 @@
+{
+  "name": "Coding",
+  "short": "Match digits to symbols as fast as you can.",
+  "instructions": "At the top you see a key: every digit from 1 to 9 has its own symbol.\nBelow it is a row of digits. One digit is marked with an arrow. Find its symbol in the key, then click or tap the same symbol in the row of buttons at the bottom. The next digit is marked right away.\nYou can also use the keyboard: move between the symbol buttons with Tab or the arrow keys and choose with Enter or Space.\nIn the test you have 2 minutes. Work as quickly as you can without making mistakes.",
+  "key": "Key",
+  "keyEntry": "{digit} is {symbol}",
+  "row": "Digits to code",
+  "currentDigit": "Current digit: {digit}",
+  "answered": "Your answer for {digit}: {symbol}",
+  "palette": "Choose the symbol for the marked digit",
+  "rightAnswer": "Right symbol",
+  "done": "Answered: {n}",
+  "symbols": {
+    "ring-dot": "ring with a dot",
+    "double-ring": "two rings",
+    "crescent": "crescent",
+    "half-disc": "circle, lower half filled",
+    "split-diamond": "diamond with a line",
+    "triangle-dot": "triangle with a dot",
+    "bow-tie": "two triangles touching at their tips",
+    "corner-square": "square with a filled corner",
+    "wave": "wave",
+    "steps": "steps",
+    "rising-bars": "three rising bars",
+    "chevrons": "two stacked arrowheads"
+  }
+}
