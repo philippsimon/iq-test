@@ -50,6 +50,11 @@ The owner chose **Options A and C** on 2026-12-15:
 - Visitors choose a battery on the home page; each battery shows a short
   description and its intended audience.
 
+## Amendment
+
+The rule "never an IQ" is replaced by ADR-0012: a rough, clearly labelled
+range on the IQ scale may be shown where provisional age norms exist.
+
 ## Consequences
 
 - No normed IQ score can be shown. A future norming study would be needed to

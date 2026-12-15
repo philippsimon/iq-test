@@ -26,7 +26,7 @@
   },
   "disclaimer": {
     "title": "Keine klinische Diagnostik",
-    "text": "Diese Tests dienen nur der Bildung und Selbsterkundung. Sie verwenden eigene Aufgaben, sind nicht normiert und liefern weder einen IQ-Wert noch eine Diagnose. Für eine professionelle Testung wende dich an eine approbierte Psychologin oder einen approbierten Psychologen."
+    "text": "Diese Tests dienen nur der Bildung und Selbsterkundung. Sie verwenden eigene Aufgaben und sind nicht normiert. Eine angezeigte Fähigkeitsschätzung ist ein grober, nicht validierter Bereich – kein IQ-Testergebnis und keine Diagnose. Für eine professionelle Testung wende dich an eine approbierte Psychologin oder einen approbierten Psychologen."
   },
   "footer": {
     "notice": "WISC und Wechsler sind Marken von Pearson. Dieses Projekt steht in keiner Verbindung zu Pearson, dem ICAR-Projekt oder anderen Testverlagen und wird von ihnen nicht unterstützt.",
@@ -122,5 +122,113 @@
     "menu": "Menü",
     "leave": "Test verlassen",
     "leaveHint": "Antworten dieses nicht beendeten Untertests werden nicht gespeichert."
+  },
+  "report": {
+    "heading": "Fähigkeitsbericht",
+    "intro": "Dieser Bericht vergleicht die Ergebnisse mit dem, was im Alter des Kindes ungefähr zu erwarten ist, und zeigt relative Stärken und Schwächen.",
+    "child": {
+      "heading": "Angaben zum Kind",
+      "nickname": "Name oder Spitzname (optional)",
+      "years": "Alter (Jahre)",
+      "months": "und Monate",
+      "localOnly": "Wird nur auf diesem Gerät gespeichert.",
+      "needAge": "Gib das Alter des Kindes ein, um die altersbezogene Schätzung zu sehen.",
+      "headingAdult": "Angaben zur Person",
+      "outsideAges": "Die altersbezogene Schätzung gibt es nur für {from} bis {to} Jahre. Das Profil unten vergleicht stattdessen den Anteil richtiger Antworten."
+    },
+    "profile": {
+      "heading": "Stärken und Schwächen",
+      "explain": "Jeder Bereich im Vergleich zum eigenen Durchschnitt des Kindes. Fast alle Kinder sind in manchen Bereichen stärker als in anderen; das ist normal.",
+      "needMore": "Schließe Untertests in mindestens drei Bereichen ab, um das Profil zu sehen.",
+      "levels": {
+        "strength": "Relative Stärke",
+        "typical": "Für dieses Kind typisch",
+        "weakness": "Relative Schwäche"
+      },
+      "scaleLow": "unter Altersniveau",
+      "scaleMid": "altersgemäß",
+      "scaleHigh": "über Altersniveau",
+      "chartLabel": "Profildiagramm der Indexbereiche",
+      "legendAge": "Schattierter Bereich: typischer Bereich für das Alter (vorläufig). ▲ und ▼ markieren Bereiche deutlich über oder unter dem eigenen Durchschnitt des Kindes."
+    },
+    "estimate": {
+      "heading": "Grobe Fähigkeitsschätzung",
+      "full": "Gesamt (alle Bereiche)",
+      "nonverbal": "Nonverbal (sprachfrei)",
+      "nonverbalHint": "Nutzt nur Bereiche, für die keine Sprachkenntnisse nötig sind. Sinnvoll, wenn das Kind nicht in seiner stärksten Sprache getestet wurde.",
+      "range": "etwa {low}–{high}",
+      "needMoreFull": "Benötigt Ergebnisse in mindestens vier Bereichen einschließlich Sprachverständnis (und das Alter des Kindes).",
+      "needMoreNonverbal": "Benötigt Ergebnisse in mindestens drei nonverbalen Bereichen (und das Alter des Kindes).",
+      "caveat": "Grobe, nicht validierte Schätzung. Unsere Tests sind nicht normiert; die Erwartungswerte pro Alter sind vorläufige Annahmen. Der wahre Wert kann außerhalb dieses Bereichs liegen. Dies ist kein IQ-Testergebnis und keine Diagnose.",
+      "classes": {
+        "wellBelow": "weit unterdurchschnittlich",
+        "below": "unterdurchschnittlich",
+        "lowAverage": "unterer Durchschnitt",
+        "average": "durchschnittlich",
+        "highAverage": "oberer Durchschnitt",
+        "above": "überdurchschnittlich",
+        "wellAbove": "weit überdurchschnittlich"
+      },
+      "above": "über {low}",
+      "below": "unter {high}"
+    },
+    "areas": {
+      "VCI": {
+        "what": "Wörter verstehen und erkennen, wie Begriffe zusammengehören.",
+        "strength": "Kann Gedanken gut erklären und erkennt leicht, was Dinge gemeinsam haben.",
+        "weakness": "Braucht eventuell mehr Zeit, um Gedanken in Worte zu fassen oder Oberbegriffe zu finden.",
+        "tip": "Darüber sprechen, warum Dinge zusammengehören, Wort- und Kategorienspiele, gemeinsam vorlesen."
+      },
+      "VSI": {
+        "what": "Formen sehen, im Kopf drehen und erkennen, wie Teile zusammenpassen.",
+        "strength": "Kann sich gut vorstellen, wie Formen passen und sich drehen – hilfreich bei Puzzles, Karten und Geometrie.",
+        "weakness": "Tut sich eventuell schwerer, sich Formen im Kopf vorzustellen.",
+        "tip": "Puzzles, Bauklötze, Tangram und Abzeichnen nach Vorlage."
+      },
+      "FRI": {
+        "what": "Regeln und Muster in neuen Aufgaben finden.",
+        "strength": "Erkennt Muster und Regeln in unbekannten Aufgaben schnell.",
+        "weakness": "Braucht eventuell schrittweise Hilfe, um die Regel hinter einer neuen Aufgabe zu finden.",
+        "tip": "Logikrätsel, Musterspiele, fragen: „Was kommt als Nächstes und warum?“"
+      },
+      "WMI": {
+        "what": "Informationen im Kopf behalten und damit arbeiten.",
+        "strength": "Kann mehrere Dinge gleichzeitig im Kopf behalten, z. B. mehrteilige Anweisungen.",
+        "weakness": "Verliert eventuell bei längeren Anweisungen oder Kopfrechnen den Faden.",
+        "tip": "Einen Schritt nach dem anderen geben, Checklisten nutzen, Merkspiele."
+      },
+      "PSI": {
+        "what": "Einfache visuelle Aufgaben schnell und genau erledigen.",
+        "strength": "Arbeitet einfache Aufgaben schnell und genau ab.",
+        "weakness": "Braucht eventuell mehr Zeit für Routineaufgaben wie Abschreiben oder Arbeitsblätter.",
+        "tip": "Mehr Zeit geben, Abschreibarbeit verringern, Genauigkeit vor Tempo loben."
+      }
+    },
+    "export": {
+      "heading": "Speichern und teilen",
+      "image": "Als Bild speichern",
+      "pdf": "PDF-Bericht herunterladen",
+      "generating": "Datei wird erstellt …",
+      "fileName": "faehigkeitsbericht"
+    },
+    "pdf": {
+      "title": "Fähigkeitsbericht",
+      "child": "Kind",
+      "age": "Alter",
+      "ageValue": "{years} Jahre, {months} Monate",
+      "date": "Datum",
+      "summary": "Zusammenfassung",
+      "areasHeading": "Bereiche im Detail",
+      "whatItMeasures": "Was gemessen wird",
+      "result": "Ergebnis",
+      "tip": "Ideen für den Alltag",
+      "rawScores": "Rohwerte pro Untertest",
+      "method": "So wurde gerechnet",
+      "methodText": "Für jeden Untertest wurde der Rohwert mit einem vorläufigen Erwartungswert für das Alter des Kindes verglichen (Normsatz {norms}). Die Abweichungen wurden je Bereich gemittelt und zu einem Gesamtwert auf der IQ-Skala (Mittelwert 100, Standardabweichung 15) zusammengefasst. Da die Erwartungswerte Annahmen und keine Daten einer Normstichprobe sind, wird das Ergebnis nur als Bereich von etwa ±12 Punkten angegeben.",
+      "generatedBy": "Erstellt mit IQ-Test – Open-Source-Testbatterien. Alle Daten sind auf diesem Gerät geblieben.",
+      "person": "Person",
+      "percentResult": "{p} % richtig",
+      "methodProfile": "Es wurde keine altersbezogene Schätzung erstellt. Die Bereiche wurden über den Anteil richtiger Antworten mit dem Durchschnitt aller Bereiche verglichen."
+    }
   }
 }
