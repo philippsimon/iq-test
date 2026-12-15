@@ -5,7 +5,7 @@ working on this repository. Keep this file short and current.
 
 ## What this is
 
-A static, multilingual (English + German) web app that hosts cognitive test
+A static, multilingual (English, German, Portuguese pt-BR + pt-PT) web app that hosts cognitive test
 batteries. Two batteries, both with original items (ADR-0004, ADR-0009):
 `wisc-v` (children, structure modeled on the WISC-V) and `icar` (16+, item
 types modeled on ICAR). Deployed to GitHub Pages.
@@ -50,8 +50,9 @@ types modeled on ICAR). Deployed to GitHub Pages.
 - `src/core/` is framework-free TypeScript (no Vue imports). Put all item
   generation and scoring there or in a subtest's `generator.ts`.
 - Generators are pure and seeded (`createRng(seed)`), never `Math.random()`.
-- Every user-visible string goes through i18n. English and German key sets
-  must match (enforced by a unit test). Docs and code comments are English.
+- Every user-visible string goes through i18n. Every locale (`en`, `de`,
+  `pt-BR`, `pt-PT`, ADR-0010) needs the same keys as English, and every
+  subtest needs a file per locale (both enforced by unit tests). Docs and code comments are English.
 - New subtest = new folder under `src/batteries/<battery>/subtests/<id>/`
   (see ADR-0008). Do not edit shared registries.
 - Never copy items, images, norms or wording from published, copyrighted

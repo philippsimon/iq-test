@@ -14,6 +14,7 @@ We record significant decisions as ADRs using the format from
 | [0007](0007-branching-and-worktrees.md) | Feature branches, worktrees and automatic merges | Accepted |
 | [0008](0008-pluggable-test-architecture.md) | Pluggable, framework-free test engine | Accepted |
 | [0009](0009-icar-battery-items.md) | Item source for the ICAR-style battery | Accepted |
+| [0010](0010-portuguese-variants.md) | Portuguese in two variants (pt-BR and pt-PT) | Accepted |
 
 ## Process
 

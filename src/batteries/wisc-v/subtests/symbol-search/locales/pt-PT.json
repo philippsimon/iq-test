@@ -1,0 +1,28 @@
+{
+  "name": "Pesquisa de Símbolos",
+  "short": "Decide depressa se um símbolo-alvo está num grupo.",
+  "instructions": "À esquerda vês dois símbolos-alvo. À direita há um grupo de cinco símbolos.\nAlgum dos dois símbolos-alvo está no grupo? Clica em \"Sim\" ou \"Não\", ou carrega em S para sim e N para não.\nNo teste tens 2 minutos. Trabalha o mais depressa que conseguires, mas com cuidado: cada resposta errada tira um ponto.",
+  "targets": "Símbolos-alvo",
+  "group": "Grupo de pesquisa",
+  "question": "Algum símbolo-alvo está no grupo?",
+  "yes": "Sim",
+  "no": "Não",
+  "yesKey": "S",
+  "noKey": "N",
+  "rightAnswer": "A resposta certa é: {answer}.",
+  "done": "Respondidos: {n}",
+  "symbols": {
+    "ring-dot": "anel com um ponto",
+    "double-ring": "dois anéis",
+    "crescent": "lua crescente",
+    "half-disc": "círculo com a metade de baixo preenchida",
+    "split-diamond": "losango com uma linha",
+    "triangle-dot": "triângulo com um ponto",
+    "bow-tie": "dois triângulos que se tocam pelas pontas",
+    "corner-square": "quadrado com um canto preenchido",
+    "wave": "onda",
+    "steps": "degraus",
+    "rising-bars": "três barras crescentes",
+    "chevrons": "duas pontas de seta empilhadas"
+  }
+}

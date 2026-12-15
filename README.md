@@ -1,6 +1,6 @@
 # IQ Test
 
-A static, bilingual (English / German) web app with cognitive test batteries
+A static, multilingual (English, German, Brazilian and European Portuguese) web app with cognitive test batteries
 modeled on the structure of professional intelligence tests. The first battery
 follows the structure of the WISC-V with **original items** – it is not the
 WISC-V and does not produce an IQ score (see [ADR-0004](docs/adr/0004-wisc-v-content-and-copyright.md)).

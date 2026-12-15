@@ -2,7 +2,7 @@
 /**
  * Runs symbol-search items. Practice: feedback after each answer, untimed.
  * Scored: advances immediately and ends at the time limit or after the last
- * item. Keyboard: Y or J = yes, N = no (both languages). Emits `done(raw, max)`.
+ * item. Keyboard: Y, J or S = yes, N = no (all languages). Emits `done(raw, max)`.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'

@@ -1,0 +1,6 @@
+{
+  "name": "Raciocínio Verbal",
+  "short": "Pequenos problemas de palavras, lógica e números",
+  "instructions": "Cada item é um pequeno problema escrito: um enigma de lógica, uma analogia, um probleminha com números ou uma pergunta sobre o sentido de uma palavra numa frase.\nLeia com atenção e escolha a melhor resposta entre seis. Não há limite de tempo.",
+  "prompt": "Escolha a melhor resposta."
+}

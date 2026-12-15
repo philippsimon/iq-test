@@ -1,0 +1,13 @@
+{
+  "name": "Quebra-cabeças Visuais",
+  "short": "Quais três peças formam a figura?",
+  "instructions": "Em cima você vê uma figura. Abaixo há seis peças. Encontre as três peças que, juntas, formam exatamente essa figura.\n\nVocê pode imaginar uma peça girada, mas não virada do avesso. As peças não podem se sobrepor nem deixar buracos. Cada quadradinho de uma peça é do mesmo tamanho que um quadradinho da figura.\n\nEscolha três peças e depois aperte “Confirmar”. Escolha uma peça de novo para desmarcá-la.",
+  "question": "Quais três peças juntas formam esta figura?",
+  "targetLabel": "Figura a montar, feita de {n} quadradinhos",
+  "pieceLabel": "Peça {n}, {cells} quadradinhos",
+  "selected": "selecionada",
+  "selectedCount": "{n} de 3 peças selecionadas",
+  "confirm": "Confirmar",
+  "solutionPiece": "faz parte da solução",
+  "piecesGroup": "Peças"
+}

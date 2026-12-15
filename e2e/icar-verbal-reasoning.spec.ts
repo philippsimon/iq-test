@@ -4,8 +4,10 @@ import { pageWithLocale } from './helpers'
 const URL = './#/battery/icar/verbal-reasoning?seed=1'
 
 const texts = {
-  en: { name: 'Verbal Reasoning', practice: /Glove is to hand/, first: /Feather is to bird/, score: 'Your score: 12 of 12', zero: 'Your score: 0 of 12' },
-  de: { name: 'Sprachliches Schlussfolgern', practice: /Handschuh verhält sich zu Hand/, first: /Wolle verhält sich zu Schaf/, score: 'Dein Ergebnis: 12 von 12', zero: 'Dein Ergebnis: 0 von 12' },
+  en: { name: 'Verbal Reasoning', practice: /Glove is to hand/, first: /Feather is to bird/, score: 'Your score: 12 of 12', zero: 'Your score: 0 of 12', ids: 'vr-en' },
+  de: { name: 'Sprachliches Schlussfolgern', practice: /Handschuh verhält sich zu Hand/, first: /Wolle verhält sich zu Schaf/, score: 'Dein Ergebnis: 12 von 12', zero: 'Dein Ergebnis: 0 von 12', ids: 'vr-de' },
+  'pt-BR': { name: 'Raciocínio Verbal', practice: /Luva está para mão/, first: /Pena está para pássaro/, score: 'Sua pontuação: 12 de 12', zero: 'Sua pontuação: 0 de 12', ids: 'vr-ptbr' },
+  'pt-PT': { name: 'Raciocínio Verbal', practice: /Luva está para mão/, first: /Pena está para ave/, score: 'A tua pontuação: 12 de 12', zero: 'A tua pontuação: 0 de 12', ids: 'vr-ptpt' },
 } as const
 
 async function answer(page: Page, correct: boolean): Promise<void> {
@@ -21,7 +23,7 @@ async function startScored(page: Page): Promise<void> {
   await page.getByTestId('start-scored').click()
 }
 
-for (const lang of ['en', 'de'] as const) {
+for (const lang of ['en', 'de', 'pt-BR', 'pt-PT'] as const) {
   test.describe(`verbal reasoning (${lang})`, () => {
     test('practice with feedback, then all scored items', async ({ browser }) => {
       const page = await pageWithLocale(browser, lang)
@@ -39,7 +41,7 @@ for (const lang of ['en', 'de'] as const) {
       await expect(page.getByTestId('item-text')).toHaveText(texts[lang].first)
       await expect(page.getByTestId('time-left')).toHaveCount(0)
       for (let n = 0; n < 12; n++) {
-        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `vr-${lang}-${String(n + 1).padStart(2, '0')}`)
+        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `${texts[lang].ids}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, true)
       }
       await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].score)
@@ -50,7 +52,7 @@ for (const lang of ['en', 'de'] as const) {
       await page.goto(URL)
       await startScored(page)
       for (let n = 0; n < 12; n++) {
-        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `vr-${lang}-${String(n + 1).padStart(2, '0')}`)
+        await expect(page.getByTestId('choice-runner')).toHaveAttribute('data-item-id', `${texts[lang].ids}-${String(n + 1).padStart(2, '0')}`)
         await answer(page, false)
       }
       await expect(page.getByTestId('subtest-score')).toHaveText(texts[lang].zero)

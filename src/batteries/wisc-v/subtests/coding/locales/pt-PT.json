@@ -1,0 +1,27 @@
+{
+  "name": "Código",
+  "short": "Associa algarismos a símbolos o mais depressa que conseguires.",
+  "instructions": "Em cima vês uma chave: cada algarismo de 1 a 9 tem o seu próprio símbolo.\nPor baixo há uma fila de algarismos. Um algarismo está marcado com uma seta. Procura o símbolo dele na chave e clica ou toca no mesmo símbolo na fila de botões em baixo. O algarismo seguinte fica logo marcado.\nTambém podes usar o teclado: passa de um botão de símbolo para outro com Tab ou com as setas e escolhe com Enter ou Espaço.\nNo teste tens 2 minutos. Trabalha o mais depressa que conseguires sem cometer erros.",
+  "key": "Chave",
+  "keyEntry": "{digit} é {symbol}",
+  "row": "Algarismos a codificar",
+  "currentDigit": "Algarismo atual: {digit}",
+  "answered": "A tua resposta para {digit}: {symbol}",
+  "palette": "Escolhe o símbolo do algarismo marcado",
+  "rightAnswer": "Símbolo certo",
+  "done": "Respondidos: {n}",
+  "symbols": {
+    "ring-dot": "anel com um ponto",
+    "double-ring": "dois anéis",
+    "crescent": "lua crescente",
+    "half-disc": "círculo com a metade de baixo preenchida",
+    "split-diamond": "losango com uma linha",
+    "triangle-dot": "triângulo com um ponto",
+    "bow-tie": "dois triângulos que se tocam pelas pontas",
+    "corner-square": "quadrado com um canto preenchido",
+    "wave": "onda",
+    "steps": "degraus",
+    "rising-bars": "três barras crescentes",
+    "chevrons": "duas pontas de seta empilhadas"
+  }
+}

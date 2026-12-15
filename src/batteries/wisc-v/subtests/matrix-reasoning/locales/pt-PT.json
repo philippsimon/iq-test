@@ -1,0 +1,7 @@
+{
+  "name": "Puzzles de Padrões",
+  "short": "Encontra a peça que falta num padrão de figuras.",
+  "instructions": "Cada puzzle é uma grelha de figuras que seguem um padrão. Um quadrado está vazio e assinalado com um ponto de interrogação.\nObserva como as formas mudam da esquerda para a direita e de cima para baixo: a forma, o preenchimento, quantas são, o tamanho e para que lado apontam.\nDepois escolhe, entre as figuras em baixo, a que encaixa no quadrado vazio. Com calma – não há limite de tempo.",
+  "matrixLabel": "Padrão de {size} por {size} quadrados, falta o quadrado do canto inferior direito",
+  "optionLabel": "Opção {n}"
+}

@@ -1,6 +1,6 @@
 import type { Browser, Page } from '@playwright/test'
 
-export type Lang = 'en' | 'de'
+export type Lang = 'en' | 'de' | 'pt-BR' | 'pt-PT'
 
 /** New page whose browser language is `lang` (navigator.languages). */
 export async function pageWithLocale(browser: Browser, lang: Lang | string): Promise<Page> {
