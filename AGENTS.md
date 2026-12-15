@@ -37,7 +37,7 @@ types modeled on ICAR). Deployed to GitHub Pages.
 - Spec first: every feature starts as an OpenSpec change
   (`openspec new change <id>`: proposal, specs, design, tasks).
 - One change = one branch `feature/<id>` = one worktree
-  (`scripts/worktree.sh new <id>`).
+  (`scripts/worktree.sh new <id>`). In a worktree run e2e with a unique `PW_PORT` (e.g. `PW_PORT=4181 npm run check`) so parallel servers do not collide.
 - Merge into `main` only when `npm run check` passes on the merge result
   (`scripts/worktree.sh merge <id>`), then `openspec archive <id> -y`.
 - Need a decision that changes the product or stack? Write a `Proposed` ADR

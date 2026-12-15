@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// Parallel worktrees each use their own port: PW_PORT=4181 npm run test:e2e
+const port = Number(process.env.PW_PORT ?? 4173)
+
 /**
  * UI tests run against the production build (`vite preview`) so they cover
  * exactly what GitHub Pages serves. Project `screenshots` regenerates
@@ -12,7 +15,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://localhost:4173/',
+    baseURL: `http://localhost:${port}/`,
     trace: 'off',
   },
   projects: [
@@ -28,8 +31,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173/',
+    command: `npm run build && npx vite preview --port ${port} --strictPort`,
+    url: `http://localhost:${port}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
