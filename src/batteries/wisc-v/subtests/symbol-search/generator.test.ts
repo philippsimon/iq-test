@@ -60,6 +60,7 @@ describe('symbol-search generator', () => {
   it('maps keys to answers', () => {
     expect(keyToAnswer('y')).toBe('yes')
     expect(keyToAnswer('J')).toBe('yes')
+    expect(keyToAnswer('s')).toBe('yes')
     expect(keyToAnswer('n')).toBe('no')
     expect(keyToAnswer('x')).toBeNull()
   })

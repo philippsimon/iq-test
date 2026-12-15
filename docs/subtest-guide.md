@@ -10,6 +10,7 @@ src/batteries/<battery>/subtests/<subtest-id>/
   <Name>.vue        UI built on SubtestFrame (+ ChoiceItemRunner for multiple choice)
   locales/en.json   { name, short, instructions, ... }
   locales/de.json   same keys as en.json
+  locales/pt-BR.json, locales/pt-PT.json   same keys (ADR-0013)
 e2e/<battery>-<subtest-id>.spec.ts   Playwright: full run in EN and DE
 openspec/changes/add-<subtest-id>/   proposal, spec delta, tasks
 ```

@@ -1,0 +1,8 @@
+{
+  "name": "Rotação 3D",
+  "short": "Qual cubo é o mesmo cubo, só que girado?",
+  "instructions": "Em cima você vê um cubo. Cada uma das seis faces tem um símbolo diferente, e a direção para a qual o símbolo aponta importa. Só três faces estão visíveis; as outras três estão escondidas atrás.\n\nAbaixo há seis cubos. Exatamente um deles é o mesmo cubo depois de ser girado. Nenhum dos outros pode ser este cubo: um símbolo pode apontar para o lado errado, dois símbolos podem estar trocados ou a disposição pode ser uma imagem espelhada.\n\nO cubo pode mostrar faces que antes estavam escondidas. Vá com calma – não há limite de tempo.",
+  "question": "Qual cubo abaixo é este cubo, girado?",
+  "targetLabel": "Cubo para comparar, com um símbolo em cada uma das três faces visíveis",
+  "optionLabel": "Cubo {n}"
+}

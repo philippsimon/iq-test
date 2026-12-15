@@ -16,6 +16,7 @@ We record significant decisions as ADRs using the format from
 | [0009](0009-icar-battery-items.md) | Item source for the ICAR-style battery | Accepted |
 | [0010](0010-scrum-workflow-github-projects.md) | Scrum workflow on GitHub Projects with parallel agents and PR gates | Accepted |
 | [0011](0011-versioning-and-releases.md) | Versioning and releases (SemVer, release-please) | Accepted |
+| [0013](0013-portuguese-variants.md) | Portuguese in two variants (pt-BR and pt-PT) | Accepted |
 
 ## Process
 

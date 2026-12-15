@@ -130,6 +130,18 @@ cannot use. Once:
 4. Add repository variable `PROJECT_NUMBER` with the project number.
 5. Run the workflow "Project sync" once (Actions → Project sync → Run
    workflow) to put all existing issues on the board.
+6. Settings → General → Pull Requests: tick **Allow auto-merge** and
+   **Automatically delete head branches**.
+7. Settings → Branches → Add classic branch protection rule for `main`:
+   **Require a pull request before merging** (0 approvals, since agents
+   push as the owner), **Require status checks to pass**: `check` and
+   `conventional-commit`, and **Do not allow bypassing the above settings**
+   (otherwise admin pushes skip the gate).
+8. Settings → Actions → General → Workflow permissions: tick **Allow GitHub
+   Actions to create and approve pull requests** (needed by release-please
+   if `PROJECT_TOKEN` is not set).
+
+Agent sessions cannot change repository settings, so steps 6–8 are yours too.
 
 The same token lets the release workflow open release PRs that trigger CI.
 

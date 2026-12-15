@@ -1,0 +1,8 @@
+{
+  "name": "Rotação 3D",
+  "short": "Qual é o cubo igual, apenas rodado?",
+  "instructions": "Em cima vês um cubo. Cada uma das seis faces tem um símbolo diferente, e a direção para onde o símbolo aponta conta. Só se veem três faces; as outras três estão escondidas atrás.\n\nEm baixo há seis cubos. Exatamente um deles é o mesmo cubo depois de ter sido rodado. Nenhum dos outros pode ser este cubo: um símbolo pode apontar para o lado errado, dois símbolos podem estar trocados ou a disposição pode ser uma imagem ao espelho.\n\nO cubo pode mostrar faces que antes estavam escondidas. Com calma – não há limite de tempo.",
+  "question": "Qual dos cubos em baixo é este cubo, rodado?",
+  "targetLabel": "Cubo a comparar, com um símbolo em cada uma das três faces visíveis",
+  "optionLabel": "Cubo {n}"
+}

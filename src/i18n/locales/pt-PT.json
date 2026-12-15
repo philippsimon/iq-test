@@ -1,0 +1,110 @@
+{
+  "app": {
+    "title": "Teste de QI",
+    "tagline": "Baterias de testes cognitivos inspiradas em testes de inteligência profissionais",
+    "skipToContent": "Saltar para o conteúdo"
+  },
+  "nav": {
+    "home": "Testes",
+    "about": "Sobre",
+    "language": "Idioma"
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "pt-BR": "Português (Brasil)",
+    "pt-PT": "Português (Portugal)"
+  },
+  "home": {
+    "heading": "Escolhe uma bateria de testes",
+    "intro": "Cada bateria é composta por subtestes curtos. Podes fazê-los pela ordem que quiseres; os teus resultados ficam guardados neste dispositivo.",
+    "ageRange": "Dos {from} aos {to} anos",
+    "agePlus": "A partir dos {from} anos",
+    "subtestCount": "ainda sem subtestes | 1 subteste | {n} subtestes",
+    "open": "Abrir {name}",
+    "audience": "Destinado a"
+  },
+  "disclaimer": {
+    "title": "Não é uma avaliação clínica",
+    "text": "Estes testes servem apenas para fins educativos e de autoconhecimento. Usam itens originais, não estão aferidos e não dão um resultado de QI nem um diagnóstico. Para uma avaliação profissional, contacta um psicólogo credenciado."
+  },
+  "footer": {
+    "notice": "WISC e Wechsler são marcas registadas da Pearson. Este projeto não tem qualquer ligação à Pearson, ao projeto ICAR ou a outra editora de testes, nem é por eles apoiado.",
+    "privacy": "Nenhum dado sai do teu navegador."
+  },
+  "about": {
+    "heading": "Sobre este projeto",
+    "p1": "Este projeto de código aberto implementa subtestes cognitivos de autoaplicação cuja estrutura segue testes de inteligência profissionais conhecidos. Todos os itens foram criados para este projeto.",
+    "p2": "Os testes profissionais são aplicados individualmente por examinadores com formação e comparados com grandes amostras normativas. Este site não o pode fazer, por isso mostra apenas resultados brutos e a percentagem de respostas certas.",
+    "sourceCode": "Código-fonte no GitHub"
+  },
+  "indexAreas": {
+    "VCI": "Compreensão Verbal",
+    "VSI": "Visuoespacial",
+    "FRI": "Raciocínio Fluido",
+    "WMI": "Memória de Trabalho",
+    "PSI": "Velocidade de Processamento",
+    "MR": "Raciocínio com Matrizes",
+    "LN": "Séries de Letras e Números",
+    "VR": "Raciocínio Verbal",
+    "R3D": "Rotação Tridimensional"
+  },
+  "battery": {
+    "back": "Todas as baterias",
+    "minutes": "cerca de {n} min",
+    "start": "Começar",
+    "retake": "Repetir",
+    "completed": "Concluído: {score} de {max}",
+    "notStarted": "Por começar",
+    "noSubtests": "Os subtestes desta área estarão disponíveis em breve.",
+    "viewResults": "Ver resultados"
+  },
+  "subtest": {
+    "back": "Voltar à vista geral",
+    "notFound": "Este subteste não existe.",
+    "loading": "A carregar…",
+    "instructions": "Instruções",
+    "practice": "Treino",
+    "practiceHint": "Este exemplo não conta para a pontuação.",
+    "startPractice": "Experimentar um exemplo",
+    "startScored": "Começar o teste",
+    "correct": "Certo!",
+    "incorrect": "Não é bem assim. A resposta certa está assinalada.",
+    "next": "Seguinte",
+    "item": "Item {n} de {total}",
+    "timeLeft": "Tempo restante: {s} s",
+    "finished": "Muito bem! Terminaste este subteste.",
+    "yourScore": "A tua pontuação: {score} de {max}",
+    "toOverview": "Voltar à vista geral",
+    "toResults": "Ver todos os resultados"
+  },
+  "results": {
+    "heading": "Os teus resultados",
+    "byIndex": "Por área",
+    "bySubtest": "Por subteste",
+    "subtest": "Subteste",
+    "raw": "Resultado bruto",
+    "percent": "Percentagem de respostas certas",
+    "notTaken": "não realizado",
+    "completedOf": "{done} de {total} subtestes",
+    "empty": "Ainda não concluíste nenhum subteste.",
+    "delete": "Apagar os meus resultados",
+    "confirmDelete": "Tens a certeza de que queres apagar todos os resultados desta bateria?",
+    "deleted": "Os teus resultados foram apagados."
+  },
+  "batteries": {
+    "wisc-v": {
+      "name": "Bateria Cognitiva para Crianças",
+      "subtitle": "Estrutura inspirada na WISC-V",
+      "description": "Cinco áreas – compreensão verbal, visuoespacial, raciocínio fluido, memória de trabalho e velocidade de processamento – com itens originais.",
+      "audience": "Para crianças e adolescentes dos 6 aos 16 anos, de preferência acompanhados por um encarregado de educação ou professor."
+    },
+    "icar": {
+      "name": "Bateria Aberta de Raciocínio",
+      "subtitle": "Tipos de item inspirados no ICAR",
+      "description": "Quatro testes de raciocínio curtos e sem limite de tempo – matrizes, séries de letras e números, raciocínio verbal e rotação 3D – baseados nos tipos de item do International Cognitive Ability Resource, com itens originais.",
+      "audience": "Para adolescentes e adultos a partir dos 16 anos que queiram um teste de raciocínio curto e sem limite de tempo."
+    }
+  },
+  "notFound": "Página não encontrada."
+}
