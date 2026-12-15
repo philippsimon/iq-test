@@ -26,7 +26,7 @@
   },
   "disclaimer": {
     "title": "Not a clinical assessment",
-    "text": "These tests are for education and self-exploration only. They use original items, are not normed and do not produce an IQ score or diagnosis. For a professional assessment, contact a licensed psychologist."
+    "text": "These tests are for education and self-exploration only. They use original items and are not normed. Any ability estimate shown is a rough, unvalidated range – not an IQ test result and not a diagnosis. For a professional assessment, contact a licensed psychologist."
   },
   "footer": {
     "notice": "WISC and Wechsler are trademarks of Pearson. This project is not affiliated with or endorsed by Pearson, the ICAR project or any other test publisher.",
@@ -122,5 +122,113 @@
     "menu": "Menu",
     "leave": "Leave test",
     "leaveHint": "Answers of this unfinished subtest are not saved."
+  },
+  "report": {
+    "heading": "Ability report",
+    "intro": "This report compares the results with what is roughly expected at the child's age and shows the child's relative strengths and weaknesses.",
+    "child": {
+      "heading": "About the child",
+      "nickname": "Name or nickname (optional)",
+      "years": "Age (years)",
+      "months": "and months",
+      "localOnly": "Stored only on this device.",
+      "needAge": "Enter the child's age to see the age-based estimate.",
+      "headingAdult": "About the person",
+      "outsideAges": "The age-based estimate is only available for ages {from}–{to}. The profile below compares percent correct instead."
+    },
+    "profile": {
+      "heading": "Strengths and weaknesses",
+      "explain": "Each area compared with the child's own average. Most children have some areas that are higher or lower than others; this is normal.",
+      "needMore": "Complete subtests in at least three areas to see the profile.",
+      "levels": {
+        "strength": "Relative strength",
+        "typical": "Typical for this child",
+        "weakness": "Relative weakness"
+      },
+      "scaleLow": "below age level",
+      "scaleMid": "typical for age",
+      "scaleHigh": "above age level",
+      "chartLabel": "Profile chart of the index areas",
+      "legendAge": "Shaded zone: typical range for the age (provisional). ▲ and ▼ mark areas clearly above or below the child's own average."
+    },
+    "estimate": {
+      "heading": "Rough ability estimate",
+      "full": "Overall (all areas)",
+      "nonverbal": "Nonverbal (language-neutral)",
+      "nonverbalHint": "Uses only areas that need no language skills. Use this if the child was tested in a language that is not their strongest.",
+      "range": "about {low}–{high}",
+      "needMoreFull": "Needs results in at least four areas including verbal comprehension (and the child's age).",
+      "needMoreNonverbal": "Needs results in at least three of the nonverbal areas (and the child's age).",
+      "caveat": "Rough, unvalidated estimate. Our tests are not normed; the expected values per age are provisional assumptions. The true value can lie outside this range. This is not an IQ test result and not a diagnosis.",
+      "classes": {
+        "wellBelow": "well below average",
+        "below": "below average",
+        "lowAverage": "low average",
+        "average": "average",
+        "highAverage": "high average",
+        "above": "above average",
+        "wellAbove": "well above average"
+      },
+      "above": "above {low}",
+      "below": "below {high}"
+    },
+    "areas": {
+      "VCI": {
+        "what": "Understanding words and how ideas belong together.",
+        "strength": "Finds it easy to explain ideas and see what things have in common.",
+        "weakness": "May need more time to put ideas into words or find general concepts.",
+        "tip": "Talk about why things belong together, play word and category games, read aloud together."
+      },
+      "VSI": {
+        "what": "Seeing and mentally turning shapes and how parts fit together.",
+        "strength": "Good at imagining how shapes fit and turn – helpful for puzzles, maps and geometry.",
+        "weakness": "May find it harder to picture shapes in the mind.",
+        "tip": "Jigsaw puzzles, building blocks, tangrams and drawing from models."
+      },
+      "FRI": {
+        "what": "Finding rules and patterns in new problems.",
+        "strength": "Spots patterns and rules quickly in unfamiliar tasks.",
+        "weakness": "May need step-by-step help to find the rule behind a new problem.",
+        "tip": "Logic puzzles, pattern games, asking \"what comes next and why?\"."
+      },
+      "WMI": {
+        "what": "Holding information in mind and working with it.",
+        "strength": "Can keep several things in mind at once, e.g. multi-step instructions.",
+        "weakness": "May lose track of longer instructions or mental arithmetic.",
+        "tip": "Give one step at a time, use checklists, memory games."
+      },
+      "PSI": {
+        "what": "Working quickly and accurately on simple visual tasks.",
+        "strength": "Works through simple tasks quickly and accurately.",
+        "weakness": "May need more time for routine tasks such as copying or worksheets.",
+        "tip": "Allow extra time, reduce copying work, praise accuracy before speed."
+      }
+    },
+    "export": {
+      "heading": "Save and share",
+      "image": "Save as image",
+      "pdf": "Download PDF report",
+      "generating": "Creating file…",
+      "fileName": "ability-report"
+    },
+    "pdf": {
+      "title": "Ability report",
+      "child": "Child",
+      "age": "Age",
+      "ageValue": "{years} years, {months} months",
+      "date": "Date",
+      "summary": "Summary",
+      "areasHeading": "Areas in detail",
+      "whatItMeasures": "What it measures",
+      "result": "Result",
+      "tip": "Ideas for everyday life",
+      "rawScores": "Raw scores per subtest",
+      "method": "How this was calculated",
+      "methodText": "For each subtest the raw score was compared with a provisional expected value for the child's age (norm set {norms}). The differences were averaged per area and combined into an overall value on the IQ scale (mean 100, standard deviation 15). Because the expected values are assumptions and not data from a standardisation sample, the result is shown only as a range of about ±12 points.",
+      "generatedBy": "Created with IQ Test – open-source cognitive test batteries. All data stayed on this device.",
+      "person": "Person",
+      "percentResult": "{p} % correct",
+      "methodProfile": "No age-based estimate was made. Areas were compared by percent correct with the average of all areas."
+    }
   }
 }

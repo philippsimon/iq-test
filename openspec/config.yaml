@@ -4,7 +4,7 @@ skillsScope: project
 context: |
   Write all artifacts in English, even though the UI is bilingual (EN/DE).
   Never reproduce items, stimuli, norms or wording from copyrighted published tests (see docs/adr/0004).
-  Results are raw scores only; never specify IQ, percentiles or diagnoses unless a new ADR allows it.
+  Results are raw scores; the only ability estimate is the labelled range from ADR-0012. Never specify a single IQ number, percentiles or diagnoses.
   Each change is implemented on branch feature/<change-id> in its own git worktree (docs/adr/0007).
   Decisions that change product scope or stack need a Proposed ADR in docs/adr and the owner's answer.
 

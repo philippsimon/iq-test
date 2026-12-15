@@ -26,7 +26,7 @@
   },
   "disclaimer": {
     "title": "Não é uma avaliação clínica",
-    "text": "Estes testes servem apenas para fins educativos e de autoconhecimento. Usam itens originais, não estão aferidos e não dão um resultado de QI nem um diagnóstico. Para uma avaliação profissional, contacta um psicólogo credenciado."
+    "text": "Estes testes servem apenas para fins educativos e de autoconhecimento. Usam itens originais e não estão aferidos. Uma estimativa de capacidade apresentada é apenas um intervalo aproximado e não validado – não é um resultado de teste de QI nem um diagnóstico. Para uma avaliação profissional, contacta um psicólogo credenciado."
   },
   "footer": {
     "notice": "WISC e Wechsler são marcas registadas da Pearson. Este projeto não tem qualquer ligação à Pearson, ao projeto ICAR ou a outra editora de testes, nem é por eles apoiado.",
@@ -74,9 +74,9 @@
     "item": "Item {n} de {total}",
     "timeLeft": "Tempo restante: {s} s",
     "finished": "Muito bem! Terminaste este subteste.",
-    "yourScore": "A tua pontuação: {score} de {max}",
     "toOverview": "Voltar à vista geral",
-    "toResults": "Ver todos os resultados"
+    "toResults": "Ver todos os resultados",
+    "finishedHint": "Agora podes fazer uma pequena pausa."
   },
   "results": {
     "heading": "Os teus resultados",
@@ -90,7 +90,10 @@
     "empty": "Ainda não concluíste nenhum subteste.",
     "delete": "Apagar os meus resultados",
     "confirmDelete": "Tens a certeza de que queres apagar todos os resultados desta bateria?",
-    "deleted": "Os teus resultados foram apagados."
+    "deleted": "Os teus resultados foram apagados.",
+    "lockedHint": "Os resultados são mostrados quando todos os subtestes estiverem terminados, para que as crianças não vejam pontuações pelo meio.",
+    "progress": "{done} de {total} subtestes terminados",
+    "showNow": "Mostrar resultados agora (para adultos)"
   },
   "batteries": {
     "wisc-v": {
@@ -106,5 +109,126 @@
       "audience": "Para adolescentes e adultos a partir dos 16 anos que queiram um teste de raciocínio curto e sem limite de tempo."
     }
   },
-  "notFound": "Página não encontrada."
+  "notFound": "Página não encontrada.",
+  "display": {
+    "textSize": "Tamanho do texto",
+    "sizes": {
+      "normal": "Tamanho de texto normal",
+      "large": "Texto grande",
+      "xlarge": "Texto muito grande"
+    }
+  },
+  "focus": {
+    "menu": "Menu",
+    "leave": "Sair do teste",
+    "leaveHint": "As respostas deste subteste não terminado não são guardadas."
+  },
+  "report": {
+    "heading": "Relatório de habilidades",
+    "intro": "Este relatório compara os resultados com o que se espera aproximadamente para a idade da criança e mostra os seus pontos fortes e fracos relativos.",
+    "child": {
+      "heading": "Sobre a criança",
+      "nickname": "Nome ou alcunha (opcional)",
+      "years": "Idade (anos)",
+      "months": "e meses",
+      "localOnly": "Guardado apenas neste dispositivo.",
+      "needAge": "Indica a idade da criança para veres a estimativa por idade.",
+      "headingAdult": "Sobre a pessoa",
+      "outsideAges": "A estimativa por idade só está disponível para {from} a {to} anos. O perfil abaixo compara antes a percentagem de respostas certas."
+    },
+    "profile": {
+      "heading": "Pontos fortes e fracos",
+      "explain": "Cada área comparada com a média da própria criança. Quase todas as crianças têm áreas mais altas e mais baixas; isto é normal.",
+      "needMore": "Termina subtestes em pelo menos três áreas para veres o perfil.",
+      "levels": {
+        "strength": "Ponto forte relativo",
+        "typical": "Típico para esta criança",
+        "weakness": "Ponto fraco relativo"
+      },
+      "scaleLow": "abaixo do esperado para a idade",
+      "scaleMid": "esperado para a idade",
+      "scaleHigh": "acima do esperado para a idade",
+      "chartLabel": "Gráfico de perfil das áreas",
+      "legendAge": "Faixa sombreada: faixa típica para a idade (provisória). ▲ e ▼ marcam áreas claramente acima ou abaixo da média da própria criança."
+    },
+    "estimate": {
+      "heading": "Estimativa aproximada de habilidade",
+      "full": "Geral (todas as áreas)",
+      "nonverbal": "Não verbal (independente de idioma)",
+      "nonverbalHint": "Usa apenas áreas que não exigem competências linguísticas. Usa-a se a criança fez o teste numa língua que não é a sua mais forte.",
+      "range": "cerca de {low}–{high}",
+      "needMoreFull": "Precisa de resultados em pelo menos quatro áreas, incluindo compreensão verbal (e da idade da criança).",
+      "needMoreNonverbal": "Precisa de resultados em pelo menos três áreas não verbais (e da idade da criança).",
+      "caveat": "Estimativa aproximada e não validada. Os nossos testes não estão aferidos; os valores esperados por idade são suposições provisórias. O valor real pode estar fora deste intervalo. Isto não é um resultado de teste de QI nem um diagnóstico.",
+      "classes": {
+        "wellBelow": "muito abaixo da média",
+        "below": "abaixo da média",
+        "lowAverage": "média inferior",
+        "average": "na média",
+        "highAverage": "média superior",
+        "above": "acima da média",
+        "wellAbove": "muito acima da média"
+      },
+      "above": "acima de {low}",
+      "below": "abaixo de {high}"
+    },
+    "areas": {
+      "VCI": {
+        "what": "Entender palavras e como as ideias se relacionam.",
+        "strength": "Tem facilidade para explicar ideias e perceber o que as coisas têm em comum.",
+        "weakness": "Pode precisar de mais tempo para colocar ideias em palavras ou encontrar conceitos gerais.",
+        "tip": "Conversar sobre por que as coisas combinam, jogos de palavras e categorias, ler em voz alta juntos."
+      },
+      "VSI": {
+        "what": "Ver formas, rodá-las mentalmente e perceber como as partes encaixam.",
+        "strength": "Imagina bem como as formas encaixam e rodam – útil em puzzles, mapas e geometria.",
+        "weakness": "Pode ter mais dificuldade para visualizar formas mentalmente.",
+        "tip": "Puzzles, blocos de construção, tangram e desenhar a partir de modelos."
+      },
+      "FRI": {
+        "what": "Encontrar regras e padrões em problemas novos.",
+        "strength": "Percebe padrões e regras rapidamente em tarefas desconhecidas.",
+        "weakness": "Pode precisar de ajuda passo a passo para encontrar a regra de um problema novo.",
+        "tip": "Charadas de lógica, jogos de padrões, perguntar: “O que vem depois e por quê?”"
+      },
+      "WMI": {
+        "what": "Guardar informações na mente e trabalhar com elas.",
+        "strength": "Consegue manter várias coisas na mente ao mesmo tempo, como instruções em várias etapas.",
+        "weakness": "Pode perder-se em instruções longas ou em cálculo mental.",
+        "tip": "Dar uma etapa de cada vez, usar listas de verificação, jogos de memória."
+      },
+      "PSI": {
+        "what": "Fazer tarefas visuais simples com rapidez e precisão.",
+        "strength": "Realiza tarefas simples de forma rápida e precisa.",
+        "weakness": "Pode precisar de mais tempo para tarefas de rotina, como copiar ou fazer fichas de trabalho.",
+        "tip": "Dar mais tempo, reduzir cópias, elogiar a precisão antes da velocidade."
+      }
+    },
+    "export": {
+      "heading": "Guardar e partilhar",
+      "image": "Guardar como imagem",
+      "pdf": "Descarregar relatório em PDF",
+      "generating": "A criar ficheiro…",
+      "fileName": "relatorio-habilidades"
+    },
+    "pdf": {
+      "title": "Relatório de habilidades",
+      "child": "Criança",
+      "age": "Idade",
+      "ageValue": "{years} anos, {months} meses",
+      "date": "Data",
+      "summary": "Resumo",
+      "areasHeading": "Áreas em detalhe",
+      "whatItMeasures": "O que mede",
+      "result": "Resultado",
+      "tip": "Ideias para o dia a dia",
+      "rawScores": "Pontuações brutas por subteste",
+      "method": "Como foi calculado",
+      "methodText": "Para cada subteste, a pontuação bruta foi comparada com um valor esperado provisório para a idade da criança (conjunto de normas {norms}). As diferenças foram calculadas em média por área e combinadas em um valor geral na escala de QI (média 100, desvio padrão 15). Como os valores esperados são suposições e não dados de uma amostra normativa, o resultado é mostrado apenas como uma faixa de cerca de ±12 pontos.",
+      "generatedBy": "Criado com IQ Test – baterias de testes de código aberto. Todos os dados ficaram neste dispositivo.",
+      "person": "Pessoa",
+      "percentResult": "{p} % de respostas certas",
+      "methodProfile": "Não foi feita estimativa por idade. As áreas foram comparadas pela percentagem de respostas certas com a média de todas as áreas."
+    }
+  }
 }
