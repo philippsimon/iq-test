@@ -1,0 +1,6 @@
+{
+  "name": "Gemeinsamkeiten",
+  "short": "Was haben zwei Wörter gemeinsam?",
+  "instructions": "Du siehst zwei Wörter. Überlege, worin sie sich ähnlich sind – was sie gemeinsam haben.\nWähle die Antwort, die am besten sagt, was die beiden gemeinsam haben. Manche Antworten stimmen zwar, sind aber nicht die beste: Suche das Wichtigste, das beide Wörter verbindet.\nDer Test hört von selbst auf, wenn mehrere Antworten hintereinander falsch sind.",
+  "prompt": "Was haben diese beiden gemeinsam?"
+}
