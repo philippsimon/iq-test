@@ -1,0 +1,108 @@
+{
+  "app": {
+    "title": "IQ-Test",
+    "tagline": "Kognitive Testbatterien nach dem Vorbild professioneller Intelligenztests",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "nav": {
+    "home": "Tests",
+    "about": "Über",
+    "language": "Sprache"
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "home": {
+    "heading": "Wähle eine Testbatterie",
+    "intro": "Jede Batterie besteht aus kurzen Untertests. Du kannst sie in beliebiger Reihenfolge machen; deine Ergebnisse bleiben auf diesem Gerät.",
+    "ageRange": "{from}–{to} Jahre",
+    "agePlus": "ab {from} Jahren",
+    "subtestCount": "noch keine Untertests | 1 Untertest | {n} Untertests",
+    "open": "{name} öffnen",
+    "audience": "Gedacht für"
+  },
+  "disclaimer": {
+    "title": "Keine klinische Diagnostik",
+    "text": "Diese Tests dienen nur der Bildung und Selbsterkundung. Sie verwenden eigene Aufgaben, sind nicht normiert und liefern weder einen IQ-Wert noch eine Diagnose. Für eine professionelle Testung wende dich an eine approbierte Psychologin oder einen approbierten Psychologen."
+  },
+  "footer": {
+    "notice": "WISC und Wechsler sind Marken von Pearson. Dieses Projekt steht in keiner Verbindung zu Pearson, dem ICAR-Projekt oder anderen Testverlagen und wird von ihnen nicht unterstützt.",
+    "privacy": "Keine Daten verlassen deinen Browser."
+  },
+  "about": {
+    "heading": "Über dieses Projekt",
+    "p1": "Dieses Open-Source-Projekt bietet selbst durchführbare kognitive Untertests, deren Aufbau bekannten professionellen Intelligenztests folgt. Alle Aufgaben wurden für dieses Projekt neu erstellt.",
+    "p2": "Professionelle Tests werden einzeln von geschulten Testleitern durchgeführt und mit großen Normstichproben verglichen. Das kann diese Seite nicht leisten, daher zeigt sie nur Rohwerte und den Anteil richtiger Antworten.",
+    "sourceCode": "Quellcode auf GitHub"
+  },
+  "indexAreas": {
+    "VCI": "Sprachverständnis",
+    "VSI": "Visuell-räumliche Verarbeitung",
+    "FRI": "Fluides Schlussfolgern",
+    "WMI": "Arbeitsgedächtnis",
+    "PSI": "Verarbeitungsgeschwindigkeit",
+    "MR": "Matrizen",
+    "LN": "Buchstaben- und Zahlenreihen",
+    "VR": "Sprachliches Schlussfolgern",
+    "R3D": "Räumliche Rotation (3D)"
+  },
+  "battery": {
+    "back": "Alle Testbatterien",
+    "minutes": "ca. {n} Min.",
+    "start": "Starten",
+    "retake": "Wiederholen",
+    "completed": "Abgeschlossen: {score} von {max}",
+    "notStarted": "Noch nicht begonnen",
+    "noSubtests": "Untertests für diesen Bereich folgen bald.",
+    "viewResults": "Ergebnisse ansehen"
+  },
+  "subtest": {
+    "back": "Zurück zur Übersicht",
+    "notFound": "Diesen Untertest gibt es nicht.",
+    "loading": "Wird geladen …",
+    "instructions": "Anleitung",
+    "practice": "Übung",
+    "practiceHint": "Dieses Beispiel wird nicht gewertet.",
+    "startPractice": "Beispiel ausprobieren",
+    "startScored": "Test starten",
+    "correct": "Richtig!",
+    "incorrect": "Nicht ganz. Die richtige Antwort ist hervorgehoben.",
+    "next": "Weiter",
+    "item": "Aufgabe {n} von {total}",
+    "timeLeft": "Verbleibende Zeit: {s} s",
+    "finished": "Gut gemacht! Dieser Untertest ist beendet.",
+    "yourScore": "Dein Ergebnis: {score} von {max}",
+    "toOverview": "Zurück zur Übersicht",
+    "toResults": "Alle Ergebnisse ansehen"
+  },
+  "results": {
+    "heading": "Deine Ergebnisse",
+    "byIndex": "Nach Indexbereich",
+    "bySubtest": "Nach Untertest",
+    "subtest": "Untertest",
+    "raw": "Rohwert",
+    "percent": "Anteil richtig",
+    "notTaken": "nicht gemacht",
+    "completedOf": "{done} von {total} Untertests",
+    "empty": "Du hast noch keinen Untertest abgeschlossen.",
+    "delete": "Meine Ergebnisse löschen",
+    "confirmDelete": "Wirklich alle Ergebnisse dieser Batterie löschen?",
+    "deleted": "Deine Ergebnisse wurden gelöscht."
+  },
+  "batteries": {
+    "wisc-v": {
+      "name": "Kognitive Testbatterie für Kinder",
+      "subtitle": "Aufbau nach dem Vorbild des WISC-V",
+      "description": "Fünf Indexbereiche – Sprachverständnis, visuell-räumliche Verarbeitung, fluides Schlussfolgern, Arbeitsgedächtnis und Verarbeitungsgeschwindigkeit – mit eigenen Aufgaben.",
+      "audience": "Für Kinder und Jugendliche von 6 bis 16 Jahren, am besten gemeinsam mit einem Elternteil oder einer Lehrkraft."
+    },
+    "icar": {
+      "name": "Offene Denktest-Batterie",
+      "subtitle": "Aufgabentypen nach dem Vorbild von ICAR",
+      "description": "Vier kurze Denktests ohne Zeitlimit – Matrizen, Buchstaben- und Zahlenreihen, sprachliches Schlussfolgern und räumliche Rotation – nach den Aufgabentypen der offenen International Cognitive Ability Resource, mit eigenen Aufgaben.",
+      "audience": "Für Jugendliche und Erwachsene ab 16 Jahren, die einen kurzen Denktest ohne Zeitdruck machen möchten."
+    }
+  },
+  "notFound": "Seite nicht gefunden."
+}

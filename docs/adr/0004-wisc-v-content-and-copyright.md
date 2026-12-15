@@ -1,6 +1,6 @@
 # 0004. WISC-V content and copyright
 
-- Status: Proposed (awaiting owner decision; implementation proceeds on the recommendation)
+- Status: Accepted (owner decision 2026-12-15: Options A and C)
 - Date: 2026-12-15
 - Deciders: Philipp (owner)
 
@@ -41,8 +41,14 @@ self-administered online version cannot produce valid WISC-V scores.
 
 ## Decision
 
-Pending. Work proceeds on **Option A**. Option C can be added later as a
-second battery regardless of this decision.
+The owner chose **Options A and C** on 2026-12-15:
+
+- Battery `wisc-v`: original items following the WISC-V structure (Option A),
+  for children and adolescents aged 6–16.
+- Battery `icar`: a battery following the open ICAR item types (Option C), for
+  adolescents and adults aged 16+. See ADR-0009 for how its items are sourced.
+- Visitors choose a battery on the home page; each battery shows a short
+  description and its intended audience.
 
 ## Consequences
 

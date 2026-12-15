@@ -7,12 +7,16 @@ disclaimer that every visitor sees.
 
 ## ADDED Requirements
 
-### Requirement: Test catalog on the home page
-The home page SHALL list every available test battery with its name, short description, target age range, number of subtests and a button to open it.
+### Requirement: Battery selection on the home page
+The home page SHALL let the visitor choose one battery. Each battery SHALL show its name, which test it is modeled on, a short description, its intended audience, its age range, its number of subtests and an action to open it. Initially offered: the children's battery (WISC-V structure, ages 6–16) and the open reasoning battery (ICAR item types, ages 16+).
 
 #### Scenario: Visitor opens the home page
 - **WHEN** a visitor opens the site root
-- **THEN** the page shows a heading and one card per battery with an "open" action
+- **THEN** the page shows one card per battery including an "Intended for" section and an open action
+
+#### Scenario: Visitor selects a battery
+- **WHEN** the visitor activates the open action of a battery
+- **THEN** that battery's overview page is shown
 
 ### Requirement: Non-clinical disclaimer
 The site SHALL state on the home page, on every battery page and on every results page that the tests are for education and self-exploration, are not a clinical or diagnostic assessment, and do not produce an IQ score.

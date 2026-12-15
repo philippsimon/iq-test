@@ -1,6 +1,6 @@
 # 0002. UI framework
 
-- Status: Proposed (awaiting owner decision; implementation proceeds on the recommendation)
+- Status: Accepted (owner decision 2026-12-15)
 - Date: 2026-12-15
 - Deciders: Philipp (owner)
 
@@ -26,9 +26,7 @@ Vue.js or React.
 
 ## Decision
 
-Pending. Work proceeds on **Option A** because test logic lives in
-framework-free TypeScript (see ADR-0008), so a later switch only affects the
-`.vue` components.
+The owner chose **Option A** (Vue 3 + TypeScript + Vite) on 2026-12-15.
 
 ## Consequences
 
