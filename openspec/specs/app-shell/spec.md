@@ -19,7 +19,7 @@ The home page SHALL let the visitor choose one battery. Each battery SHALL show 
 - **THEN** that battery's overview page is shown
 
 ### Requirement: Non-clinical disclaimer
-The site SHALL state on the home page, on every battery page and on every results page that the tests are for education and self-exploration, are not a clinical or diagnostic assessment, and do not produce an IQ score.
+The site SHALL state on the home page, on every battery page and on every results page that the tests are for education and self-exploration, are not a clinical or diagnostic assessment, are not normed, and that any ability estimate is only a rough, unvalidated range and not an IQ test result.
 
 #### Scenario: Disclaimer on results
 - **WHEN** a visitor views results of a battery
