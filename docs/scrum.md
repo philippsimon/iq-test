@@ -1,0 +1,138 @@
+# Scrum workflow
+
+How work moves from idea to `main`. Decision: [ADR-0010](adr/0010-scrum-workflow-github-projects.md).
+Versioning: [ADR-0011](adr/0011-versioning-and-releases.md).
+
+## Roles
+
+Humans own the goal; agents own the execution. One agent session holds one
+role at a time.
+
+| Role | Who | Responsibilities |
+| --- | --- | --- |
+| **Product owner** | Philipp | Sets goals and priorities, accepts `Proposed` ADRs, accepts the sprint result. |
+| **Scrum master / orchestrator** | Coordinator agent | Grooms the backlog, checks Definition of Ready, moves tickets to Ready, starts up to 4 developer agents, keeps the WIP limit, unblocks, runs the sprint review and merges the release PR. |
+| **Developer** (max. 4 in parallel) | Agent per ticket | Writes the OpenSpec change, implements it in its own worktree, writes unit + e2e tests, opens the PR. Never reviews or merges its own PR. |
+| **Reviewer** | Separate agent (or the Claude review workflow) | Reviews every PR against the checklist below; approves or requests changes; enables auto-merge on approval. Never the PR's author. |
+| **QA / test engineer** | Reviewer agent, same pass | Runs `npm run check`, checks e2e coverage of every spec scenario in EN and DE, regenerates screenshots when UI changed. |
+| **Domain reviewer** (psychometrics + copyright) | Reviewer agent, for `area:content` tickets | Items are original (ADR-0004, ADR-0009), answer keys verified, no IQ/percentile/diagnosis shown, instructions age-appropriate. |
+| **Accessibility & i18n reviewer** | Reviewer agent, for UI tickets | Keyboard use, accessible names, colour not the only cue; EN and DE texts natural and complete. |
+
+Specialist reviews are checklists the reviewer applies when the ticket's
+`area:*` label calls for them, not extra sessions, so review stays one step.
+
+## Board
+
+GitHub Project "IQ Test" (board view grouped by Status). The `status:*`
+label on an issue is the source of truth; the `project-sync` workflow mirrors
+it to the board.
+
+| Column | Label | Meaning |
+| --- | --- | --- |
+| Backlog | `status:backlog` | Captured, not yet refined or still blocked. |
+| Ready | `status:ready` | Meets Definition of Ready, all blockers closed. |
+| In progress | `status:in-progress` | A developer agent works on it (max. 4). |
+| In review | `status:in-review` | PR open, CI running, reviewer assigned. |
+| Done | issue closed | PR merged (`Closes #n`). |
+
+Other labels:
+
+- `priority:P0` essential / blocks others → `P1` core → `P2` important → `P3` nice to have.
+- `type:story`, `type:task`, `type:bug`, `type:epic`.
+- `area:engine`, `area:wisc-v`, `area:icar`, `area:ui`, `area:i18n`, `area:content`, `area:infra`, `area:docs`.
+- `size:S` (< ½ day of agent work), `size:M`, `size:L` (split it if possible).
+
+## Dependencies
+
+- Native relation: *Relationships → Blocked by* on the issue (REST:
+  `POST /repos/{owner}/{repo}/issues/{n}/dependencies/blocked_by`).
+- Plus a line `Blocked by: #12, #14` in the ticket body so it is readable
+  everywhere.
+- Epics (`type:epic`) group tickets as sub-issues.
+- `scripts/ticket.sh next` lists tickets that are Ready, unblocked and
+  sorted by priority: that is the pull order.
+
+## Definition of Ready
+
+- User story or task with acceptance criteria (become spec scenarios).
+- Priority, size and area labels set; dependencies recorded.
+- OpenSpec change id named (`add-…`, `fix-…`).
+- All blockers closed; no file overlap with tickets already In progress.
+
+## Definition of Done
+
+- OpenSpec change complete and validated; archived after merge.
+- `npm run check` green locally and in CI (type check, unit, build, Playwright e2e in EN + DE).
+- Reviewer approved (checklist below); review comments resolved.
+- Screenshots updated if the UI changed.
+- PR title is a Conventional Commit; PR merged; issue closed.
+
+## Flow for one ticket
+
+1. **Orchestrator** picks the top of `scripts/ticket.sh next`, sets
+   `status:in-progress`, starts a developer agent with the ticket number.
+2. **Developer**: `scripts/worktree.sh new <change-id>`, writes the OpenSpec
+   change (`openspec new change <change-id>`), implements, tests with a
+   unique `PW_PORT`, commits small Conventional Commits.
+3. **Developer**: `scripts/worktree.sh pr <change-id> <issue>`: pushes, opens
+   the PR with `Closes #<issue>`, sets `status:in-review`.
+4. **CI** runs `check` (incl. Playwright e2e) and the PR-title lint.
+5. **Reviewer** agent reviews (checklist below). Changes requested → the
+   developer fixes on the same branch. Approved → reviewer enables
+   auto-merge (squash).
+6. **GitHub** merges when required checks are green; the issue closes; the
+   orchestrator archives the OpenSpec change (`openspec archive <id> -y`, as
+   a `chore:` PR batched per sprint) and starts the next ticket.
+
+## Review checklist
+
+- Spec scenarios ↔ tests: every scenario has a unit or e2e test.
+- Code rules from AGENTS.md: core is framework-free, generators seeded, all
+  strings via i18n with matching EN/DE keys, roles/test ids in e2e.
+- No copied test items or wording; no IQ, percentile or diagnosis.
+- Accessibility: real buttons, accessible names, colour not the only cue.
+- No unrelated changes; no new dependency without a reason.
+
+## Sprints
+
+- One week, milestone `Sprint N`.
+- **Planning** (orchestrator, owner confirms): pull the highest-priority
+  Ready tickets that fit four parallel lanes.
+- **Daily**: orchestrator checks the board, unblocks, keeps WIP ≤ 4.
+- **Review**: merge the release PR (new version + changelog), post the
+  release notes to the owner.
+- **Retro**: one or two process improvements as `type:task` tickets.
+
+## Speed rules
+
+- Essentials first: all P0 before any P1 starts, unless a lane would idle.
+- Split anything `size:L`. Small PRs are reviewed and merged faster.
+- Keep the four lanes on different folders (one subtest = one folder,
+  ADR-0008) to avoid merge conflicts.
+- Shared-file changes (registries, core types, router) are their own P0
+  tickets, done before the parallel subtest work.
+- Reviewer turnaround beats new work: an agent finishing a ticket reviews
+  open PRs before pulling a new one.
+
+## One-time setup (owner)
+
+GitHub Projects can only be changed through GraphQL, which agent sessions
+cannot use. Once:
+
+1. Create a project: GitHub → your profile → Projects → New project →
+   template **Board**, name "IQ Test". Note its number from the URL.
+2. In the project's Status field, set the options to: Backlog, Ready,
+   In progress, In review, Done. Add a single-select field **Priority** with
+   P0, P1, P2, P3.
+3. Create a classic personal access token with scopes `repo` and `project`
+   and add it as repository secret `PROJECT_TOKEN`
+   (Settings → Secrets and variables → Actions).
+4. Add repository variable `PROJECT_NUMBER` with the project number.
+5. Run the workflow "Project sync" once (Actions → Project sync → Run
+   workflow) to put all existing issues on the board.
+
+The same token lets the release workflow open release PRs that trigger CI.
+
+Optional: add `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) as a secret
+to run an automatic Claude review on every PR in addition to the reviewer
+agent.
