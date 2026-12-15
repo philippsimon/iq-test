@@ -2,7 +2,9 @@
 
 All work is planned as OpenSpec changes. Each change is built on its own
 `feature/<change-id>` branch in its own git worktree and merged into `main`
-automatically when `npm run check` passes (ADR-0007).
+through a reviewed pull request when CI passes (ADR-0010). Every change is a
+ticket on the GitHub Project board; priorities and dependencies live there
+(see [scrum.md](scrum.md)).
 
 ## Phase 0 – Foundations (sequential)
 
