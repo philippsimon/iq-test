@@ -1,0 +1,8 @@
+{
+  "name": "Buchstaben- und Zahlenreihen",
+  "short": "Erkenne die Regel hinter einer Reihe aus Buchstaben oder Zahlen und wähle das nächste Glied.",
+  "instructions": "Jede Aufgabe zeigt eine Reihe von Zahlen oder Buchstaben, die einer verborgenen Regel folgt. Das letzte Glied fehlt und ist mit einem Fragezeichen markiert.\nFinde die Regel heraus und wähle aus, wie die Reihe weitergeht. Buchstaben stammen aus dem Alphabet von A bis Z.\nEs gibt keine Zeitbegrenzung – nimm dir so viel Zeit, wie du brauchst.",
+  "prompt": "Wie geht die Reihe weiter?",
+  "series": "Reihe: {terms}",
+  "missing": "fehlendes Glied"
+}
