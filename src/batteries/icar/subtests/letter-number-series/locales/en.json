@@ -1,0 +1,8 @@
+{
+  "name": "Letter and Number Series",
+  "short": "Find the rule behind a series of letters or numbers and choose the term that comes next.",
+  "instructions": "Each task shows a row of numbers or letters that follow a hidden rule. The last term is missing and marked with a question mark.\nWork out the rule and choose the term that comes next. Letters use the alphabet from A to Z.\nThere is no time limit, so take the time you need.",
+  "prompt": "Which term comes next?",
+  "series": "Series: {terms}",
+  "missing": "missing term"
+}
