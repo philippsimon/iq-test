@@ -104,5 +104,18 @@
       "audience": "For adolescents and adults aged 16 and over who want a short, untimed reasoning test."
     }
   },
-  "notFound": "Page not found."
+  "notFound": "Page not found.",
+  "display": {
+    "textSize": "Text size",
+    "sizes": {
+      "normal": "Normal text size",
+      "large": "Large text size",
+      "xlarge": "Extra large text size"
+    }
+  },
+  "focus": {
+    "menu": "Menu",
+    "leave": "Leave test",
+    "leaveHint": "Answers of this unfinished subtest are not saved."
+  }
 }

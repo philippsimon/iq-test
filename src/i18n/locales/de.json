@@ -104,5 +104,18 @@
       "audience": "Für Jugendliche und Erwachsene ab 16 Jahren, die einen kurzen Denktest ohne Zeitdruck machen möchten."
     }
   },
-  "notFound": "Seite nicht gefunden."
+  "notFound": "Seite nicht gefunden.",
+  "display": {
+    "textSize": "Textgröße",
+    "sizes": {
+      "normal": "Normale Textgröße",
+      "large": "Große Textgröße",
+      "xlarge": "Sehr große Textgröße"
+    }
+  },
+  "focus": {
+    "menu": "Menü",
+    "leave": "Test verlassen",
+    "leaveHint": "Antworten dieses nicht beendeten Untertests werden nicht gespeichert."
+  }
 }

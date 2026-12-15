@@ -74,9 +74,14 @@ test('results page ignores results of unknown subtests', async ({ page }) => {
   await expect(page.getByTestId('results-empty')).toBeVisible()
 })
 
-test('keyboard users can reach the language switcher', async ({ page }) => {
+test('keyboard users can reach the language switcher and text size', async ({ page }) => {
   await page.goto('./')
-  for (let i = 0; i < 6; i++) await page.keyboard.press('Tab')
-  const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.tagName)
-  expect(['language-switcher', 'A']).toContain(focused)
+  const order: string[] = []
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('Tab')
+    order.push(await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.tagName ?? ''))
+  }
+  const lang = order.indexOf('language-switcher')
+  expect(lang).toBeGreaterThan(0)
+  expect(order.indexOf('text-size-normal')).toBe(lang + 1)
 })

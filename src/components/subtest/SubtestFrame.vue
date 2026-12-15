@@ -4,7 +4,8 @@
  * Subtests render their items in the `practice` and `test` slots and call the
  * slot functions when finished. See docs/subtest-guide.md.
  */
-import { ref } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { useDisplaySettings } from '../../composables/useDisplaySettings'
 import type { SubtestResult } from '../../core/types'
 import UiButton from '../UiButton.vue'
 
@@ -19,6 +20,11 @@ const phase = ref<Phase>('intro')
 const startedAt = ref(0)
 const score = ref({ raw: 0, max: 0 })
 const base = `subtests.${props.batteryId}.${props.subtestId}`
+
+// Distraction-free mode while the visitor works on items (see app-shell spec).
+const { setFocusMode } = useDisplaySettings()
+watch(phase, (p) => setFocusMode(p === 'practice' || p === 'ready' || p === 'test'), { immediate: true })
+onBeforeUnmount(() => setFocusMode(false))
 
 function startPractice() {
   phase.value = props.hasPractice ? 'practice' : 'ready'
@@ -50,7 +56,7 @@ function finish(rawScore: number, maxScore: number) {
 
     <div v-if="phase === 'intro'" class="mt-4 space-y-4">
       <h2 class="font-semibold">{{ $t('subtest.instructions') }}</h2>
-      <p class="max-w-2xl whitespace-pre-line text-slate-700" data-testid="instructions">
+      <p class="max-w-2xl whitespace-pre-line text-lg text-slate-700" data-testid="instructions">
         {{ $t(`${base}.instructions`) }}
       </p>
       <UiButton @click="startPractice">
@@ -64,7 +70,7 @@ function finish(rawScore: number, maxScore: number) {
     </div>
 
     <div v-else-if="phase === 'ready'" class="mt-4 space-y-4">
-      <p class="max-w-2xl whitespace-pre-line text-slate-700">{{ $t(`${base}.instructions`) }}</p>
+      <p class="max-w-2xl whitespace-pre-line text-lg text-slate-700">{{ $t(`${base}.instructions`) }}</p>
       <UiButton data-testid="start-scored" @click="startTest">{{ $t('subtest.startScored') }}</UiButton>
     </div>
 

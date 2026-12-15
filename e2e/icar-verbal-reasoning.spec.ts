@@ -62,6 +62,7 @@ test('keeps the item language when the UI language changes mid-test', async ({ b
   const page = await pageWithLocale(browser, 'de')
   await page.goto(URL)
   await startScored(page)
+  await page.getByRole('button', { name: 'Menü' }).click()
   await page.getByTestId('language-switcher').selectOption('en')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(texts.en.name)
   await expect(page.getByTestId('item-text')).toHaveText(texts.de.first)

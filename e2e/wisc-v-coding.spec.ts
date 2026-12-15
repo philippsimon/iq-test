@@ -73,7 +73,8 @@ test('coding: leaving the page stops the timer and saves nothing', async ({ page
     await page.getByTestId('next').click()
   }
   await page.getByTestId('start-scored').click()
-  await page.getByRole('link', { name: 'Back to overview' }).click()
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('link', { name: 'Leave test' }).click()
   await expect(page).toHaveURL(/#\/battery\/wisc-v$/)
   await page.waitForTimeout(3000)
   expect(await page.evaluate(() => localStorage.getItem('iq-test:results:v1'))).toBeNull()
