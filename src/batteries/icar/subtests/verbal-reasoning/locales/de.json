@@ -1,0 +1,6 @@
+{
+  "name": "Sprachliches Schlussfolgern",
+  "short": "Kurze Wort-, Logik- und Zahlenrätsel",
+  "instructions": "Jede Aufgabe ist ein kurzes Textproblem: ein Logikrätsel, eine Analogie, eine kleine Textaufgabe mit Zahlen oder eine Frage zur Bedeutung eines Wortes in einem Satz.\nLies genau und wähle aus sechs Antworten die eine beste aus. Es gibt keine Zeitbegrenzung.",
+  "prompt": "Wähle die beste Antwort."
+}

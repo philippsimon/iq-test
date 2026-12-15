@@ -1,0 +1,6 @@
+{
+  "name": "Verbal Reasoning",
+  "short": "Short word, logic and number puzzles",
+  "instructions": "Each item is a short written problem: a logic puzzle, an analogy, a small word problem with numbers or a question about the meaning of a word in a sentence.\nRead carefully and choose the one best answer out of six. There is no time limit.",
+  "prompt": "Choose the best answer."
+}
