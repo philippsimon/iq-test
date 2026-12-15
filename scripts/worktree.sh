@@ -25,7 +25,13 @@ case "$cmd" in
       git reset --hard ORIG_HEAD
       exit 1
     fi
+    if [ -d "openspec/changes/$id" ]; then
+      OPENSPEC_TELEMETRY=0 npx openspec archive "$id" -y
+      git add -A openspec
+      git commit -m "chore(openspec): archive $id"
+    fi
     git push origin main
+    git push origin --delete "feature/$id" 2>/dev/null || true
     git worktree remove "$WT_BASE/$id" --force || true
     git branch -d "feature/$id"
     ;;

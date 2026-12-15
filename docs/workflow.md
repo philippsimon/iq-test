@@ -19,7 +19,7 @@ the same time without stepping on each other.
 scripts/worktree.sh new add-foo     # branch feature/add-foo in ../iq-test-worktrees/add-foo
 cd ../iq-test-worktrees/add-foo && npm ci
 # ... work, commit ...
-scripts/worktree.sh merge add-foo   # from the main checkout: merge --no-ff, run checks, push
+scripts/worktree.sh merge add-foo   # from the main checkout: merge --no-ff, run checks, archive change, push
 scripts/worktree.sh list
 ```
 
