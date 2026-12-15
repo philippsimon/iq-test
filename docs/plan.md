@@ -8,7 +8,7 @@ automatically when `npm run check` passes (ADR-0007).
 
 | Change | Content | Status |
 | --- | --- | --- |
-| `bootstrap-app-shell` | Vue/Vite/Tailwind app, EN/DE i18n from browser, test engine contract, Playwright, CI + GitHub Pages | in progress |
+| `bootstrap-app-shell` | Vue/Vite/Tailwind app, EN/DE i18n from browser, battery selection with audience, test engine contract, Playwright, CI + GitHub Pages | done |
 
 ## Phase 1 – Children's battery modeled on the WISC-V structure (parallel worktrees)
 
@@ -19,12 +19,22 @@ are adapted or postponed.
 
 | Change | Index area | Subtest type | Item source |
 | --- | --- | --- | --- |
-| `add-wisc-v-battery` | – | Battery descriptor, results summary per index | – |
 | `add-matrix-reasoning` | Fluid Reasoning (FRI) | Complete a 2×2 / 3×3 matrix of shapes | Procedural SVG generator |
 | `add-digit-span` | Working Memory (WMI) | Recall digits forward, backward, sequenced | Procedural |
 | `add-symbol-search` | Processing Speed (PSI) | Is a target symbol in the search group? (timed) | Procedural SVG symbols |
 | `add-coding` | Processing Speed (PSI) | Digit-to-symbol substitution (timed) | Procedural SVG symbols |
 | `add-similarities` | Verbal Comprehension (VCI) | How are two words alike? (multiple choice) | Hand-authored per language |
+
+## Phase 1b – Open reasoning battery, item types modeled on ICAR (ADR-0009)
+
+For adolescents and adults (16+), untimed, one point per correct answer.
+
+| Change | Domain | Item type | Item source |
+| --- | --- | --- | --- |
+| `add-icar-matrix-reasoning` | MR | 3×3 matrices | Shared procedural matrix generator |
+| `add-letter-number-series` | LN | Continue a letter or number series | Procedural rules |
+| `add-verbal-reasoning` | VR | Short logic / vocabulary / analogy questions | Hand-authored per language |
+| `add-3d-rotation` | R3D | Which cube is a rotation of the shown cube? | Procedural cube views |
 
 ## Phase 2 – Remaining WISC-V-style subtests
 
@@ -40,7 +50,7 @@ are adapted or postponed.
 - More UI languages (each needs native-authored verbal items).
 - Optional norming study (needs a new ADR: data collection, consent, privacy).
 
-## Open decisions
+## Decisions
 
-See `Proposed` ADRs in [docs/adr/](adr/README.md): UI framework (0002), style
-framework (0003), WISC-V content (0004).
+All initial decisions are accepted (Vue 3, Tailwind v4, original items for a
+WISC-V-structured and an ICAR-type battery). See [docs/adr/](adr/README.md).

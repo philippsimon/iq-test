@@ -1,0 +1,108 @@
+{
+  "app": {
+    "title": "IQ Test",
+    "tagline": "Cognitive test batteries modeled on professional intelligence tests",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "home": "Tests",
+    "about": "About",
+    "language": "Language"
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "home": {
+    "heading": "Choose a test battery",
+    "intro": "Each battery consists of short subtests. You can take them in any order; your results stay on this device.",
+    "ageRange": "Ages {from}–{to}",
+    "agePlus": "Ages {from}+",
+    "subtestCount": "no subtests yet | 1 subtest | {n} subtests",
+    "open": "Open {name}",
+    "audience": "Intended for"
+  },
+  "disclaimer": {
+    "title": "Not a clinical assessment",
+    "text": "These tests are for education and self-exploration only. They use original items, are not normed and do not produce an IQ score or diagnosis. For a professional assessment, contact a licensed psychologist."
+  },
+  "footer": {
+    "notice": "WISC and Wechsler are trademarks of Pearson. This project is not affiliated with or endorsed by Pearson, the ICAR project or any other test publisher.",
+    "privacy": "No data leaves your browser."
+  },
+  "about": {
+    "heading": "About this project",
+    "p1": "This open-source project implements self-administered cognitive subtests whose structure follows well-known professional intelligence tests. All items are created for this project.",
+    "p2": "Professional tests are administered one-to-one by trained examiners and compared with large norm samples. This site cannot do that, so it reports raw scores and percent correct only.",
+    "sourceCode": "Source code on GitHub"
+  },
+  "indexAreas": {
+    "VCI": "Verbal Comprehension",
+    "VSI": "Visual Spatial",
+    "FRI": "Fluid Reasoning",
+    "WMI": "Working Memory",
+    "PSI": "Processing Speed",
+    "MR": "Matrix Reasoning",
+    "LN": "Letter and Number Series",
+    "VR": "Verbal Reasoning",
+    "R3D": "Three-Dimensional Rotation"
+  },
+  "battery": {
+    "back": "All batteries",
+    "minutes": "about {n} min",
+    "start": "Start",
+    "retake": "Retake",
+    "completed": "Completed: {score} of {max}",
+    "notStarted": "Not started",
+    "noSubtests": "Subtests for this area are coming soon.",
+    "viewResults": "View results"
+  },
+  "subtest": {
+    "back": "Back to overview",
+    "notFound": "This subtest does not exist.",
+    "loading": "Loading…",
+    "instructions": "Instructions",
+    "practice": "Practice",
+    "practiceHint": "This example is not scored.",
+    "startPractice": "Try an example",
+    "startScored": "Start the test",
+    "correct": "Correct!",
+    "incorrect": "Not quite. The correct answer is highlighted.",
+    "next": "Next",
+    "item": "Item {n} of {total}",
+    "timeLeft": "Time left: {s} s",
+    "finished": "Well done! This subtest is finished.",
+    "yourScore": "Your score: {score} of {max}",
+    "toOverview": "Back to overview",
+    "toResults": "See all results"
+  },
+  "results": {
+    "heading": "Your results",
+    "byIndex": "By index area",
+    "bySubtest": "By subtest",
+    "subtest": "Subtest",
+    "raw": "Raw score",
+    "percent": "Percent correct",
+    "notTaken": "not taken",
+    "completedOf": "{done} of {total} subtests",
+    "empty": "You have not completed any subtest yet.",
+    "delete": "Delete my results",
+    "confirmDelete": "Really delete all results of this battery?",
+    "deleted": "Your results have been deleted."
+  },
+  "batteries": {
+    "wisc-v": {
+      "name": "Children's Cognitive Battery",
+      "subtitle": "Structure modeled on the WISC-V",
+      "description": "Five index areas – verbal comprehension, visual spatial, fluid reasoning, working memory and processing speed – with original items.",
+      "audience": "For children and adolescents aged 6–16, ideally together with a parent or teacher."
+    },
+    "icar": {
+      "name": "Open Reasoning Battery",
+      "subtitle": "Item types modeled on ICAR",
+      "description": "Four short, untimed reasoning tests – matrices, letter and number series, verbal reasoning and 3D rotation – based on the item types of the open International Cognitive Ability Resource, with original items.",
+      "audience": "For adolescents and adults aged 16 and over who want a short, untimed reasoning test."
+    }
+  },
+  "notFound": "Page not found."
+}

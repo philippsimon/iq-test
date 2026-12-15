@@ -1,6 +1,6 @@
 # 0003. Style framework
 
-- Status: Proposed (awaiting owner decision; implementation proceeds on the recommendation)
+- Status: Accepted (owner decision 2026-12-15)
 - Date: 2026-12-15
 - Deciders: Philipp (owner)
 
@@ -27,7 +27,7 @@ distraction-free, accessible layouts that work on desktop and tablets.
 
 ## Decision
 
-Pending. Work proceeds on **Option A**.
+The owner chose **Option A** (Tailwind CSS v4) on 2026-12-15.
 
 ## Consequences
 

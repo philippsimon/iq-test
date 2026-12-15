@@ -6,8 +6,9 @@ working on this repository. Keep this file short and current.
 ## What this is
 
 A static, multilingual (English + German) web app that hosts cognitive test
-batteries. The first battery follows the structure of the WISC-V with
-original items (see `docs/adr/0004-*`). Deployed to GitHub Pages.
+batteries. Two batteries, both with original items (ADR-0004, ADR-0009):
+`wisc-v` (children, structure modeled on the WISC-V) and `icar` (16+, item
+types modeled on ICAR). Deployed to GitHub Pages.
 
 ## Read first
 
@@ -16,6 +17,7 @@ original items (see `docs/adr/0004-*`). Deployed to GitHub Pages.
 2. `openspec/specs/` – current behaviour (source of truth for *what*).
 3. `openspec/changes/` – planned/in-progress work.
 4. `docs/workflow.md` – branch + worktree workflow.
+5. `docs/subtest-guide.md` – how to add a subtest.
 
 ## Commands
 

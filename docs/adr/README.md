@@ -6,13 +6,14 @@ We record significant decisions as ADRs using the format from
 | ADR | Title | Status |
 | --- | --- | --- |
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
-| [0002](0002-ui-framework.md) | UI framework | Proposed (awaiting owner decision) |
-| [0003](0003-style-framework.md) | Style framework | Proposed (awaiting owner decision) |
-| [0004](0004-wisc-v-content-and-copyright.md) | WISC-V content and copyright | Proposed (awaiting owner decision) |
+| [0002](0002-ui-framework.md) | UI framework (Vue 3) | Accepted |
+| [0003](0003-style-framework.md) | Style framework (Tailwind CSS v4) | Accepted |
+| [0004](0004-wisc-v-content-and-copyright.md) | WISC-V content and copyright (A + C) | Accepted |
 | [0005](0005-hosting-and-routing.md) | Hosting on GitHub Pages with hash routing | Accepted |
 | [0006](0006-internationalization.md) | Internationalization and language detection | Accepted |
 | [0007](0007-branching-and-worktrees.md) | Feature branches, worktrees and automatic merges | Accepted |
 | [0008](0008-pluggable-test-architecture.md) | Pluggable, framework-free test engine | Accepted |
+| [0009](0009-icar-battery-items.md) | Item source for the ICAR-style battery | Accepted |
 
 ## Process
 
