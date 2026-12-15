@@ -74,9 +74,9 @@
     "item": "Item {n} de {total}",
     "timeLeft": "Tempo restante: {s} s",
     "finished": "Muito bem! Este subteste terminou.",
-    "yourScore": "Sua pontuação: {score} de {max}",
     "toOverview": "Voltar à visão geral",
-    "toResults": "Ver todos os resultados"
+    "toResults": "Ver todos os resultados",
+    "finishedHint": "Você pode fazer uma pequena pausa agora."
   },
   "results": {
     "heading": "Seus resultados",
@@ -90,7 +90,10 @@
     "empty": "Você ainda não concluiu nenhum subteste.",
     "delete": "Apagar meus resultados",
     "confirmDelete": "Apagar mesmo todos os resultados desta bateria?",
-    "deleted": "Seus resultados foram apagados."
+    "deleted": "Seus resultados foram apagados.",
+    "progress": "{done} de {total} subtestes concluídos",
+    "lockedHint": "Os resultados são mostrados quando todos os subtestes forem concluídos, para que as crianças não vejam pontuações no meio do caminho.",
+    "showNow": "Mostrar resultados agora (para adultos)"
   },
   "batteries": {
     "wisc-v": {
@@ -106,5 +109,18 @@
       "audience": "Para adolescentes e adultos a partir de 16 anos que querem um teste de raciocínio curto e sem limite de tempo."
     }
   },
-  "notFound": "Página não encontrada."
+  "notFound": "Página não encontrada.",
+  "display": {
+    "textSize": "Tamanho do texto",
+    "sizes": {
+      "normal": "Tamanho de texto normal",
+      "large": "Texto grande",
+      "xlarge": "Texto extragrande"
+    }
+  },
+  "focus": {
+    "menu": "Menu",
+    "leave": "Sair do teste",
+    "leaveHint": "As respostas deste subteste não concluído não são salvas."
+  }
 }
