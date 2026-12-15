@@ -9,9 +9,27 @@ import { pageWithLocale } from './helpers'
  * "intro" and a "practice" screenshot automatically (seed=1), so subtest
  * branches never need to edit this file.
  */
-const pages: { name: string; path: string; practice?: boolean }[] = [
+const pages: { name: string; path: string; practice?: boolean; seed?: boolean }[] = [
   { name: 'home', path: './' },
+  { name: 'results-wisc-v', path: './#/battery/wisc-v/results', seed: true },
 ]
+
+/** Example results for the ability report screenshot (fictional child). */
+const exampleResults = [
+  ['similarities', 16, 24],
+  ['visual-puzzles', 9, 20],
+  ['matrix-reasoning', 15, 26],
+  ['digit-span', 32, 46],
+  ['coding', 30, 120],
+  ['symbol-search', 18, 60],
+].map(([subtestId, rawScore, maxScore]) => ({
+  batteryId: 'wisc-v',
+  subtestId,
+  rawScore,
+  maxScore,
+  durationMs: 1000,
+  completedAt: '2026-12-15T10:00:00.000Z',
+}))
 
 for (const battery of readdirSync('src/batteries', { withFileTypes: true })) {
   if (!battery.isDirectory() || !existsSync(`src/batteries/${battery.name}/battery.ts`)) continue
@@ -32,6 +50,12 @@ for (const lang of ['en', 'de'] as const) {
   for (const p of pages) {
     test(`${lang}-${p.name}`, async ({ browser }) => {
       const page = await pageWithLocale(browser, lang)
+      if (p.seed) {
+        await page.addInitScript((r) => {
+          localStorage.setItem('iq-test:results:v1', JSON.stringify(r))
+          localStorage.setItem('iq-test:child:v1', JSON.stringify({ 'wisc-v': { nickname: 'Mia', years: 10, months: 3 } }))
+        }, exampleResults)
+      }
       await page.goto(p.path)
       await page.waitForLoadState('networkidle')
       await page.screenshot({ path: `docs/screenshots/${lang}-${p.name}.png`, fullPage: true })

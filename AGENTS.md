@@ -55,7 +55,8 @@ types modeled on ICAR). Deployed to GitHub Pages.
 - New subtest = new folder under `src/batteries/<battery>/subtests/<id>/`
   (see ADR-0008). Do not edit shared registries.
 - Never copy items, images, norms or wording from published, copyrighted
-  tests. Never display an IQ, percentile or diagnosis.
+  tests. Never display a single IQ number, percentile or diagnosis; the only
+  ability estimate is the labelled range from ADR-0012 (`src/core/estimate.ts`).
 - Accessibility: buttons are real `<button>`s, every interactive element has
   an accessible name, colour is never the only cue.
 - UI tests use roles and accessible names (`getByRole`) or `data-testid`, not

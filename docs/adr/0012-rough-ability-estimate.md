@@ -1,6 +1,6 @@
 # 0012. Rough ability estimate for the children's battery
 
-- Status: Proposed (asked 2026-12-15; partially supersedes ADR-0004 "never an IQ")
+- Status: Accepted (owner chose option A on 2026-12-15; partially supersedes ADR-0004 "never an IQ")
 - Date: 2026-12-15
 - Deciders: Philipp (owner)
 
@@ -38,7 +38,10 @@ backend for anonymous opt-in norms (needs a GDPR/parental-consent ADR).
 
 ## Decision
 
-Pending owner decision.
+The owner chose **option A** on 2026-12-15, plus the language-neutral
+nonverbal band (owner request the same day). The estimate is only shown for
+batteries with a norm set (currently the children's battery) and only as a
+range with the caveat text.
 
 ## Consequences
 

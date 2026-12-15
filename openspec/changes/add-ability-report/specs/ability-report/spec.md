@@ -23,7 +23,7 @@ The visitor SHALL be able to enter the child's age in years and months and an op
 - **THEN** the report uses that age and no network request contains it
 
 ### Requirement: Rough ability band
-If enabled by ADR-0012, the results page SHALL show an estimated range on the IQ scale (mean 100, SD 15) only when age is known and at least one subtest in four index areas is completed; it SHALL never show a single number and SHALL label the range as a rough, unvalidated estimate.
+For batteries with provisional norms, the results page SHALL show an estimated range on the IQ scale (mean 100, SD 15) only when age is known and subtests in at least four index areas are completed; it SHALL never show a single number and SHALL label the range as a rough, unvalidated estimate.
 
 #### Scenario: Too little data
 - **WHEN** only two index areas are completed
@@ -49,7 +49,7 @@ The results page SHALL offer "Download PDF report" with all areas explained, raw
 - **THEN** a multi-section PDF in the current language is downloaded
 
 ### Requirement: Language-neutral nonverbal score
-Alongside the full result, the report SHALL show a nonverbal profile and (if ADR-0012 allows estimates) a nonverbal band computed only from subtests that need no language skills: visual-spatial, fluid reasoning, working memory and processing speed. Verbal subtests SHALL be excluded, so children tested in a language that is not their strongest can be compared fairly.
+Alongside the full result, the report SHALL show a nonverbal profile and a nonverbal band computed only from subtests that need no language skills: visual-spatial, fluid reasoning, working memory and processing speed. Verbal subtests SHALL be excluded, so children tested in a language that is not their strongest can be compared fairly.
 
 #### Scenario: Nonverbal band without verbal subtests
 - **GIVEN** age is known and all non-verbal index areas are completed but no verbal subtest

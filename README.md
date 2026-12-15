@@ -3,7 +3,7 @@
 A static, bilingual (English / German) web app with cognitive test batteries
 modeled on the structure of professional intelligence tests. The first battery
 follows the structure of the WISC-V with **original items** – it is not the
-WISC-V and does not produce an IQ score (see [ADR-0004](docs/adr/0004-wisc-v-content-and-copyright.md)).
+WISC-V and gives only a rough, unvalidated ability range (see [ADR-0004](docs/adr/0004-wisc-v-content-and-copyright.md)).
 
 - Live site: https://philippsimon.github.io/iq-test/
 - Plan / roadmap: [docs/plan.md](docs/plan.md)
@@ -28,7 +28,15 @@ npm run screenshots  # docs/screenshots/{en,de}-*.png
 | ![Home EN](docs/screenshots/en-home.png) | ![Home DE](docs/screenshots/de-home.png) |
 | ![Matrix EN](docs/screenshots/en-wisc-v-matrix-reasoning-practice.png) | ![3D DE](docs/screenshots/de-icar-three-d-rotation-practice.png) |
 
-All screenshots: [docs/screenshots/](docs/screenshots).
+| ![Report EN](docs/screenshots/en-share-card.png) | ![Bericht DE](docs/screenshots/de-share-card.png) |
+
+All screenshots: [docs/screenshots/](docs/screenshots). Example PDF report
+(fictional child): [en-example-report.pdf](docs/screenshots/en-example-report.pdf).
+
+The children's battery shows a rough, clearly labelled ability range based on
+provisional age expectations (ADR-0012), plus a language-neutral nonverbal
+range and a strengths/weaknesses profile. Everything is computed in the
+browser.
 
 ## License
 

@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DisclaimerNote from '../components/DisclaimerNote.vue'
 import UiButton from '../components/UiButton.vue'
+import AbilityReport from '../components/report/AbilityReport.vue'
+import { useChild } from '../composables/useChild'
 import { getBattery, subtestsOf } from '../batteries/registry'
 import { useResults } from '../composables/useResults'
 import { percentCorrect, summarizeByIndex } from '../core/scoring'
@@ -13,6 +15,7 @@ const battery = computed(() => getBattery(props.batteryId))
 const subtests = computed(() => subtestsOf(props.batteryId))
 const { results, resultOf, clear } = useResults()
 const deleted = ref(false)
+const childStore = useChild(props.batteryId)
 
 const summary = computed(() =>
   battery.value ? summarizeByIndex(subtests.value, results.value, battery.value.indexAreas) : [],
@@ -22,6 +25,7 @@ const hasAny = computed(() => summary.value.some((s) => s.completed > 0))
 function onDelete() {
   if (window.confirm(t('results.confirmDelete'))) {
     clear(props.batteryId)
+    childStore.clear()
     deleted.value = true
   }
 }
@@ -82,6 +86,7 @@ function onDelete() {
           </tr>
         </tbody>
       </table>
+      <AbilityReport :battery-id="battery.id" />
       <UiButton variant="danger" @click="onDelete">{{ $t('results.delete') }}</UiButton>
     </template>
   </section>
