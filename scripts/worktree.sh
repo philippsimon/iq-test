@@ -6,7 +6,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 WT_BASE="$(dirname "$ROOT")/$(basename "$ROOT")-worktrees"
 cmd="${1:-}"; id="${2:-}"
 
-usage() { echo "usage: $0 {new|merge|remove|list} [change-id]"; exit 1; }
+usage() { echo "usage: $0 {new|pr|merge|remove|list} [change-id] [issue]"; exit 1; }
 
 case "$cmd" in
   new)
@@ -15,7 +15,25 @@ case "$cmd" in
     git -C "$ROOT" worktree add -b "feature/$id" "$WT_BASE/$id" main
     echo "Worktree ready: $WT_BASE/$id (branch feature/$id)"
     ;;
+  pr)
+    # Push the branch and open a PR that closes the ticket (ADR-0010).
+    # usage: worktree.sh pr <change-id> <issue> ["conventional commit title"]
+    [ -n "$id" ] || usage
+    issue="${3:?issue number}"
+    REPO="${REPO:-$(git -C "$ROOT" remote get-url origin | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##; s#^.*/git/##')}"
+    title="${4:-feat: $(gh api "repos/$REPO/issues/$issue" --jq .title)}"
+    git -C "$WT_BASE/$id" push -u origin "feature/$id"
+    body="Closes #$issue
+
+OpenSpec change: \`openspec/changes/$id\`
+
+See the checklists in .github/pull_request_template.md and docs/scrum.md."
+    url=$(gh api "repos/$REPO/pulls" -f title="$title" -f head="feature/$id" -f base=main -f body="$body" --jq .html_url)
+    "$ROOT/scripts/ticket.sh" move "$issue" in-review
+    echo "PR: $url"
+    ;;
   merge)
+    # Local fallback from ADR-0007. Once main is protected, merge via PR.
     [ -n "$id" ] || usage
     cd "$ROOT"
     [ "$(git branch --show-current)" = "main" ] || { echo "run from main checkout"; exit 1; }

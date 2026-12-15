@@ -11,6 +11,8 @@ WISC-V and gives only a rough, unvalidated ability range (see [ADR-0004](docs/ad
 - Specs: [openspec/specs/](openspec/specs) and changes in [openspec/changes/](openspec/changes)
 - Agent & contributor guide: [AGENTS.md](AGENTS.md)
 - Workflow (branches, worktrees, auto-merge): [docs/workflow.md](docs/workflow.md)
+- Scrum process, roles and board: [docs/scrum.md](docs/scrum.md)
+- Changes per version: [CHANGELOG.md](CHANGELOG.md) (from the first release)
 
 ## Quick start
 
