@@ -47,3 +47,16 @@ The results page SHALL offer "Download PDF report" with all areas explained, raw
 #### Scenario: Download PDF
 - **WHEN** the visitor chooses "Download PDF report"
 - **THEN** a multi-section PDF in the current language is downloaded
+
+### Requirement: Language-neutral nonverbal score
+Alongside the full result, the report SHALL show a nonverbal profile and (if ADR-0012 allows estimates) a nonverbal band computed only from subtests that need no language skills: visual-spatial, fluid reasoning, working memory and processing speed. Verbal subtests SHALL be excluded, so children tested in a language that is not their strongest can be compared fairly.
+
+#### Scenario: Nonverbal band without verbal subtests
+- **GIVEN** age is known and all non-verbal index areas are completed but no verbal subtest
+- **WHEN** the results page is opened
+- **THEN** the nonverbal band is shown and the full-scale band explains that the verbal area is missing
+
+#### Scenario: Both shown
+- **GIVEN** all five index areas are completed
+- **WHEN** the results page is opened
+- **THEN** both the full band and the nonverbal band are shown, each labelled

@@ -25,6 +25,8 @@ roughly 40–50 % of variance in standard IQ scores (Bignardi et al. 2021).
 - Each subtest → z-score vs age expectation → composite → shown only as a
   band on the IQ scale (e.g. "about 100–120") with a wide interval and the
   label "rough, unvalidated estimate". Never a single number.
+- A second, language-neutral "nonverbal" band from the non-verbal areas only
+  (VSI, FRI, WMI, PSI), for children tested outside their strongest language.
 - Client-side PNG share card and PDF report.
 
 ### B. Profile + PNG/PDF, no IQ number
