@@ -1,16 +1,32 @@
 import { test } from '@playwright/test'
+import { readdirSync, existsSync } from 'node:fs'
 import { pageWithLocale } from './helpers'
 
 /**
  * Regenerates documentation screenshots in both languages:
  *   npm run screenshots  →  docs/screenshots/<lang>-<name>.png
- * Subtest branches add their own entries to `pages`.
+ * Every subtest found under src/batteries/<battery>/subtests/<id>/ gets an
+ * "intro" and a "practice" screenshot automatically (seed=1), so subtest
+ * branches never need to edit this file.
  */
-const pages: { name: string; path: string }[] = [
+const pages: { name: string; path: string; practice?: boolean }[] = [
   { name: 'home', path: './' },
-  { name: 'battery-wisc-v', path: './#/battery/wisc-v' },
-  { name: 'battery-icar', path: './#/battery/icar' },
 ]
+
+for (const battery of readdirSync('src/batteries', { withFileTypes: true })) {
+  if (!battery.isDirectory() || !existsSync(`src/batteries/${battery.name}/battery.ts`)) continue
+  pages.push({ name: `battery-${battery.name}`, path: `./#/battery/${battery.name}` })
+  const dir = `src/batteries/${battery.name}/subtests`
+  if (!existsSync(dir)) continue
+  for (const sub of readdirSync(dir, { withFileTypes: true })) {
+    if (!sub.isDirectory()) continue
+    pages.push({
+      name: `${battery.name}-${sub.name}`,
+      path: `./#/battery/${battery.name}/${sub.name}?seed=1`,
+      practice: true,
+    })
+  }
+}
 
 for (const lang of ['en', 'de'] as const) {
   for (const p of pages) {
@@ -19,6 +35,11 @@ for (const lang of ['en', 'de'] as const) {
       await page.goto(p.path)
       await page.waitForLoadState('networkidle')
       await page.screenshot({ path: `docs/screenshots/${lang}-${p.name}.png`, fullPage: true })
+      if (p.practice) {
+        await page.getByTestId('subtest-frame').getByRole('button').first().click()
+        await page.waitForTimeout(300)
+        await page.screenshot({ path: `docs/screenshots/${lang}-${p.name}-practice.png`, fullPage: true })
+      }
     })
   }
 }
