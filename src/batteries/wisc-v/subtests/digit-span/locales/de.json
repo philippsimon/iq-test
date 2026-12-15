@@ -1,0 +1,34 @@
+{
+  "name": "Zahlen merken",
+  "short": "Ziffern merken und vorwärts, rückwärts oder geordnet wiedergeben",
+  "instructions": "Auf dem Bildschirm erscheinen nacheinander einzelne Ziffern. Pass gut auf – jede Ziffer ist nur etwa eine Sekunde lang zu sehen.\nSobald die letzte Ziffer verschwunden ist, gibst du deine Antwort über das Ziffernfeld auf dem Bildschirm oder mit der Tastatur ein und drückst auf „Fertig“.\nDer Test hat drei Teile. In jedem Teil werden die Ziffernreihen länger. Ein Teil endet, wenn beide Reihen einer Länge nicht richtig waren.",
+  "parts": {
+    "forward": {
+      "title": "Gleiche Reihenfolge",
+      "instructions": "Gib die Ziffern genau in der Reihenfolge ein, in der du sie gesehen hast.\nBeispiel: Du siehst 4 und dann 9 – du tippst 4 9."
+    },
+    "backward": {
+      "title": "Rückwärts",
+      "instructions": "Jetzt gibst du die Ziffern in umgekehrter Reihenfolge ein. Fang mit der Ziffer an, die du zuletzt gesehen hast.\nBeispiel: Du siehst 4 und dann 9 – du tippst 9 4."
+    },
+    "sequencing": {
+      "title": "Von klein nach groß",
+      "instructions": "Jetzt ordnest du die Ziffern: zuerst die kleinste, zuletzt die größte. Kommt eine Ziffer zweimal vor, tippst du sie auch zweimal.\nBeispiel: Du siehst 8, 3, 8 – du tippst 3 8 8."
+    }
+  },
+  "partProgress": "Teil {n} von {total}",
+  "tryExample": "Beispiel ausprobieren",
+  "watch": "Schau dir die Ziffern an …",
+  "yourTurn": "Jetzt du: Tippe die Ziffern ein und drücke auf „Fertig“.",
+  "keyboardHint": "Du kannst auch die Zifferntasten, die Rücktaste und Enter auf deiner Tastatur benutzen.",
+  "answerLabel": "Deine Antwort",
+  "noDigits": "noch keine Ziffern",
+  "keypad": "Ziffernfeld",
+  "backspace": "Letzte Ziffer löschen",
+  "submit": "Fertig",
+  "presentation": "Ziffernanzeige",
+  "practiceCorrect": "Richtig! Gut gemerkt.",
+  "practiceWrong": "Nicht ganz. Richtig wäre {answer} gewesen.",
+  "next": "Weiter",
+  "trialProgress": "Reihe {n}"
+}
